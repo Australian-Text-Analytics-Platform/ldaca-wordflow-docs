@@ -11,8 +11,8 @@ shortcut still downloads a single Data Block.
 <h2 id="help-export-parameters">Choose the output</h2>
 
 Add Data Blocks through the searchable picker, **Add all**, **Use graph selection**,
-or a Data Block's **+** button. Remove individual cards or use **Clear all**.
-The picker normally shows visible Data Blocks. Enable **Include hidden and other
+or a Data Block's **+** button. Remove individual cards or use **Remove all inputs**.
+The picker normally shows visible Data Blocks. Open **Advanced** and enable **Include hidden and other
 schema objects** when needed. Add all respects the picker's search and scope.
 
 <h3 id="help-export-format">Format</h3>
@@ -25,7 +25,9 @@ schema objects** when needed. Add all respects the picker's search and scope.
 | Parquet | Typed, compressed columnar data |
 
 One selected Data Block produces one file. Multiple selections produce a ZIP
-with one file per Data Block, in selection order. Export includes all committed
+with one file per Data Block, in selection order. If file names collide after
+sanitization, the duplicates get numbered suffixes that skip names already
+requested by other Data Blocks. Export includes all committed
 rows and columns, regardless of Data View paging, filters or unsaved edits.
 CSV includes a UTF-8 BOM and represents nested cells as JSON. Excel supports up to
 16,384 columns and 1,048,575 data rows plus a header. Parquet preserves typed

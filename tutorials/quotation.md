@@ -30,7 +30,9 @@ from the local cache. Saved results remain readable without the model. Remote
 engines are not available in the native application. See
 [About Quotation](../information/quotation.md) for model and software notices.
 
-<h2 id="help-quotation-run">Step 2 — Preview</h2>
+<h2 id="help-quotation-run">Step 2 — Preview, Run and Clear results</h2>
+
+See [Run](#help-quotation-run-all) and [Clear results](#help-quotation-clear-results) for saved results.
 
 Click **Preview** to extract quotations from the requested page of current source
 documents. Typing or changing the source selection does not calculate anything.
@@ -51,7 +53,7 @@ it outdated.
 <h3 id="help-quotation-context-length">Adjust display context</h3>
 
 **Context (words per side)** changes how much original text appears around the
-quote, speaker and verb spans. The default is 5, with a range of 0–2000. It is a
+quote, speaker and verb spans. The default is 5; any nonnegative context length is accepted. It is a
 display preference: changing it does not rerun extraction.
 
 <h2 id="help-quotation-results">Results panel</h2>
@@ -100,9 +102,11 @@ of sorting. **Download** exports all filtered/sorted pages as CSV, XLSX, JSON or
 Parquet. **Download Preview** uses only the completed current page. Document text
 can be omitted from downloads, together with its dependent position fields.
 
+Run the full analysis to enable **Add to Project**.
+
 **Add to Project → Quotations** creates a live View with one row per saved quote.
-**Add to Project → Documents** creates a live View with `QUOTE_extraction` joining
-quotation text. Checked texts with no quotation remain included with empty outputs.
+**Add to Project → Documents** creates a live View with `QUOTE_extraction` containing only
+the extracted quotation snippets in document order. Checked texts with no quotation remain included with empty outputs.
 The original document is required. Publication copies generated outputs into
 independent hidden relations owned by the published Data Block, so later analysis
 cleanup cannot alter them. Metadata stays live; a missing source retains its SQL

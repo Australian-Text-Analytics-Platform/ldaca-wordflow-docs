@@ -11,6 +11,8 @@ segments, and rolls their topic assignments back up to each source document.
 
 <img src="tutorials/assets/ui/topic_results.png" alt="Native Topic results with retained-stage controls, source counts and an explanation of Colour by availability" width="2582" height="1800" />
 
+Model, segmentation and requested topic count remain visible. Open **Advanced** for Maximum segment tokens, maximum topic size and Random seed. With Advanced off, Preview and Run use the model’s token limit, no maximum topic size and seed 0. Reopen Advanced to recover your draft.
+
 <h2 id="help-topic-modeling-parameters">Parameter panel</h2>
 
 <h3 id="help-topic-modeling-data-block">Step 1 — Select your data</h3>
@@ -83,6 +85,9 @@ seed to reproduce a configuration, or compare several seeds to assess topic
 stability.
 
 <h2 id="help-topic-modeling-run">Step 4 — Run the analysis</h2>
+
+See [Preview and sampling](#help-topic-modeling-sampling) and
+[Clear results](#help-topic-modeling-clear-results) for related actions.
 
 Choose **Run**. The native pipeline constructs Topic Segments, embeds
 them with the configured sentence-transformer model, reduces the embeddings
@@ -213,7 +218,7 @@ around. Select topics directly, or enable the lasso control and draw around
 several Topic centres. Lasso mode remains active and later strokes add to the
 filter shown in **All Topics**; use **Clear filter** in the graph toolbar to
 remove that accumulated filter without changing manually selected Topics.
-Search further narrows the filtered list. Choose **Add to Project** to publish
+Type to highlight matching representative words. Select **Apply** or press **Enter** to filter the chart and topic list together. Clearing the field clears the search filter immediately. The applied search still intersects with any lasso selection. Choose **Add to Project** to publish
 manually selected topic data and linked topic meanings as Derived Data Blocks.
 For a two-source result, **Sync columns** applies exact, case-sensitive shared
 source-column selections to both checked Data Blocks. Enabling it combines the
@@ -286,6 +291,6 @@ live. Clear, Rerun and tab deletion cannot alter published outputs. A missing so
 retains its SQL reference and normal database error; deleting the published Data
 Block cleans up its hidden generated outputs.
 
-The shared Stopwords section places its selector beside an inline word editor, stacking them in narrow panes. Add/remove words, paste lists, sort and add language presets directly there. Changes save immediately to the shared Table. Views require **Create editable copy** before editing. Turning stopwords off hides the content but retains the selected list.
+The compact **Stopwords** row shows the selected list and a summary of the words being excluded. Select **Edit list** to add or remove words, paste lists, sort, and add language presets. Changes save immediately to the shared Table. Views require **Create editable copy** before editing. Turning stopwords off hides the content but retains the selected list.
 
 The map’s icon toolbar stays compact. Hover or focus a control to see its name immediately in a tooltip, without expanding the toolbar.

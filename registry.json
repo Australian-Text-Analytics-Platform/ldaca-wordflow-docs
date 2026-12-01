@@ -1,9 +1,64 @@
 {
   "meta": {
     "version": "8.0.0",
-    "generated": "2026-10-21"
+    "generated": "2026-12-01"
   },
   "tutorial": {
+    "settings.overview": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-overview",
+      "label": "Settings"
+    },
+    "settings.appearance": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-appearance",
+      "label": "Appearance"
+    },
+    "settings.updates": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-updates",
+      "label": "Desktop Updates"
+    },
+    "settings.diagnostics": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-diagnostics",
+      "label": "Diagnostics"
+    },
+    "settings.ai": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-ai",
+      "label": "AI connections"
+    },
+    "settings.portal": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-portal",
+      "label": "Portal access"
+    },
+    "settings.storage": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-storage",
+      "label": "Storage locations"
+    },
+    "settings.caches": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-caches",
+      "label": "Reusable caches"
+    },
+    "settings.guidance": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-guidance",
+      "label": "Contextual guidance"
+    },
+    "settings.reset-hints": {
+      "file": "tutorials/settings.md",
+      "anchor": "help-settings-reset-hints",
+      "label": "Reset hint history"
+    },
+    "glossary.overview": {
+      "file": "tutorials/glossary.md",
+      "anchor": "help-glossary",
+      "label": "Glossary"
+    },
     "ui.tool-choice": {
       "file": "tutorials/ui.md",
       "anchor": "help-ui-tool-choice",
@@ -127,12 +182,12 @@
     "preprocessing.slice.offset": {
       "file": "tutorials/preprocessing.md",
       "anchor": "help-preprocessing-slice-offset",
-      "label": "Slice offset"
+      "label": "Row range start"
     },
     "preprocessing.slice.length": {
       "file": "tutorials/preprocessing.md",
       "anchor": "help-preprocessing-slice-length",
-      "label": "Slice length"
+      "label": "Row range length"
     },
     "preprocessing.slice.new-node-name": {
       "file": "tutorials/preprocessing.md",
@@ -254,6 +309,11 @@
       "anchor": "help-concordance-section",
       "label": "Concordance overview"
     },
+    "analysis.concordance.workflow": {
+      "file": "tutorials/concordance.md",
+      "anchor": "help-concordance-run",
+      "label": "Preview and Run Concordance"
+    },
     "analysis.concordance.parameters": {
       "file": "tutorials/concordance.md",
       "anchor": "help-concordance-parameters",
@@ -288,6 +348,11 @@
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-section",
       "label": "Topic modelling overview"
+    },
+    "analysis.topic-modeling.workflow": {
+      "file": "tutorials/topic-modeling.md",
+      "anchor": "help-topic-modeling-run",
+      "label": "Run Topic Modelling"
     },
     "analysis.topic-modeling.parameters": {
       "file": "tutorials/topic-modeling.md",
@@ -349,6 +414,11 @@
       "anchor": "plots-grouping",
       "label": "Grouping"
     },
+    "analysis.plots.minimum-rows": {
+      "file": "tutorials/plots.md",
+      "anchor": "plots-minimum-rows",
+      "label": "Minimum rows per group"
+    },
     "analysis.sequential-analysis.tab": {
       "file": "tutorials/sequential-analysis.md",
       "anchor": "help-sequential-section",
@@ -384,15 +454,40 @@
       "anchor": "help-quotation-section",
       "label": "Quotation extraction overview"
     },
+    "analysis.annotation.code-designer": {
+      "file": "tutorials/annotation.md",
+      "anchor": "help-annotation-code-designer",
+      "label": "AI Code Designer"
+    },
     "analysis.annotation.tab": {
       "file": "tutorials/annotation.md",
       "anchor": "help-annotation-section",
       "label": "Annotation overview"
     },
+    "analysis.annotation.workflow": {
+      "file": "tutorials/annotation.md",
+      "anchor": "help-annotation-preview",
+      "label": "Preview and Run AI Annotation"
+    },
+    "analysis.annotation.table-toolbar": {
+      "file": "tutorials/annotation.md",
+      "anchor": "help-annotation-table-toolbar",
+      "label": "Annotation table toolbar"
+    },
+    "analysis.annotation.manual": {
+      "file": "tutorials/annotation.md",
+      "anchor": "help-annotation-manual",
+      "label": "Manual Annotation workflow"
+    },
     "analysis.annotation.parameters": {
       "file": "tutorials/annotation.md",
       "anchor": "help-annotation-setup",
       "label": "Annotation setup"
+    },
+    "analysis.quotation.workflow": {
+      "file": "tutorials/quotation.md",
+      "anchor": "help-quotation-run",
+      "label": "Preview and Run Quotation"
     },
     "analysis.quotation.parameters": {
       "file": "tutorials/quotation.md",

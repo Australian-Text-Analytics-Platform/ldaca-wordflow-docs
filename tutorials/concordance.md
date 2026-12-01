@@ -13,6 +13,8 @@ Each tab has a **Request** panel and a **Results** panel. **Preview** is tempora
 and calculated on demand. **Run** saves the latest successful complete result
 inside the project. An accepted Run saves its request and clears the previous result before calculation; a later failure or cancellation leaves no saved output.
 
+Search mode, query, Whole word and Ignore case remain visible. Open **Advanced** for Regex, Ignore punctuation, and before/after context lengths. With Advanced off, Preview and Run use the default values for those settings. Reopen Advanced to recover your draft.
+
 <h2 id="help-concordance-parameters">Request panel</h2>
 <h3 id="help-concordance-data-block">Choose inputs</h3>
 
@@ -44,11 +46,14 @@ during either operation does not change the captured request or lose your edits.
 
 Text mode offers **Whole word**, **Regex** and **Ignore case**. For example,
 regex `cat|dog` matches either term. Invalid patterns report an error; a Run that already cleared its prior output does not restore it. Native regex does not support lookaround or backreferences.
+In literal Text searches with **Whole word** enabled, `C++` matches “I write C++
+today” and is excluded from `C++17`. Word characters immediately outside a
+punctuation edge prevent a match.
 Tokens mode uses exact alternatives rather than regular expressions.
 
 <h3 id="help-concordance-context">Context</h3>
 
-Left and right context default to ten tokens and accept 0–50. **Ignore punctuation**
+Left and right context default to ten tokens and accept nonnegative lengths without an application upper cap. **Ignore punctuation**
 means punctuation-only tokens do not consume Text context counts or become L1/R1.
 Original punctuation and spacing remain in the displayed text. Token mode uses
 the selected tokenizer's punctuation filtering. L1 and R1 identify neighboring eligible tokens. Token mode keeps these
@@ -61,7 +66,9 @@ Documents without matches produce no visible rows; several matches in one
 document produce several KWIC rows. An empty page does not mean later pages are
 empty. Next uses a lookahead row rather than counting the complete source.
 
-<h2 id="help-concordance-run">Preview</h2>
+<h2 id="help-concordance-run">Preview, Run and Clear results</h2>
+
+See [Run](#help-concordance-run-all) and [Clear results](#help-concordance-clear-results) for saved results.
 
 Click **Preview** to submit the current draft. Typing does not calculate matches.
 Paging, page-size changes and metadata sorting use the last submitted settings.
@@ -179,21 +186,31 @@ Closing a tab cancels its work and removes owned results. Published Data Blocks 
 <h2 id="help-concordance-download">Downloads and Add to Project</h2>
 
 Download summary charts as PNG, SVG or JPEG. Native saving uses the system chooser;
-browser saving downloads the file.
+browser saving downloads the file. Preview headings and Dispersion images are
+marked **Preview**, and exported chart filenames end in `_preview`.
 
 Use **Metadata** to search and select fields. **Column order** changes presentation
 without changing sorting; drag a column or use the arrow buttons or Alt + ↑ / ↓.
 **Download** exports all filtered and sorted pages as CSV, XLSX, JSON or Parquet in
 that column order. Omit document text only in downloads; its position fields are
-omitted too. **Download Preview** uses only the completed current page.
-The download menu also offers extraction and start/end offsets without adding
-them to the KWIC table or sorting choices.
+omitted too. **Download Preview** uses only the completed current page. **Add to Project**
+becomes available after a full Run.
+**Text found** is the exact source text matched. It can differ from the typed query
+in case-insensitive, regular-expression, and multi-term searches. **Match in context**
+combines the text before, the text found, and the text after it in one passage.
+Choose it in the download menu alongside optional start/end offsets. These options
+leave the table columns and sort choices as they are.
 
 **Add to Project → Matches** creates a live View with one row per saved occurrence.
-**Add to Project → Documents** creates a live View with `CONC_extraction` assembled
-from surviving contexts. Processed texts with no matches are included with empty
+**Add to Project → Documents** creates a live View with `CONC_extraction` containing
+one passage per surviving match, one per line. Processed texts with no matches are included with empty
 outputs. Dispersion applies term/bin filters; Table publishes without those filters.
 Publication keeps current source order independently of review sorting.
+
+Suggested Data Block names include the executed search, such as
+`speeches_cc_climate_1` for matches or `speeches_cc_doc_climate_1` for documents.
+Table downloads also include the search, such as `speeches_cc_climate.csv`. Preview
+downloads use the search submitted for that Preview.
 
 Choose sources, output names and optional metadata/generated fields. The original
 document is required. All selected outputs commit atomically. Each published

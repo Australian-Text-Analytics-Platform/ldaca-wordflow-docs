@@ -7,21 +7,58 @@ Annotation assigns a single Codebook label to each document. **Manual** and **AI
 share the source and Codebook controls in each numbered tab. Labels belong to the
 source Table; a saved AI result is a report of its Run.
 
+Annotation setup keeps source, annotation output and Codebook mappings visible. Open its **Advanced** section to choose or create a correction column. AI Annotation has its own **Advanced** section for inference tuning and Examples; with Advanced off, Preview and Run use backend inference defaults and no examples. Reopen Advanced to recover your draft.
+
 <h2 id="help-annotation-setup">Set up the source and Codebook</h2>
 
 1. Add one Data Block and choose its document column.
 2. Choose an annotation destination, or create a string column. AI Preview does
    not require a destination. To write labels into a View, explicitly choose
    **Materialise in place** first.
-3. Select a Codebook and its code and description columns. **Create Codebook**
+3. Add or drop one Data Block into the **Codebook** input card, then choose its
+   code and description columns. Remove the card to use no Codebook. **Create Codebook**
    creates an empty Table; **Edit Codebook** opens staged editing. Views can be
    used as read-only Codebooks.
 4. Optionally choose a separate correction column to retain reviewed decisions.
 
-Codebook codes are trimmed, nonblank and unique ignoring case. A Codebook may
-contain up to 200 codes; codes have a 200-character limit and descriptions a
-2,000-character limit. Editing a Codebook preserves its unrelated columns.
+Codebook codes are trimmed, nonblank and unique ignoring case. There is no
+application cap on the number of codes or code/description lengths. Editing a Codebook preserves its unrelated columns.
 Existing invalid source labels remain visible until deliberately changed.
+
+<h2 id="help-annotation-code-designer">AI Code Designer</h2>
+
+Open **Edit Codebook** from either Manual or AI Annotation and expand **AI Code
+Designer**. Write a research brief, choose up to 2–10 substantive classes, and
+select a connection and model. The draft includes one additional catch-all
+code. The brief and excerpts from the selected document column go to the chosen
+model. Review the draft before using it.
+
+**Advanced** controls the sample size, seed, supported thinking settings and
+designer prompt. The seed makes a sample of distinct nonblank texts repeatable
+for the same source. Each excerpt fits a budget of 150 words or about 300
+Chinese or Japanese characters. Mixed-language excerpts count both toward that
+budget. Briefs written mostly in Chinese or Japanese use a 500-character limit.
+Other briefs use a 250-word limit. Use **Restore default prompt** to reset the
+prompt or **Stop** to cancel generation.
+
+Choose **Use draft** to stage the codes in the editor and confirm if codes
+already exist. Replacement can remove surplus code rows. Other values in
+reused rows are retained. Edit as needed and select **Save** to write the
+Codebook. Closing with unsaved changes lets you save, discard, or stay in the editor.
+
+<h2 id="help-annotation-table-toolbar">The table toolbar</h2>
+
+Use **Compare To** to choose reference labels, **Metadata** to choose visible
+columns, and **Row filter** to narrow the review by label presence or disagreement.
+In AI review, **Edit corrections** opens a staged editor. **Use as Example**
+uses reviewed labels in the next request. Use the download menu to export rows.
+
+If the annotation column is a categorical column created with **Category order**
+in Data Editor, you can select **Quadratic-weighted Kappa** or **Ordinal Alpha**.
+These use the declared level order. The default comparison uses nominal scores.
+Rows with missing labels are excluded from paired statistics. An AI prediction
+with no applicable level has a missing label. Provider failures are reported
+separately.
 
 <h2 id="help-annotation-manual">Manual workflow</h2>
 
@@ -41,7 +78,12 @@ Use **Compare To** to add another coder/model column. Comparisons start masked
 so labels do not influence your own decisions. **Reveal** shows values;
 **Mask** hides them again. The header score opens a confusion matrix on hover or
 keyboard focus, including the number of included and excluded rows. Choose
-Cohen's κ (default), nominal Krippendorff's α or Percent Agreement.
+Cohen's κ (default), nominal Krippendorff's α or Percent Agreement. Score details name columns with excluded
+labels and distinguish those values from empty cells. A label outside the allowed
+codes stays visible and can be corrected in the current session.
+Open a score to download its confusion matrix as SVG, PNG, or JPEG. The image
+includes the method, score, and row counts. Masked comparison labels stay masked
+in the image. Preview images and filenames identify the current-page scope.
 
 **Row filter** selects one annotation/comparison column and combines valid-label
 presence with **Different valid labels**. Blank or invalid labels never contribute
@@ -51,7 +93,9 @@ apply to the complete Table before pagination and include unsaved patches, marke
 **Includes unsaved changes**. Preview has no row filters.
 
 Validity uses exact-case Codebook labels after trimming: `Promise` and `promise`
-are different. Without a Codebook, nonblank labels are eligible. Comparison and
+are different. For an annotation column with **Category order**, a label must
+also match a declared level. String columns without a Codebook accept nonblank
+labels. Comparison and
 metadata roles are disjoint, and document/annotation/correction columns retain
 their dedicated roles. Metadata stays beside the labels in a horizontally
 scrollable table. The table defaults to ten rows per page; drag its bottom-right
@@ -77,7 +121,7 @@ model. Its availability message explains unmet requirements. It supports guided
 structured labels; it does not fall back to a cloud provider.
 
 Enter an instruction, or press Tab in the empty instruction field to accept the
-suggested prompt. **Advanced settings and examples** contains provider-aware
+suggested prompt. **Advanced** contains provider-aware
 inference controls and execution limits. Empty temperature and **Provider
 default** thinking leave those choices to the provider. Available controls use
 the selected provider's effort, thinking level or token budget directly. Unknown
@@ -85,21 +129,28 @@ models use provider defaults. A historical shared reasoning setting requires an
 explicit new choice before running again. Unsupported explicit
 settings fail visibly instead of being silently ignored.
 
-An optional example source supplies text and reviewed labels. Choose Random,
+The optional **Examples** input card accepts one Data Block by adding or dropping
+it. Choose its text and reviewed-label columns inside the card; removing the card
+returns to zero-shot annotation. Choose Random,
 First N or Last N; defaults are up to ten examples per code and seed zero.
 Examples outside the current Codebook are excluded and counted. With no valid
 examples, inference proceeds without examples. **Use as Example** selects the
 current source and correction column. When corrections are staged, use **Save
 and use as examples** first.
 
-Default execution uses batches of 20 distinct eligible texts and two retries.
+Default execution uses batches of up to 20 distinct eligible texts and two
+retries. When the provider supplies a context limit for the selected model,
+Annotation can use smaller batches to leave room for instructions and responses.
 Custom connections default to two concurrent requests; other remote connections
-default to ten. Choose 1–32; each connection remembers its own setting. Apple uses
+default to ten. Choose 1–32; each connection remembers its own setting. New API keys
+can stay in **This window** or be saved privately with **Save for this user**. Apple uses
 one request at a time. Only document text, your instruction, the Codebook and
 selected examples are sent to the selected provider. Unrelated metadata is not
 sent. Cloud providers may charge for inference.
 
-<h3 id="help-annotation-preview">Preview</h3>
+<h3 id="help-annotation-preview">Preview, Run and Clear results</h3>
+
+See [Run and review](#help-annotation-run-all) and [Clear results](#help-annotation-results) for saved output.
 
 **Preview** predicts a fresh document page without changing source labels or
 saving a request/result. Every explicit page or page-size action captures the
@@ -110,7 +161,8 @@ Run alone.
 
 Successful predictions remain visible alongside explicit failed-row states.
 Authentication or provider-wide failures fail the request. A failed prediction
-is never displayed as a valid None label. Comparisons summarize this page only.
+is never displayed as a valid None label. Comparisons summarize this page against the live Codebook. Editing the Codebook
+can change the scores while the previewed predictions stay the same.
 
 **Edit corrections** opens the shared editor for a writable Table after checking
 that the displayed source is still current. A changed source needs a fresh
@@ -123,8 +175,11 @@ for any unsaved edits. A new visit never automatically invokes a provider.
 **Run** captures the current request independently of Preview. The default
 **Only rows without annotation** selects NULL, empty or whitespace-only destination
 labels. **All rows** explicitly reprocesses every nonblank document; existing saved
-All choices are retained. In missing-only mode, existing invalid nonblank
-labels are preserved. NULL/blank documents are skipped without changing labels.
+All choices are retained. Before writing to a populated destination, Wordflow
+shows how many rows the selected mode can affect and warns about existing labels
+outside the Codebook. Missing-only mode keeps nonblank labels, including invalid
+ones. If the destination or Codebook changes after confirmation, Wordflow asks
+you to confirm again. NULL/blank documents are skipped without changing labels.
 The progress card and Task Centre show the same task, with cancellation.
 
 Run protects the target Table and sends each distinct eligible exact text once.

@@ -5,7 +5,7 @@
 <h1 id="help-preprocessing-section">Data Editor and Data Builder</h1>
 
 Data Builder creates live Views from selected inputs. Data Editor changes columns
-in the selected Data Block and shows its form above the collapsible Data View.
+in the selected Data Block and shows its form above the resizable Data View.
 
 | Builder tool | Purpose |
 |---|---|
@@ -13,11 +13,13 @@ in the selected Data Block and shows its form above the collapsible Data View.
 | Group | Create one live View per selected value, date period or numeric range |
 | Join | Combine two inputs using keys |
 | Aggregate | Summarise rows by grouping keys |
-| Sample | Slice, sample, or shuffle rows |
+| Sample | Sample, shuffle, or take a range of rows |
 | Deduplicate | Create first-occurrence rows and duplicate-group members together |
 | Stack | Combine inputs by column name |
 | Build | Build a column from columns and literals |
 | SQL | Run scripts in saved SQL cells |
+
+**Advanced** contains Aggregate text-join separator and ordering, Sample random seed and No Random Seed, Deduplicate optional text normalisation, and Stack removal of identical complete rows. Input choices, grouping and summary methods, output names and Apply remain visible. Filter, Group, Join, Build and SQL omit empty Advanced sections.
 
 <h2 id="help-preprocessing-common-section">Common controls</h2>
 
@@ -97,7 +99,9 @@ result reads the selected input, producing a SQL-dependency arrow.
 
 <h2 id="help-preprocessing-slice-section">Sample</h2>
 
-<h3 id="help-preprocessing-slice-offset">Slice — offset and length</h3>
+Sample opens on **Random sample**. Choose **Row range** to take consecutive rows.
+
+<h3 id="help-preprocessing-slice-offset">Row range</h3>
 
 Offset is zero-based. Offset 100 and Length 100 returns rows 101–200 of the current
 query order. SQL does not promise an enduring row order without ORDER BY.
@@ -131,7 +135,9 @@ Sample always creates a new View. The short name uses `slc` for slices, `smp` fo
 <h3 id="help-preprocessing-join-column-picker">Join column picker</h3>
 
 Choose a **Left input** and **Right input**, each with its own key. The same Data
-Block can fill both roles for a self-join. Double-click a graph card, then place
+Block can fill both roles for a self-join. Once both schemas load, Join defaults
+to the first shared column name in left-column order. Explicit column choices
+are preserved; without a shared name, choose compatible keys manually. Double-click a graph card, then place
 the Data Block into the labelled desired role. Matching key names use USING; different names
 use ON. DuckDB decides type compatibility. Colliding right columns use the right Data
 Block name and a unique suffix; a shared matching key appears once. The preview shows the same column names that the new result will use.
@@ -144,8 +150,6 @@ Block name and a unique suffix; a shared matching key appears once. The preview 
 | Left | All left rows, with matching right values |
 | Right | All right rows, with matching left values |
 | Full | All rows; unmatched values become NULL |
-| Keep matches (Semi) | Left rows with a match |
-| Keep non-matches (Anti) | Left rows without a match |
 
 <h3 id="help-preprocessing-join-node-name">Join output name</h3>
 
@@ -208,7 +212,7 @@ is allowed and produces no rows when the source has none. Duplicate retains the
 source's physical type and nested metadata.
 
 Split uses literal delimiter chips, with Space, Tab and optional newline controls.
-Choose 2–50 columns and a direction. Longer delimiters match first; the final part
+Choose at least two columns and a direction. Longer delimiters match first; the final part
 (or first part when splitting from the right) retains the unsplit remainder.
 Count offers words, Unicode characters, non-whitespace characters and matches;
 missing inputs remain missing.
@@ -227,9 +231,11 @@ the form editable. Successful Apply closes the form.
 <h2 id="help-preprocessing-group-section">Group</h2>
 
 Choose selected values, date periods or numeric ranges. Missing, empty and blank
-text share one empty category. Every group starts selected; clear those you do not
-need. At most 50 outputs can be created together. Wider ranges or periods can reduce
-the number of groups. Each output is a live View, created in one atomic request.
+text share one empty category. The **Group column** picker shows column types
+and counts for text, category and Boolean columns. It flags columns above 50
+groups and keeps them available. Every group starts selected, and you can clear
+the groups you do not need. Wider ranges or periods can reduce the number of
+groups. Each selected group becomes a live View in one atomic request.
 
 <h2 id="help-preprocessing-aggregate-section">Aggregate</h2>
 
@@ -398,9 +404,9 @@ The Play button executes the cell (**⌘/Ctrl+Enter**). Its menu offers:
   database changes. File effects from SQL such as COPY cannot be rolled back.
 - **Live preview:** after a 600 ms pause in typing, run one complete query in a
   read-only transaction. Multiple statements and writes require Default. Opening
-  the console or duplicating a Live cell never automatically runs it. DuckDB limits
-  this query to 50,001 rows to detect truncation; only 50,000 are displayed. Errors
-  in unvisited rows may not appear. Aggregates and sorting can still scan all input.
+  the console or duplicating a Live cell never automatically runs it. Results have
+  no automatic row cap. Add SQL LIMIT when you want a smaller preview. Aggregates
+  and sorting can still scan all input.
 
 Explicit runs can overlap, including repeated Play in the same cell. The latest
 successful completion supplies its result, even if that run was submitted earlier.
@@ -428,9 +434,9 @@ in never-run cells is discarded on reload. Later edits to saved cells must reach
 or Run to be guaranteed saved before closing.
 Results are kept only in memory and are never executed automatically on reopening.
 
-Each cell displays up to **50,000 rows**, with a notice when truncated. Paging reads
-that captured result and does not rerun SQL. Editing SQL marks its previous result
-outdated. The display cap does not limit INSERT, UPDATE, DELETE or COPY effects.
+Each cell retains the complete returned result. Paging reads that captured result
+and does not rerun SQL. Editing SQL marks its previous result outdated. Use SQL
+LIMIT explicitly when you want fewer returned rows.
 For full output, use DuckDB SQL, for example:
 
 ```sql
