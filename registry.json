@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "8.0.0",
-    "generated": "2026-12-01"
+    "generated": "2026-12-04"
   },
   "tutorial": {
     "settings.overview": {
@@ -382,12 +382,12 @@
     "analysis.topic-modeling.segmentation-method": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-segmentation-method",
-      "label": "Segmentation method"
+      "label": "Passages"
     },
     "analysis.topic-modeling.max-segment-tokens": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-max-segment-tokens",
-      "label": "Maximum tokens per segment"
+      "label": "Maximum tokens per passage"
     },
     "analysis.topic-modeling.number-of-clusters": {
       "file": "tutorials/topic-modeling.md",
