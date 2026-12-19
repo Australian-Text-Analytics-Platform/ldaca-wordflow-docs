@@ -2,80 +2,71 @@
 
 <h1 id="help-tutorial-index">Wordflow Help</h1>
 
-Welcome to Wordflow. This Help guide provides written instructions for
-the interface and each analysis feature. Open it at any time from **Help** in
-the sidebar or jump directly to a section with a **?** icon. If a word is
-unfamiliar, the [Glossary](./glossary.md) says what it means.
+Wordflow helps you explore a collection of texts, such as interview transcripts, speeches, news articles or social media posts. You can count words, read every use of a word with the words around it, follow a subject over time, find recurring themes, collect quotations, and code texts by hand or with the help of an AI model. No programming is needed.
 
-## Overview
+Open Help at any time from **Help** at the bottom of the sidebar, or click a **?** icon to go straight to the section about the control beside it. If a word is unfamiliar, the [Glossary](./glossary.md) says what it means.
 
-Wordflow offers an interface that prioritises ease of use and efficient navigation. The main user interface includes the following main sections, systematically presented in three primary columns.
+## Two words to know
 
-![Wordflow main view](tutorials/assets/ldaca_main.png)
+- A **Data Block** is a table of your data. Each row is one text: a document, a post, a comment or a speech. One column holds the text, and the others hold information about it, such as its date, author or source.
+- A **Project** keeps one piece of research together: its Data Blocks, your analyses and their results. Wordflow saves it as you work.
 
-1.	Views: Choose and customise which tool to use.
-2.	Data Blocks: Select the Data Block to analyse.
-3.	Tasks: Show the progress of longer tasks.
-4.	Project Graph: Manage all processible and produced Data Blocks.
-5.	Data Editor: View and edit Data Blocks as a table: the ones you select, and any you pin there.
-6.	Tool Interface: The main interface of the selected analytic tool.
-7.	Data folder: where Wordflow keeps your Projects and files.
-8.	Appearance: Switch between the light and dark themes.
-9.	Help and Feedback: When you encounter problems.
+Every tool works on Data Blocks, and a result can become a new Data Block. So the result of one tool can be the starting point of another. For example, search for *housing* in Concordance, add the matches to the Project, then chart them over time in Trends.
 
-For detailed explanation of how each of the above sections work, please refer to [User Interface Overview](./ui.md).
+## Your first session
 
+1. **Create a Project** in the [Data Loader](./data-loader.md).
+2. **Upload your files, then add them to the Project**, or import sample data to try the tools first. Each file you add becomes a Data Block.
+3. **Check and tidy your data** if it needs it. The [Data Editor](./ui.md#help-ui-data-viewer) changes a Data Block's columns, for example to clean text or to read a column as dates. The [Data Builder](./preprocessing.md) makes new Data Blocks, for example from the rows that pass a filter.
+4. **Run an analysis.** Open a tool, drag a Data Block onto it and choose its settings. **Preview** checks them quickly, and **Run** works through all of your data.
+5. **Keep or share the result.** **Add to Project** makes it a Data Block. Tables download as CSV or Excel files and charts as images, and [Export](./export.md) saves Data Blocks as files such as CSV or Excel, or a whole Project as one ZIP file.
 
-## Concept: How the Analyses Interoperate
-Wordflow's analyses are designed to work together seamlessly, allowing you to conduct comprehensive text analyses. Here’s how the components interact:
-- **Data Block**: Tabular data consists of at least one column of analysable textual contents. Each row represents a unit of text (document, post, comment, speech etc.) and its associated metadata in columns. A Data Block can be viewed as a collection of texts with various types of metadata.
-- **Project**: A set of Data Blocks that can be processed, analysed and derived from each other. The Project is a virtual space where the user uploads, processes and manipulates all relevant Data Blocks to a project or task. The Project is visualised as a graph of interconnecting Data Blocks, where the links indicates how new Data Blocks are derived from their parent Data Blocks through various operations. The user can select, rename, clone, export, or delete the Data Blocks in the Project Graph.
+## Which tool for which question
 
-The Data Block is the fundamental analytic unit across Wordflow, serves as both input and output so that the result of one analysis can be processed by any other seamlessly. 
-The text corpus and metadata can be uploaded to Wordflow then loaded as a Data Block to an active Project.
-Data Builder tools (such as filtering, grouping, joining, sampling, and stacking) create new Data Blocks in the Project and leave their sources unchanged, while the Data Editor adds or changes columns of a Data Block in place. The main steps are:
+Each tool has its own Help page.
 
-- Data Loader: Upload your text files and load the text corpus (e.g., interview transcripts, articles) into a Project.
-- Data Editor and Data Builder: Clean and add columns in place with the Data Editor, and make new Data Blocks (filter, group, join, segment, aggregate, sample, deduplicate, stack) with the Data Builder.
-- Analysis Modules: Select from available tools (such as frequency analysis, quotation extraction, topic modelling, or concordance analysis) to process your data.
--	Results Integration: Combine the findings from different modules to gain holistic insights, e.g., linking topics to historical trends.
-- Export & Share: Export your results in various formats (CSV or Excel tables, chart images, or a whole Project as a ZIP archive) and share them with your collaborators.
+| You want to | Use |
+|---|---|
+| Count the most common words, or find the words that set one collection apart from another | [Frequency](./token-frequency.md) |
+| Read every use of a word or phrase, with the words around it | [Concordance](./concordance.md) |
+| See how the number of texts changes over time, or between groups | [Trends](./sequential-analysis.md) |
+| Find recurring themes without deciding them in advance | [Topic Modelling](./topic-modeling.md) |
+| Collect what people are reported to have said, and who said it | [Quotation](./quotation.md) |
+| Code texts with your own codebook, by hand or with an AI model | [Annotation](./annotation.md) |
+
+## The Wordflow window
+
+The window has three columns: the sidebar on the left, the tool you are using in the middle, and your Project on the right.
+
+![The Wordflow main window with its parts numbered 1 to 9: the sidebar on the left, a tool in the middle, and the Project Graph above the Data Editor on the right](tutorials/assets/ldaca_main.png)
+
+[User Interface Overview](./ui.md) explains each part: Views, Data Blocks, Tasks, the Project Graph, the Data Editor, the tool itself, the data folder, Appearance, and Help and Feedback.
 
 ## How to use the help icons
 
-- Click a **?** icon next to a control to jump straight to its explanation.
-- Help will scroll to that section and briefly highlight it.
-- If a help link is missing, you will see a toast and Help will stay closed.
+- Click a **?** icon beside a control to open Help at its explanation, highlighted for a moment.
+- Point to a **?** for a short reminder without opening Help.
+- If a **?** has no Help section yet, a short message says so and Help stays closed.
 
-## Quick start (first session)
+## Other Help pages
 
-1. **Create or open a Project** so your work is saved together.
-2. **Upload files** or import sample data to explore quickly.
-3. **Clean, reshape, and join** your data if needed, with the Data Editor and the Data Builder.
-4. **Run analyses** like frequency, concordance, or topic modelling.
-5. **Export** results for sharing or downstream work.
-
-## Help sections
-
-- [User Interface Overview](./ui.md): learn what each section of the main screen does.
-- [Data Loader](./data-loader.md): create Projects and upload data.
-- [Data Builder](./preprocessing.md): make new Data Blocks by filtering, grouping, joining, segmenting, aggregating, sampling, deduplicating, and stacking.
-- [Frequency](./token-frequency.md): count and explore common terms.
-- [Concordance](./concordance.md): inspect terms in context.
-- [Topic Modelling](./topic-modeling.md): discover themes with native semantic clustering.
-- [Trends](./sequential-analysis.md): count documents over time or along an ordered number.
-- [Quotation extraction](./quotation.md): capture quoted segments with context.
-- [Annotation](./annotation.md): label text manually or with a configured AI provider.
-- [Export](./export.md): download tables or reports.
-- [Settings](./settings.md): what each setting does, and when Contextual Hints and Suggestions appear.
-- [Glossary](./glossary.md): what Wordflow's own words and the technical terms mean, such as Data Block, passage, token and tokeniser.
+- [User Interface Overview](./ui.md): what each part of the window does.
+- [Data Loader](./data-loader.md): create Projects, upload your files and add them to a Project.
+- [Data Builder](./preprocessing.md): make new Data Blocks from the ones you have, for example keep only some rows, make one Data Block for each group, or add columns from a second table.
+- [Export](./export.md): download Data Blocks or a whole Project.
+- [Settings](./settings.md): what each setting does, and when hints and suggestions appear.
+- [Glossary](./glossary.md): what Wordflow's own words and the technical terms mean, such as Data Block, passage and token.
 
 ## Questions to check your understanding
 
 **Q: What is a Project?**
 
-A Project is a saved container for your Data Blocks, settings, and analysis outputs. Think of it as a project folder inside the app.
+One piece of research, kept together: your Data Blocks, your analyses and their results. Think of it as a project folder inside Wordflow.
+
+**Q: What is the difference between the Data Editor and the Data Builder?**
+
+The Data Editor changes the columns of a Data Block you already have. The Data Builder makes a new Data Block and leaves the one it came from unchanged.
 
 **Q: Why are there separate Help pages?**
 
-Each page focuses on a single area so you can learn in small steps and jump directly from a help icon.
+Each page covers one tool, so you can learn in small steps and a **?** icon can take you straight to the right place.

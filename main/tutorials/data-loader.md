@@ -4,388 +4,526 @@
 
 <h1 id="help-data-loader-section">Data Loader</h1>
 
-The Data Loader is the entry point of the application and must be configured before any analysis can be performed. It comprises three main panels: the active Project panel, the Project manager, and the files and uploads section.
+The Data Loader is where you start. Here you make a **Project** (one piece of
+research, kept together), bring in your files, and turn them into **Data
+Blocks**: the tables every tool works on. For example, a folder of 40
+interview transcripts becomes one Data Block with 40 rows.
 
-![Data Loader screenshot](tutorials/assets/data_loader.png)
+Getting data in takes two steps:
 
-<h2 id="help-data-loader-active-workspace">Active Project overview</h2>
+1. **Upload** copies files into Wordflow's file list. Your originals are not
+   changed, and nothing can be analysed yet.
+2. **Add** turns a file in the list into a Data Block in the open Project.
 
-![Active Project screenshot](tutorials/assets/data_loader/active_workspace.png)
+![The Data Loader: the Project panels at the top, Files & uploads below, and the Project Graph on the right](tutorials/assets/data_loader.png)
 
-The active Project panel displays the currently open Project along with its associated Data Blocks. From here you can rename the Project or update its description; to close it, use **Close** in the Project manager. When no Project is open, this panel shows the option to create a new, empty Project. Your work is saved automatically.
+## In short
 
-- Verify the correct Project is open before starting any analysis.
-- Create or rename a Project as needed.
+1. Type a name and click **Create Project**. See [Create a Project](#help-data-loader-create-workspace-name).
+2. Click **Upload files** or **Upload folder**, or try **Import sample data**. See [Upload files and folders](#help-data-loader-upload-button).
+3. Click **Preview** on a file to check that Wordflow reads it as you expect.
+4. Click **Add** on a file, or **+** on a folder, then **Add to Project**. See [Add a file to the Project](#help-data-loader-add-button).
+5. Click the new Data Block in the Project Graph, at the top right, to see it as a table.
 
-<h2 id="help-data-loader-create-workspace-name">Project name input</h2>
+## On this page
 
-![Create Project screenshot](tutorials/assets/data_loader/create_workspace.png)
+- [Which files Wordflow can read](#help-data-loader-file-kinds)
+- [Create a Project](#help-data-loader-create-workspace-name)
+- [Project manager](#help-data-loader-workspace-manager)
+- [Files & uploads](#help-data-loader-files-section)
+- [Upload files and folders](#help-data-loader-upload-button)
+- [Add a file to the Project](#help-data-loader-add-button)
+- [Add a folder or a ZIP](#help-data-loader-add-folder)
+- [JSON files](#help-data-loader-json)
+- [Import sample data](#help-data-loader-import-sample-button)
+- [Import LDaCA collections](#help-data-loader-import-ldaca-button)
+- [Organising files](#help-data-loader-file-organisation)
+- [Citation notices](#help-data-loader-citation-notice) and [Troubleshooting](#help-data-loader-troubleshooting)
 
-This field is visible only when no Project is currently active. Use it to specify a name for a new empty Project. Choose a descriptive name that reflects the project or dataset (e.g. the project title or dataset identifier). An optional description can also be provided at this stage.
+<h2 id="help-data-loader-file-kinds">Which files Wordflow can read</h2>
 
-Project names are not unique identifiers: the application allows multiple Projects to share the same name, each stored in a separate directory. Using identical names for different Projects is strongly discouraged, as it can cause confusion when managing or revisiting Projects.
+Upload what you have, then add it as the table says.
 
-<h2 id="help-data-loader-create-workspace-button">Create Project button</h2>
+| What you have | Click | What it becomes |
+|---|---|---|
+| A folder of plain text files (`.txt`), one text in each | **+** on the folder | One Data Block with one row for each file; the text is in the `document` column |
+| A ZIP of plain text files (a ZIP is one file that holds many, compressed) | **Add** | The same as a folder |
+| One plain text file | **Add** | One row for each line of the file, in a column named `text` |
+| A spreadsheet: Excel (`.xlsx`, `.xls`, `.xlsm`, `.xlsb`) or `.ods` | **Add** | One Data Block for each sheet you tick, named after the file and sheet, such as _hansard_Speeches_ |
+| A CSV or TSV file (a table saved as text, with commas or tabs between columns) | **Add** | One Data Block; each line is a row |
+| Word (`.docx`) or PDF files | Not read | Save each as plain text (`.txt`) first, and upload those; see [Saving Word files as plain text](#help-data-loader-word-to-text) below |
 
-Clicking this button creates a new Project with the specified name and optional description.
+**Good to know**
 
-- The newly created Project becomes the active Project immediately.
-- **An active Project is required before files can be loaded and analysed.**
-- If files are waiting to be added (a note above the name says which), their
-  Add window opens as soon as the Project is created.
+- **Plain text must be saved as UTF-8**, the usual way of saving text today.
+  A text file saved another way is skipped, and a message says so.
+- <span id="help-data-loader-word-to-text"></span>**Saving Word files as plain
+  text.** In Word, choose *Save As* and the file type *Plain Text (.txt)*.
+  Word then asks how to save the text: choose *Other encoding*, then
+  *Unicode (UTF-8)*. Do this for each transcript, and put the `.txt` files in
+  one folder.
+- Wordflow also reads files that other programs write: JSON (`.json`,
+  `.jsonl`, `.ndjson`; see [JSON files](#help-data-loader-json)), and the
+  compact table files Parquet, Avro and Arrow (`.parquet`, `.avro`, `.arrow`,
+  `.ipc`, `.feather`).
+- **Files of any other kind are stored but not listed**, because they cannot
+  become Data Blocks. Uploaded Word or PDF files do not show in the file list.
 
-<h2 id="help-data-loader-rename-workspace-input">Rename Project input</h2>
+<h2 id="help-data-loader-create-workspace-name">Create a Project</h2>
 
-Use this field to rename the currently active Project. Renaming is useful when the project scope evolves or when you want a more organised Project list. The Project description can also be updated from this field.
+A Project keeps your Data Blocks, analyses and results together. You need an
+open Project before you can add files to it.
 
-<h2 id="help-data-loader-unload-button">Close Project</h2>
+![The Create Project panel, with the name and description boxes](tutorials/assets/data_loader/create_workspace.png)
 
-Click **Close** beside the open Project in the Project manager (the open Project is always listed first). Closing does not delete anything.
+The **Create Project** panel shows when no Project is open.
 
-- Use this to switch between Projects, or open another Project directly with its **Open** button.
-- A closed Project stays in the Project manager; click **Open** to continue working on it.
+1. Type a name in **Project name**, such as the title of your study.
+2. If you like, type a note in **Optional description**.
+3. Click **Create Project**.
 
-<h2 id="help-data-loader-workspace-manager">Project manager overview</h2>
+Two Projects can have the same name. Give each its own, or you will not be
+able to tell them apart.
 
-![Project manager screenshot](tutorials/assets/data_loader/workspace_manager.png)
+<h3 id="help-data-loader-create-workspace-button">The Create Project button</h3>
 
-The Project manager lists all saved Projects, enabling you to switch between Projects and maintain an organised inventory.
+**Create Project** makes the Project and opens it straight away. It is greyed
+out until you type a name. If files are waiting to be added, a note above the
+name says which, and their Add window opens once the Project is created.
 
-- Click **Open** to make a Project the active Project. The open Project is listed first and highlighted, with a **Close** button.
-- Click the star beside a Project's name to mark it as a favourite. Favourites are listed after the open Project, then the others by most recent change.
-- Review the last-modified timestamp and Data Block count to confirm you are opening the intended Project.
-- Click **Import Project** to add a Project from a ZIP archive, such as one downloaded from another Wordflow.
-- Click **Download** to export the entire Project as a ZIP archive. The archive contains Project metadata and Data Blocks together with compatible Tabs, completed or otherwise terminal Analyses, their durable Results and declared Artifacts, and the immutable query inputs needed to reopen them. Queued and running Analyses are omitted and their exported Tabs are empty. If the Project contains Analysis history written by a newer incompatible version, Wordflow preserves it in the saved Project but omits it and its dependent history from the portable ZIP; a warning reports the omitted Tab and Analysis counts during download or import. Data Blocks and retained query inputs are stored in [Parquet](https://parquet.apache.org/) format (a compressed, column-oriented binary format that preserves data types exactly and is far more compact than CSV). Because Parquet is a well-supported open standard, the downloaded files can also be opened directly in tools such as Python (pandas/polars), R, or DuckDB. The ZIP is saved to your browser's default downloads folder (or your system Downloads folder in the desktop app). You can import the ZIP (**Import Project**) into another instance of the application to resume your work there, for example when sharing a Project with a collaborator or moving between a local installation and a hosted server.
-- Click **Delete** to permanently remove a Project that is no longer needed.
-- Click the **…** beside a Project's name to read its description.
+<h2 id="help-data-loader-active-workspace">The open Project</h2>
+
+The **Active Project** panel shows which Project is open, how many Data
+Blocks it has, and when it was made and last changed.
+
+![The Active Project panel, with Rename Project and Project description](tutorials/assets/data_loader/active_workspace.png)
+
+Your work is saved as you go; there is no Save button.
+
+<h3 id="help-data-loader-rename-workspace-input">Rename Project</h3>
+
+To change the name of the open Project, type the new name under **Rename
+Project** and click **Rename**. To change its note, type under **Project
+description** and click **Update description**.
+
+<h2 id="help-data-loader-workspace-manager">Project manager</h2>
+
+The **Project manager** lists every Project you have saved.
+
+![The Project manager, with the open Project listed first and highlighted](tutorials/assets/data_loader/workspace_manager.png)
+
+- **Open** opens a Project. The open Project is listed first and highlighted.
+- **The star** beside a name marks a favourite. Favourites are listed after
+  the open Project, then the others, most recently changed first.
+- **…** beside a name shows the Project's description.
+- **Download** saves the whole Project as one ZIP file in your Downloads
+  folder.
+- **Import Project** adds a Project from such a ZIP file.
+- **Delete** removes a Project for good, after you confirm.
 
 ![A Project's description, opened from the … beside its name](tutorials/assets/data_loader/project_description.png)
 
-<h2 id="help-data-loader-files-section">Files and uploads section</h2>
+**Sharing or moving a Project.** Click **Download**, send the ZIP to a
+colleague or copy it to another computer, and use **Import Project** there.
+This also moves a Project between the desktop app and a Wordflow server.
 
-![Files section screenshot](tutorials/assets/data_loader/files_section.png)
+**Good to know**
 
-This panel is used to bring data into the application. It supports file and folder uploads, sample data imports, LDaCA imports, and adding files to the active Project as Data Blocks. You can also create subfolder structures, reorganise files via drag-and-drop, and remove files that are no longer needed.
+- The ZIP holds the Data Blocks, the analysis tabs and their finished results.
+  An analysis that was waiting or running is left out, and its tab is empty.
+- Results made by a newer version of Wordflow that this version cannot read
+  stay in your saved Project but are left out of the ZIP. A warning says how
+  many tabs and analyses were left out.
+- Inside the ZIP, each Data Block is a
+  [Parquet](https://parquet.apache.org/) file: an open format for tables,
+  much smaller than CSV, that Python and R can open directly.
+
+<h3 id="help-data-loader-unload-button">Close a Project</h3>
+
+Click **Close** beside the open Project. Closing deletes nothing: the Project
+stays in the list, and **Open** brings it back. To change to another Project,
+you need not close first: click **Open** on the other one.
+
+<h2 id="help-data-loader-files-section">Files & uploads</h2>
+
+The **Files & uploads** panel is Wordflow's file list: every file you have
+uploaded or imported. Files here belong to you, not to one Project, so you
+can add the same file to several Projects.
+
+![The Files & uploads panel, with the upload and import buttons above the file list](tutorials/assets/data_loader/files_section.png)
+
+The buttons above the list bring files in, and the buttons on each row add
+it to the Project. If a file you expect is missing, click the refresh button
+at the top right of the panel.
 
 <h2 id="help-data-loader-upload-button">Upload files and folders</h2>
 
-Use **Upload files** to select one or more loose files. Use **Upload folder** to
-select one folder and preserve its root and nested structure. You can also drop
-loose files, folders, or a mixture of both onto the file list. If folder drop is
-not supported in the current browser, use **Upload folder** instead.
+Uploading copies files from your computer into the file list. There are three
+ways:
 
-Before uploading, Wordflow checks the complete selection for invalid paths,
-duplicate destinations, and conflicts with existing User Files. If any path
-conflicts, nothing is uploaded and the dialog lists every path to resolve.
-Existing folders can be reused, but existing files are never overwritten.
+- **Upload files**: choose one or more files.
+- **Upload folder**: choose one folder. Its subfolders come with it.
+- **Drag and drop**: drop files, folders, or both onto the file list. If your
+  web browser does not accept a dropped folder, use **Upload folder**.
 
-Wordflow does not limit the size of a file. On a shared Wordflow server, your
-uploads count toward your storage space, and an upload larger than the space
-you have left is refused when it starts. Before uploading more than 50 MB on a
-shared server, Wordflow reminds you that the server is for trying Wordflow out:
-it is shared with other people and slow with a full corpus of that size. For
-large corpora, install the [desktop app](https://sih.tools/wordflow) and work
-on your own computer; or choose **Upload anyway** and expect some tools to run
-slowly.
+**While an upload runs**
 
-Before an upload of more than 1,000 files, in the desktop app too, Wordflow
-advises a ZIP. Each file is sent and stored separately, so thousands of files
-take a long time (about 26,000 small text files took more than an hour), and
-the file list is slow to show them afterwards. Compress the folder into a ZIP
-file and upload that: it uploads as one file, and **Add** makes the same Data
-Block from it, with one row per text file. The ZIP shows as one file in the
-list, so its documents cannot be previewed or added one by one. **Upload
-anyway** sends the files as they are.
+- It shows in the **Tasks** panel as **L - Upload**, with how much has been
+  sent, the speed and the time left. You can keep working in other tools.
+- **Cancel** (in the Data Loader) or **Stop** (in Tasks) ends it at once. Files
+  already sent are kept; a file only partly sent is not.
+- Reloading or closing the page ends an upload, so Wordflow asks first.
+- If nothing is sent for a minute, the upload stops and says so. Some
+  networks, such as campus networks, hold back large uploads.
 
-Each upload appears in the **Tasks** panel as **L - Upload**, with how much has
-been sent, the speed, and the time left; for several files it also shows which
-file is being sent. It keeps going while you work in other views. **Stop** (in
-Tasks) or **Cancel** (in the Data Loader) ends it at once; a file that was only
-partly sent is not kept, while files and folders already completed are. If an
-upload makes no progress for a minute, it stops and says so: some networks,
-such as campus networks, hold large uploads. Reloading or closing the page
-ends an upload, so Wordflow asks first. A folder that is receiving an upload
-cannot be deleted or moved until the upload finishes or you stop it. Dot-prefixed files and folders and `Thumbs.db`
-files are skipped and reported in the completion message. Source folders that
-contain no uploadable files are not created.
+**Before an upload starts, Wordflow checks it**
 
-Supported loadable formats:
+- **Nothing is ever overwritten.** If a file of the same name is already in
+  the same place, nothing is uploaded and a window lists every clash. Rename
+  or move the files and try again.
+- **More than 1,000 files:** Wordflow advises a ZIP, because files are sent
+  one by one (about 26,000 small text files took more than an hour). Make a ZIP
+  of the folder and upload that: **Add** makes the same Data Block from it. To
+  make a ZIP, right-click the folder and choose *Compress* (Mac) or *Compress
+  to ZIP file* (Windows). **Upload anyway** sends the files as they are.
+- **More than 50 MB on a shared Wordflow server:** Wordflow reminds you that
+  the server is for trying Wordflow out, and is slow with a large collection.
+  Install the [desktop app](https://sih.tools/wordflow) for those, or choose
+  **Upload anyway**.
 
-- Delimited tables: `.csv`, `.tsv`
-- JSON: `.json`, `.jsonl`, `.ndjson`
-- Columnar tables: `.parquet`, `.avro`, `.arrow`, `.ipc`, `.feather`
-- Spreadsheets: `.xlsx`, `.xls`, `.xlsm`, `.xlsb`, `.ods` (a Data Block from a spreadsheet is named after the file and sheet, such as
-  _hansard_Speeches_)
-- UTF-8 text: `.txt`, `.text`, `.md`, `.rst`, `.log`
-- UTF-8 document archives: `.zip`
-- Folders of text documents (use the **+** button on a folder row)
+**Good to know**
 
-The application stores other uploaded files, but the Data Loader hides them
-because they cannot become Data Blocks. Folders remain visible even when they
-contain no supported files.
+- Wordflow sets no limit on the size of one file. On a Wordflow server, uploads
+  count towards your storage space, and one larger than the space you have
+  left is refused.
+- A ZIP shows as one file. Its texts cannot be previewed or added one by one.
+- Files and folders whose names start with a dot, and `Thumbs.db` files, are
+  skipped, and the closing message says so.
+- A folder that is receiving an upload cannot be deleted or moved until the
+  upload ends.
 
-Supported file types can be previewed before being added to the Project as a
-Data Block.
+<h2 id="help-data-loader-add-button">Add a file to the Project</h2>
 
-A JSON file need not be a table, so its preview has a **Rows from** menu:
-choose which list of records becomes the rows. For example, an OCR tool's file
-may hold its text blocks under _pages › parsing_res_list_ and the detected
-boxes under _pages › layout_det_res › boxes_. Wordflow lists every place that
-holds records, with how many rows each gives, and picks the one with the most
-text first. Each record becomes a row and its fields become columns:
+**Add** turns a file in the list into a Data Block in the open Project. Each
+file row has four buttons. In a narrow window they show as icons without
+words; point to one to see its name.
 
-- A field whose values are all whole numbers, decimals, true/false or text
-  keeps that type; a field that mixes them becomes text.
-- Lists and objects inside a record are kept as JSON text, such as
-  `[1, 2, 3, 4]`; empty values (`null`) stay empty.
-- Plain values of the levels above the records are copied onto every row,
-  named after their place (_pages.width_), and _pages.number_ says which page
-  a row came from. If a record already has a field with that name, the copied
-  value's column ends in _(parent)_, so both are kept.
+![A file row with its Preview, Add, Download and Delete buttons](tutorials/assets/data_loader/file_operations.png)
 
-A JSON Lines file (`.jsonl`, `.ndjson`) is read as a list with one record per
-line. Unusual characters inside the text, such as the Unicode line separator
-some multilingual sources contain, do not end a record.
+| Button | What it does |
+|---|---|
+| **Preview** | Shows the first rows of the file as a table, so you can check it before adding |
+| **Add** | Opens the Add window. Check the preview there, then click **Add to Project** |
+| **Download** | Saves the file to your computer |
+| **Delete** (the bin) | Removes the file from the file list, after you confirm |
 
-<span id="help-data-loader-add-folder"></span>
-A ZIP archive or a whole folder becomes a document table with one row per text
-document. The table records each document's path (relative to the ZIP or
-folder), filename stem, extension, and complete text. The rules are the same
-for both:
+![The Add File window, with a preview of the first rows and the Add to Project button](tutorials/assets/data_loader/add_file_dialog.png)
 
-- Only `.txt`, `.text`, `.md`, `.rst` and `.log` files become rows, including
-  those in subfolders. Other files, such as PDF, Word, spreadsheets, CSV
-  metadata tables, and files with no extension, are skipped.
-- Text files must be UTF-8; other encodings are skipped.
-- Hidden and system files (`.DS_Store`, `__MACOSX`, `._*`, `.git`) are ignored,
-  and links inside a folder are not followed.
-- After adding, a message lists the skipped files by extension, for example
+After **Add to Project**, the new Data Block appears in the Project Graph and
+in the **Data Blocks** list. Click it to see it as a table in the Data Editor.
+
+- **A spreadsheet with several sheets** opens a list of its sheets instead.
+  Tick the sheets you want, and click a sheet to preview it. Each ticked sheet
+  becomes its own Data Block.
+- **A folder** has a **+** button in place of **Add**. See
+  [Add a folder or a ZIP](#help-data-loader-add-folder).
+
+**Good to know**
+
+- **Maximise preview**, beside the close button of the Preview and Add
+  windows, gives the window the whole screen, and **Restore size** brings it
+  back.
+- **Dragging a file or folder row onto the Project Graph** does the same as
+  **Add** or **+**. The graph shows **Drop to add to the Project**; where you
+  drop does not matter. Dropping a row inside the file list moves it instead.
+- **With no Project open**, **Add** and dragging still work: the files wait,
+  and a note above **Create Project** names them. Create or open a Project and
+  the Add window opens. The files stop waiting if you click **Cancel** in the
+  note, add something else, or go to another tool. They stay in the file
+  list.
+- A Parquet file can mark a category column as ordered. Wordflow cannot read
+  that order: it lists the values A to Z and names the column in a message. To
+  set the order, click the column's type in the Data Editor and choose
+  **Category**.
+
+<h2 id="help-data-loader-add-folder">Add a folder or a ZIP</h2>
+
+A folder or a ZIP can hold texts, tables, or both. Click a folder's **+**, or
+**Add** on a ZIP, and the Add window asks how to read it.
+
+| Choice | What you get |
+|---|---|
+| **Texts as one Data Block** | One Data Block, with one row for each text file. The window opens on this choice |
+| **Tables as separate Data Blocks** | One Data Block for each table file you tick |
+| **JSON records as one Data Block** | One Data Block from the JSON files you tick; shown only when there are some. See [JSON files](#help-data-loader-json) |
+
+<h3 id="help-data-loader-add-folder-texts">Texts as one Data Block</h3>
+
+Every text file in the folder and its subfolders, or in the ZIP, becomes one
+row. The Data Block has four columns:
+
+| Column | What it holds |
+|---|---|
+| `file_path` | Where the file is, inside the folder or ZIP |
+| `base_name` | The file's name without its ending, such as *2021_01_17_SmithInterview* |
+| `extension` | The file's ending, such as *.txt* |
+| `document` | The whole text of the file |
+
+![The Add Folder window on Texts as one Data Block, with a preview of the four columns](tutorials/assets/data_loader/folder_add_dialog.png)
+
+**Good to know**
+
+- Only `.txt`, `.text`, `.md`, `.rst` and `.log` files become rows. PDF,
+  Word, spreadsheets, CSV tables, files with no ending, and text files not
+  saved as UTF-8 are skipped.
+- After adding, a message counts the skipped files by ending, for example
   *50 files skipped while loading: pdf - 30, xlsx - 10, docx - 5, csv - 4,
   exe - 1*.
-- A folder's text files together must fit within the single-file size limit.
+- A folder can hold at most 100,000 files, and its texts about 1 GB together.
+- A ZIP inside a folder or another ZIP is never opened. The window names it;
+  add that ZIP on its own.
 
-When you add a folder (its **+** button) or a ZIP archive (**Add**), choose
-how to load it:
+<h3 id="help-data-loader-add-folder-tables">Tables as separate Data Blocks</h3>
 
-- **Texts as one Data Block** (default) follows the document rules above.
+This choice lists every table file in the folder and its subfolders, or in
+the ZIP: CSV, TSV, JSON, Parquet, Avro, Arrow and spreadsheets. A spreadsheet
+with several sheets is listed once for each sheet, such as
+_survey.xlsx › Responses_ and _survey.xlsx › Codes_.
 
-  ![Add Folder dialog in Texts mode, with a preview of the document table](tutorials/assets/data_loader/folder_add_dialog.png)
+1. Tick the tables you want, or use **Select all** or **Select none**. None
+   is ticked at first.
+2. Click a name to preview that table.
+3. Click the button, which says how many Data Blocks will be added.
 
-- **Tables as separate Data Blocks** lists every table file in the folder and
-  its subfolders, or inside the ZIP (CSV, TSV, JSON/JSONL, Parquet, Avro,
-  Arrow/IPC, and spreadsheets). A spreadsheet with several sheets is listed
-  once per sheet, such as _survey.xlsx › Responses_ and _survey.xlsx › Codes_.
-  Tick the tables you want, or use **Select all** or **Select none**, and click
-  a name to preview it; the preview's heading says which table it shows. Each
-  ticked table becomes its own Data Block named after the file (and the sheet,
-  for a spreadsheet). No table is ticked at first, and the button shows how
-  many Data Blocks will be added. A table that can't be added, such as an
-  empty sheet, is left out: after adding the others, a window lists each one
-  and why, and stays open until you click **OK**.
+Each ticked table becomes its own Data Block, named after the file (and the
+sheet).
 
-  ![Add Folder dialog in Tables mode, with one of two table files ticked](tutorials/assets/data_loader/folder_add_tables.png)
+![The Add Folder window on Tables as separate Data Blocks, listing two table files above a preview](tutorials/assets/data_loader/folder_add_tables.png)
 
-- **JSON records as one Data Block** appears when there are JSON or JSON
-  Lines files. Every ticked JSON file is read the same way, from the place
-  chosen under **Rows from**, and together they become one Data Block whose
-  first column, _file_path_, names the file each row came from. If the
-  records have a _file_path_ field of their own, it is kept as
-  _file_path (record)_. The place under **Rows from** starts as the one that
-  suits the first ticked file, and stays as you set it once you choose one.
-  All JSON files are ticked at first. A folder or ZIP holding JSON files and
-  no text files
-  opens in this mode. A file that isn't valid JSON, isn't saved as UTF-8, or
-  has no records at the chosen place is left out, and the others are added.
-  Clicking such a file shows, instead of its preview, that it would add no
-  rows: untick it, or choose a place under **Rows from** that it has, and
-  every ticked file is read there. A window then lists each file left out
-  and why, such as _p2.json — Not valid JSON (line 3)_; click **OK** to
-  close it. In Tables mode each JSON file becomes its own Data Block, so each
-  is read on its own: from the place that suits it, or the one you choose
-  under **Rows from** while previewing that file.
+A table that cannot be added, such as an empty sheet, is left out. The others
+are added, and a window lists each one left out and why.
 
-A Parquet file can mark a category column as ordered, for example one saved by pandas. Wordflow can't read that order, so the column's values are listed A to Z and a message names the column. Click the column's type in the Data Editor and choose **Category** to set the order.
+**Texts with a table of details beside them.** Many collections keep the
+texts as files, and each text's date, speaker or source in a CSV. Add the
+texts with **Texts as one Data Block** and the CSV with **Tables as separate
+Data Blocks**, from the same folder or ZIP. Then use
+[Join](./preprocessing.md#help-preprocessing-join-section) in the Data Builder
+to bring them together: match `base_name` in the texts with the column of
+your CSV that holds the file names. The names must be written the same way in
+both, without the `.txt` ending.
 
+<h2 id="help-data-loader-json">JSON files</h2>
 
-A ZIP inside a folder, or inside another ZIP, is never opened: the window
-names it, and it is listed as skipped in Texts mode. Add the ZIP on its own to
-load its contents.
+JSON is a format programs use to pass data on, such as the file a text
+scanning (OCR) tool or a social media download writes. Most researchers never
+need this section.
 
-To use a metadata table that sits beside the texts, add the texts in Texts
-mode and the CSV in Tables mode (from the same folder or ZIP), then join them
-on `base_name`.
+A JSON file need not be a table: it can hold several lists, one inside
+another. So the Preview and Add windows have a **Rows from** menu, where you
+choose which list becomes the rows.
+
+- Wordflow lists every place in the file that holds records, with the number
+  of rows each gives, and starts on the one with the most text.
+- For example, an OCR tool's file may hold its text blocks under
+  _pages › parsing_res_list_ and its boxes under
+  _pages › layout_det_res › boxes_.
+- Each record becomes a row, and each of its fields a column.
+
+**Good to know**
+
+- A field keeps its type when all its values are whole numbers, decimals,
+  true or false, or text. A field that mixes them becomes text.
+- A list or a group of fields inside a record is kept as JSON text, such as
+  `[1, 2, 3, 4]`. Empty values stay empty.
+- Plain values from the levels above the records are copied onto every row
+  and named after their place, such as _pages.width_; _pages.number_ says
+  which page a row came from. If a record has a field of the same name, the
+  copied column's name ends in _(parent)_.
+- A JSON Lines file (`.jsonl`, `.ndjson`) holds one record on each line.
+
+**Several JSON files as one Data Block.** In the Add window of a folder, a
+ZIP or a selection, choose **JSON records as one Data Block**.
+
+- All JSON files are ticked at first, and every ticked file is read from the
+  place chosen under **Rows from**. It starts on the place that suits the
+  first ticked file, and stays as you set it once you choose.
+- The first column, _file_path_, names the file each row came from. A
+  _file_path_ field of the records' own is kept as _file_path (record)_.
+- A folder or ZIP with JSON files and no text files opens on this choice.
+- A file that is not valid JSON, is not saved as UTF-8, or has no records at
+  the chosen place is left out. The others are added, and a window lists each
+  file left out and why, such as _p2.json — Not valid JSON (line 3)_.
+- Clicking a file that would add no rows says so in place of its preview.
+  Untick it, or choose a place under **Rows from** that it has.
+
+**JSON files of different shapes.** Choose **Tables as separate Data Blocks**
+instead. Each JSON file becomes its own Data Block, read from the place that
+suits it, or the one you choose under **Rows from** while previewing it.
 
 <h2 id="help-data-loader-import-sample-button">Import sample data</h2>
 
-Use this option to import curated sample datasets from the Wordflow sample-data repository. These are intended for first-time users to explore the app's capabilities.
+**Import sample data** brings in ready-made collections, so you can try each
+tool before you load your own files.
 
-Tick one or more datasets and click **Import selected**. Each dataset shows its size and the tools it suits, a quote icon for its citation, and **✓ Imported** once it is in your files. Imported datasets appear under the **sample_data** folder.
+1. Click **Import sample data**.
+2. Tick one or more collections. Each shows its size and the tools it suits.
+3. Click **Import selected**. The collections appear in the file list under
+   the **sample_data** folder, and are marked **✓ Imported** in the window.
+4. In the file list, open the **sample_data** folder and click **Add** on a
+   file, then **Add to Project**. Importing only brings the files in; this
+   step makes the Data Block.
 
-All sample data is publicly available and may be freely tested or removed. If sample data is used in a research output, please cite <img alt="citemark" src="references/assets/mark_ref.png" style="display: inline; height: 1em; vertical-align: middle;"> the dataset appropriately.
+![The Import sample content window: each collection with the tools it suits, its size and ✓ Imported](tutorials/assets/data_loader/sample_data_dialog.png)
 
-![Import sample content dialog](tutorials/assets/data_loader/sample_data_dialog.png)
+All sample data is public: try it freely, and delete it when you have
+finished. If you use it in a publication, cite it: the quote icon
+<img alt="quote icon" src="references/assets/mark_ref.png" style="display: inline; height: 1em; vertical-align: middle;">
+beside a collection shows how.
 
 <h2 id="help-data-loader-import-ldaca-button">Import LDaCA collections</h2>
 
-Use this option to import a collection directly from the Language Data Commons
-of Australia ([LDaCA Data Portal](https://data.ldaca.edu.au)).
+**Import LDaCA collections** brings in a collection from the Language Data
+Commons of Australia ([LDaCA Data Portal](https://data.ldaca.edu.au)).
 
-1. Click **Import LDaCA collections**. The dialog lists every top-level
-   collection on the portal, with its number of items and its licence. Each
-   title links to its portal page.
+1. Click **Import LDaCA collections**. The window lists the portal's
+   collections, each with its number of items (an item is one piece of a
+   collection, such as one interview or one recording) and its licence.
 2. Type in **Filter collections** to narrow the list by name or description.
-3. Click **Import** on a collection to bring in its texts.
+3. Click **Import** on a collection.
 
-![Import LDaCA collections dialog](tutorials/assets/data_loader/ldaca_dialog.png)
+![The Import LDaCA collections window, with the filter box above the list](tutorials/assets/data_loader/ldaca_dialog.png)
 
-Some collections are access-controlled. A collection your LDaCA access token
-cannot read is marked **Restricted**, with the licence you need to apply for.
-For these you can:
+The import runs in the background and takes from 30 seconds to a few minutes.
+The collection then appears in the file list under the **LDaCA** folder, as a
+Parquet file to add like any other. If it does not appear, click the refresh
+button at the top right of the panel.
 
-- **Import metadata only**: one row per item (for example each interview), with
-  its descriptive metadata and speaker details such as gender, birth date,
-  and location, but no text. This uses the metadata the portal publishes for
-  every item. A collection that publishes no item metadata (marked
-  **Collection description only**) offers **Import collection metadata**
-  instead, which gives one row describing the collection.
-- **Update access token**: opens **Settings**, at **Portal**, where you enter or
-  change your token (you can get one by signing in to the LDaCA Data Portal).
-  When you save it, the list checks access again, so collections you have been
-  granted access to become available to import. Close Settings to return to the
-  list.
+**What you get.** A collection is made of items, such as one interview or
+one recording, and many collections keep one text file for each item.
+Wordflow reads each item's text file:
+
+- A plain text file becomes one row, with the text in the **text** column.
+- A table of text, such as a transcript saved as CSV, becomes one row for each
+  line of the table, for example each turn of speech. Its columns are kept as
+  text, and you choose in each tool which one holds the words.
+- Every row also has its item's details in columns that start with **item_**,
+  such as **item_id** and **item_name**; **item_file** names the file the row
+  came from.
+- An item with no text keeps one row with its details. Sound files and
+  annotation formats such as ELAN are not read.
+
+**Restricted collections.** Some collections are open only to people who have
+been given access. One that your LDaCA access token cannot read is marked
+**Restricted**, with the licence to apply for. The token is a code you get by
+signing in to the portal; it tells LDaCA who you are.
 
 ![A restricted collection, with Import metadata only and Update access token](tutorials/assets/data_loader/ldaca_restricted.png)
 
-With access, the import brings in the text. Many collections keep their text
-in their items (for example one transcript per speaker), and each item says
-which file holds its text. Wordflow reads that file for every item:
+For a restricted collection you can:
 
-- a plain-text file becomes one row, with the text in the **text** column;
-- a table of text, such as a transcript saved as CSV, adds one row per line of
-  the table (for example one row per utterance), keeping all its columns as
-  text. Choose which column holds the words in each tool.
-
-Every row also carries its item's details in columns starting with **item_**
-(for example **item_id** and **item_name**), and **item_file** names the file it
-came from. An item with no text keeps one row with its details. Audio and
-annotation formats such as ELAN are not read.
-
-Imports run in the background and may take from 30 seconds to a few minutes,
-depending on collection size and network speed. The imported collection
-appears in the files list under the **LDaCA** folder as a Parquet file (with
-"(metadata)" in its name for a metadata-only import). If files do not appear,
-click the refresh button in the top-right corner of the panel.
-
-<h2 id="help-data-loader-add-button">Add file to Project</h2>
-
-![Files operations](tutorials/assets/data_loader/file_operations.png)
-
-Once a file is uploaded or imported, its row offers the following actions:
-
-- **Preview** the file contents before adding it to the Project. **Maximise
-  preview**, beside the close button, gives the window the whole screen so the
-  table shows more rows and columns; **Restore size** brings it back. The Add
-  windows have the same button, and Wordflow remembers the size on this device.
-- **Add** opens the add panel, where you can check the preview and click
-  **Add to Project** to load the file as a Data Block in the active Project.
-  A spreadsheet with several sheets opens a list of its sheets instead: tick
-  the sheets to add, click a sheet to preview it, and each ticked sheet
-  becomes its own Data Block.
-
-  ![Add File dialog with a preview of the first rows](tutorials/assets/data_loader/add_file_dialog.png)
-
-- **Download** the original file to your local machine.
-- **Delete** (the trash icon) removes the file from the application.
-
-A folder row has its own **+** button to add the folder's files as Data Blocks
-(see [Upload files and folders](#help-data-loader-upload-button)).
-
-**Dragging onto the Project Graph.** You can also drag a file or folder row
-onto the Project Graph to add it. Dragging a row does the same as its **Add**
-or **+** button. Dragging a ticked row adds the whole selection, the same as
-**Add** in the selection bar (see [Organising files](#help-data-loader-file-organisation)).
-While you drag, the graph is highlighted with **Drop to add to the Project**.
-Where you drop it on the graph does not matter, since the graph places new Data
-Blocks itself, and the same Add window opens as for the button. Dropping a row
-inside the file list still moves it. Files on your computer need to be uploaded
-to the file list first.
-
-**With no Project open**, **Add**, the selection's **Add** and dropping onto
-the Project Graph all still work: the files wait. A note above **Create
-Project** says what will be added. As soon as you create a Project there, or
-open one from the Project list, the Add window opens for those files.
-**Cancel** in the note discards them, and nothing is created or added. Adding
-something else, or going to another tool, also discards them.
+- **Import metadata only**: one row for each item (for example each
+  interview) with its description and speaker details, such as gender, birth
+  date and location, but no text. The file has "(metadata)" in its name.
+- **Import collection metadata**: offered instead for a collection marked
+  **Collection description only**, which publishes no details of its items.
+  You get one row that describes the collection.
+- **Update access token**: opens **Settings**, at
+  [**Portal**](./settings.md#help-settings-portal), to enter or change your
+  token. When you save it, the list checks your access again. Close Settings
+  to return to the list.
 
 <h2 id="help-data-loader-file-organisation">Organising files</h2>
 
-The files panel supports folder management and drag-and-drop reorganisation so you can keep uploads tidy across Projects.
+Use folders to keep the file list tidy, and tick several files to work on
+them together.
 
-**Creating folders**
+**Make a folder.** Click the folder icon with a <kbd>+</kbd> (**Add folder
+inside**) beside a folder to make one inside it. The same icon at the top of
+the list makes a top-level folder.
 
-Click the folder icon with a <kbd>+</kbd> (**Add folder inside**) next to any existing folder to create a subfolder inside it, or use the equivalent button at the root level to create a top-level folder. A dialog will prompt you for a name. Folders can be nested to any depth.
+**Move files and folders.** Drag a row onto a folder, or onto any file inside
+that folder, to move it there. Drop it on empty space in the panel to move it
+to the top level.
 
-**Deleting files and folders**
+- A folder moves with everything inside it. It cannot go into itself or a
+  folder inside it.
+- A move is refused when the target already has something of the same name.
 
-Click the trash icon next to a file or folder to request its permanent removal. A confirmation dialog identifies the selected item before deletion. Deleting a folder also deletes everything inside it.
+**Delete a file or folder.** Click its bin icon, then confirm. Deleting a
+folder deletes everything inside it. This cannot be undone.
 
-**Moving files and folders by drag-and-drop**
+**Select several items.** Tick the box beside a file or folder. The box
+appears when you point to a row, and on every row once something is ticked.
 
-Drag any file or folder row and drop it onto a target folder (or onto any file inside a target folder) to move it there; drop it on empty space in the panel to move it to the top level. A folder moves with everything inside it. Valid drop targets are highlighted as you drag. Nothing is moved into the folder it already belongs to, a folder cannot be moved into itself or one of its subfolders, and a move is refused when the target already contains an item with the same name.
+- Shift-click ticks everything between two rows.
+- Ctrl-click (Cmd-click on a Mac) ticks or unticks one row.
+- **Select all at root**, at the top of the panel, ticks every top-level item.
+- Each open folder shows **Select all in** *folder* while you are selecting.
 
-**Selecting several items**
+![Two files ticked, with the selection bar above the file list](tutorials/assets/data_loader/selection_bar.png)
 
-Tick the checkbox beside a file or folder (it appears when you hover, and on every row once something is selected) to select it. Shift-click selects everything between two rows, and Ctrl-click (Cmd-click on a Mac) adds or removes one row. **Select all at root** at the top of the panel selects every top-level item, and each open folder shows **Select all in** *folder* while you are selecting.
+With items ticked, the bar at the top says how many, and offers:
 
-With items selected, the bar at the top shows how many are selected and offers:
+| Button | What it does |
+|---|---|
+| **Move to…** | Moves the selection into a folder, or to the top level (**Root folder**). You can also drag any ticked row |
+| **Add** | Adds the selection to the open Project. You can also drag any ticked row onto the Project Graph |
+| **Download** | Saves the selection as one ZIP file |
+| **Delete** | Deletes the selection, after a window counts the files and folders affected |
+| **Clear** | Unticks everything. Esc does the same |
 
-![Two files selected, with the selection bar above the file list](tutorials/assets/data_loader/selection_bar.png)
+**Good to know**
 
-
-- **Move to…**: move the whole selection into a folder or the top level. You can also drag any selected row to move them all.
-- **Add**: add the selection to the open Project. You can also drag any selected row onto the Project Graph. As when adding a folder, choose **Texts as one Data Block** to make every selected text file, and the text files in any selected folder, one row of one Data Block, or **Tables as separate Data Blocks** to add the selected table files one Data Block each (each sheet of a spreadsheet with several sheets is its own table). Rows record each file's path from the folder that holds the whole selection. To leave a few files out of a folder, tick **Select all in** the folder, untick those files, then choose **Add**.
-- **Download**: download the selection as one ZIP. Folders keep their structure, and paths start from the folder that contains the selection, so selecting `speeches` and `one.csv` gives `speeches/…` and `one.csv`.
-- **Delete**: delete the selection after a confirmation that counts the files and folders affected. Folders are deleted with everything inside them, and deletion cannot be undone.
-- **Clear**: deselect everything (or press Esc).
-
-Press Delete or Backspace to open the delete confirmation for the current selection. To clear out many files uploaded at the top level, choose **Select all at root**, then **Delete**.
+- **Add** asks the same question as [adding a folder](#help-data-loader-add-folder),
+  and takes every ticked file and every file in a ticked folder.
+- To leave a few files out of a folder, tick **Select all in** the folder,
+  untick those files, then choose **Add**.
+- `file_path`, and the paths in a downloaded ZIP, start from the folder that
+  holds the whole selection: ticking `speeches` and `one.csv` gives
+  `speeches/…` and `one.csv`.
+- Delete or Backspace opens the delete window for the selection. To clear out
+  the top level, choose **Select all at root**, then **Delete**.
 
 <h2 id="help-data-loader-citation-notice">Citation and licensing notices</h2>
 
-Some folders (particularly those created by the LDaCA importer) display a small quote icon (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:text-bottom"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>) next to the folder name. This icon indicates that the folder contains a `README.md` file with citation, licensing, or copyright information provided by the dataset's author.
+Some folders show a small quote icon (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:text-bottom"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>)
+beside their name, mostly sample data and LDaCA collections. It means the
+people who made the collection left a note on how it may be used.
 
-**Click the icon (View README) to open the folder's README.** The contents are rendered as formatted text and may include:
+**Click the icon (View README) to read the note.** It may give the citation
+the collection asks for, its licence (such as Creative Commons or restricted
+use), and copyright or access conditions.
 
-- A required citation or acknowledgement for the dataset.
-- Licence terms (e.g. Creative Commons, restricted use).
-- Copyright or access conditions.
-
-**If this icon appears on a folder you intend to use in research or publication, review the notice carefully and follow the stated requirements before sharing or publishing your results.**
+**If you use such a folder in research or a publication, read the note and
+follow it before you share or publish your results.**
 
 <h2 id="help-data-loader-troubleshooting">Troubleshooting</h2>
 
-| Symptom | Likely cause | What to try |
+| What you see | Why | What to do |
 |---|---|---|
-| File fails to load | Unsupported format or encoding | Check that the file is UTF-8 encoded and uses a supported format |
-| CSV preview shows all data in one column | Wrong delimiter | Re-export with a comma delimiter, or contact the developer team |
-| LDaCA import does not appear | Import still in progress | Wait a moment and click the refresh button |
-| Project not visible in the manager | The data folder changed | Check the data folder under **Settings → Project → Data folder** |
-| Duplicate Project names | Project names do not have to be unique | Open each, review its contents, and rename them to distinct names |
-| Some files were not added from a folder or ZIP | They are not UTF-8 text files, or they are tables | Read the skipped-files message; add tables in **Tables as separate Data Blocks** mode |
+| Uploaded files are not in the list | Wordflow cannot read that kind, such as Word or PDF | Save them as plain text (`.txt`) and upload again; see [Which files Wordflow can read](#help-data-loader-file-kinds) |
+| A CSV preview shows everything in one column | Its columns are not separated by commas | Save it again with commas, or as Excel |
+| Some files were not added from a folder or ZIP | They are not UTF-8 text files, or they are tables | Read the message about skipped files; add tables with **Tables as separate Data Blocks** |
+| One text file became many rows | A text file added on its own gives one row for each line | Put it in a folder and add the folder: each file is then one row |
+| An LDaCA collection does not appear | The import is still running | Wait a moment, then click the refresh button |
+| A Project is missing from the Project manager | Wordflow is looking in another data folder | Check **Settings → Project → Data folder** |
 
-<h2 id="help-data-loader-defaults">Quick-reference defaults</h2>
+<h2 id="help-data-loader-defaults">What each setting starts as</h2>
 
-| Setting | Default | Notes |
+What Wordflow uses if you change nothing.
+
+| Setting | Starts as | Notes |
 |---|---|---|
-| Data folder | The usual folder for your operating system | Opened automatically on first start; change it under **Settings → Project → Data folder** |
-| Folder or ZIP mode | Texts as one Data Block | Switch to **Tables as separate Data Blocks** to add each table file |
+| Data folder | The usual folder for your operating system | Change it under **Settings → Project → Data folder** |
+| Adding a folder or ZIP | **Texts as one Data Block** | With JSON files and no text files: **JSON records as one Data Block** |
 
 ## Practice exercise
 
 1. Create a Project named **Practice Corpus**.
-2. Upload a CSV file and preview its contents.
-3. Add the file to the Project as a Data Block.
-4. Rename the Project to **Practice Corpus v1**.
+2. Click **Import sample data** and import one collection.
+3. Click **Preview** on one of its files and look at the columns.
+4. Click **Add**, then **Add to Project**, and find the new Data Block in the
+   Project Graph.
 5. Close the Project and open it again from the Project manager.
 
 [← Back to Help home](./index.md)

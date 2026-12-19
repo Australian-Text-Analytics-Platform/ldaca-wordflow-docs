@@ -4,149 +4,254 @@
 
 <h1 id="help-token-frequency-section">Frequency</h1>
 
-![Frequency screenshot](tutorials/assets/token_frequency.png)
+Frequency counts the words in your texts. With one Data Block, it shows which words are used most. With two, it also shows which words set one group of texts apart from the other: for example, the words one party's candidates use more than another's, allowing for how much each group wrote.
 
-Frequency counts how often each word appears in your text data. It is one of the quickest ways to spot themes and jargon in a corpus. The tool offers two views: **Cloud view** for a visual impression of the most frequent terms, and **List view** for a ranked frequency list with precise counts. When two Data Blocks are selected, the tool also produces a comparative keyword analysis (the **Juxtorpus** cloud) and a statistical measures table that highlight the terms most distinctive to each side.
+Wordflow counts [tokens](./glossary.md#help-glossary-token): the units a text is split into, usually words. On this page, *token* and *word* mean nearly the same thing.
 
-<h2 id="help-token-frequency-parameters">Parameter panel</h2>
+![The Frequency tool: two Data Blocks in the settings at the top, and their word clouds in the results below](tutorials/assets/token_frequency.png)
+
+**In short**
+
+1. [Add one or two Data Blocks](#help-token-frequency-data-block) and check the text column of each.
+2. With two Data Blocks, [say which one you are studying](#help-token-frequency-reference).
+3. Choose [**Run**](#help-token-frequency-run).
+4. [Hide very common words](#help-token-frequency-stop-words), such as *the* and *and*.
+5. Read the result as a picture in [Cloud view](#help-token-frequency-cloud-view) or as a list with counts in [List view](#help-token-frequency-list-view).
+6. With two Data Blocks, read [Juxtorpus](#help-token-frequency-unified-word-cloud) and [Keyword Analysis](#help-token-frequency-statistical-measures) to see what sets them apart.
+
+**On this page**
+
+- [Settings](#help-token-frequency-parameters): [your data](#help-token-frequency-data-block), [Study and Reference](#help-token-frequency-reference)
+- [Run](#help-token-frequency-run)
+- [Results](#help-token-frequency-results): [stop words](#help-token-frequency-stop-words), [Filter tokens](#help-token-frequency-token-filter), [display limits](#help-token-frequency-token-limit)
+- [Cloud view](#help-token-frequency-cloud-view) and [Juxtorpus](#help-token-frequency-unified-word-cloud)
+- [List view](#help-token-frequency-list-view) and [Keyword Analysis](#help-token-frequency-statistical-measures)
+- [When something looks wrong](#help-token-frequency-troubleshooting) and [what each setting starts as](#help-token-frequency-defaults)
+
+<h2 id="help-token-frequency-parameters">Settings</h2>
+
+The settings are in the **Frequency Analysis** box at the top. They say which texts to count and how to split them into words.
 
 <h3 id="help-token-frequency-data-block">Step 1: Select your data</h3>
 
-Use the Data Block selector to choose which corpus (or corpora) to analyse. The tool is strictly pairwise (at most two Data Blocks at a time) because keyword analysis is defined between exactly one Study corpus and one Reference corpus. If more than two Data Blocks are selected in the Project, the tool only shows the **two most recent** picks; any older selections are silently dropped from the panel until you deselect a newer Data Block to make room.
+Add the [Data Blocks](./glossary.md#help-glossary-data-block) whose words you want to count.
 
-When two are selected, the tool runs in comparison mode and produces the Juxtorpus cloud and statistical measures in addition to the results for each Data Block.
+1. Choose **Add Data Block** and pick one. You can also drag a Data Block onto Frequency, or use its **+** button. The heading counts them, for example **Data Blocks (1/2)**.
+2. Under **Text column**, choose the column that holds the texts. Only text columns are listed.
+3. Under **Tokeniser model**, Wordflow has chosen one for the language of your texts. Leave it unless the language it names is wrong.
 
-For each selected Data Block, choose the **text column** that contains the documents you want to count and a **tokeniser model** that defines the tokens. Only columns that hold plain text are available. Each choice is saved independently on that Data Block and initialises the corresponding control the next time you add it to a fresh Frequency or Concordance selector. If a Data Block has no saved tokeniser preference, Frequency detects the selected column's language and automatically saves the first recommended tokeniser; Jieba is the first recommendation for Chinese text. **Plain words** splits text at spaces and punctuation and has no trained vocabulary, so it is a baseline for any language that separates words with spaces (English, French, Indonesian, and so on) and the first recommendation for those languages; **BERT base uncased** is a model trained on English. Clearing one preference does not clear the other. Each tokeniser in the list shows the language it is for, the ones recommended for the detected language are listed first under **Recommended**, and the link icon beside the selected tokeniser opens its project page in a new tab.
+![Two Data Block cards, each with a text column, a tokeniser model, a colour and the Use as Study corpus switch](tutorials/assets/token_frequency/data_block_cards.png)
 
-![Two Data Block cards, each with a text column, tokeniser model, colour, and Use as Study corpus switch](tutorials/assets/token_frequency/data_block_cards.png)
+**One Data Block or two?** One Data Block gives its word counts. Two also compare the Data Blocks with each other, in [Juxtorpus](#help-token-frequency-unified-word-cloud) and [Keyword Analysis](#help-token-frequency-statistical-measures). Two is the most Frequency takes.
 
-![The tokeniser list, with the recommended English tokenisers first](tutorials/assets/token_frequency/tokenizer_menu.png)
+**Tokeniser model.** A [tokeniser](./glossary.md#help-glossary-tokeniser) is the rule that splits text into tokens. Different tokenisers split the same text differently, so the choice changes the counts.
 
-The **Colour** square on each card sets the colour of that Data Block in the clouds, lists, and Keyword Analysis labels.
+- The first time you add a Data Block, Wordflow reads the column, works out its language and chooses the first recommended tokeniser. **Run** needs a tokeniser for every Data Block.
+- **Plain words** splits at spaces and punctuation. It is the first recommendation for any language that puts spaces between words, such as English, French or Indonesian. **Jieba** is the first for Chinese.
+- Each tokeniser in the list names its language. The ones that fit your text come first, under **Recommended**.
+- The link icon beside the list opens the tokeniser's own web page in a new tab.
 
-Every Frequency run requires a tokeniser model for every selected Data Block. The Analysis stores the exact model mapping it used, so reopening a historical result does not substitute a tokeniser preference that was changed later.
+![The tokeniser list, with the recommended tokenisers first](tutorials/assets/token_frequency/tokenizer_menu.png)
 
-<h3 id="help-token-frequency-reference">Step 2: Study and Reference corpora (comparison mode)</h3>
+**Colour.** The **Colour** square sets that Data Block's colour in the clouds, lists and Keyword Analysis labels.
 
-When two Data Blocks are selected, each selected Data Block card shows a **Use as Study corpus** toggle. Exactly one toggle is on: that Data Block is the Study corpus, and the other Data Block is the Reference corpus. The first Data Block is the Study corpus by default. Turning a toggle on makes its Data Block the Study corpus, and turning the active toggle off makes the other Data Block the Study corpus.
+**Good to know**
 
-The Study corpus is the collection whose key words you want to find. The Reference corpus is the baseline it is compared against. In the statistics table the Reference corpus appears as **OR** and **%R**, and the Study corpus as **OS** and **%S**. Directional measures (%DIFF, RRisk, LogRatio, OddsRatio, Overuse, and Signed LL) describe the Study corpus relative to the Reference corpus, so swapping the roles flips their direction.
+- Selecting a Data Block in the sidebar or the Project Graph only opens it in the Data Editor. It does not add it to Frequency.
+- The **×** on a card takes that Data Block out, and **Remove all** takes out both. Neither deletes anything from the Project.
+- Wordflow remembers each Data Block's text column and tokeniser, and fills them in the next time you add it to Frequency or Concordance.
+- A result keeps the tokeniser it was made with. If you change the tokeniser later, choose **Run** again to see the difference.
 
-<h3 id="help-token-frequency-stop-words">Step 3: Stop words</h3>
+<h3 id="help-token-frequency-reference">Step 2: Study and Reference corpora (two Data Blocks)</h3>
 
-![Stop words screenshot](tutorials/assets/token_frequency/stop_words.png)
+With two Data Blocks, say which one you are studying. A [corpus](./glossary.md#help-glossary-corpus) (plural *corpora*) is a collection of texts; here, each Data Block is one.
 
-Stop words are terms you want to hide from the results: commonly words like _the_, _and_, or domain-specific filler that would otherwise dominate them. The stop-word controls appear with the results, after the first **Run** (Step 4); every token is still counted, and the filter only changes what is shown.
+- The **Study corpus** is the collection whose typical words you want to find.
+- The **Reference corpus** is the one it is compared against.
 
-- Turn on **Enable stop words**, then choose **Edit list** to open the list and type words separated by commas or newlines. The list opens by itself when you turn the filter on with no words yet; **Hide list** closes it. While the list is closed and the filter is on, the words being hidden are shown under the settings. Matching is case-insensitive. Disabling the filter keeps the saved list read-only.
-- Pick a list from the dropdown next to the switch (**Select language**, shown as **Saved list (N words)** once the tab has a list) to append its words to your list (duplicates are skipped, so you can combine lists). The dropdown has three groups: **From other tabs** (lists saved in your other Frequency and Topic Modelling tabs), **Wordflow classic lists** (the built-in lists earlier Wordflow versions used, including the revised English list), and **Languages (stopword library)** (default lists for about 60 languages from the open-source `stopword` package). The library group shows only the language detected from the first selected Data Block, marked **(Detected)**; choose **Show all languages** to see the rest. Choose **Clear stop words** to start again from an empty list. Picking a list switches the filter on if it was off.
+For example, to find what is typical of one party's speeches, make that party the Study corpus and the other parties' speeches the Reference corpus.
 
-![The stop words dropdown, with lists from other tabs, the classic lists, and the detected language](tutorials/assets/token_frequency/stop_words_menu.png)
+Each card has a **Use as Study corpus** switch, and exactly one is on. The first Data Block you add starts as the Study corpus. Turn the switch on for the other card to swap them.
 
-The sources and licences of the ready-made lists are listed under **Stop-word lists** in the References.
+The choice matters when you read the comparison. Every "more" and "less" in the [Keyword Analysis](#help-token-frequency-statistical-measures) table describes the Study corpus compared with the Reference corpus, so swapping the two turns each "more" into "less".
 
-- Lists picked under **From other tabs** (for example _Topic Modelling · 1_) are copied into this tab's list; later edits in either tab do not affect the other.
-- With the list open, click **Sort** to sort it alphabetically. **Sort** shows only while the list is open.
-- Edits to the list apply when you leave the text box. Removing stop words does not change the statistical measures of remaining tokens: they are excluded as a post-processing step.
-- Right-click any word in the word cloud or frequency list to add it directly to the stop-word list. Words added this way are **inserted at the start of the list** so they are easy to find and remove. The list is not re-sorted until you click **Sort**.
+<h2 id="help-token-frequency-run">Step 3: Run the analysis</h2>
 
-<h2 id="help-token-frequency-run">Step 4: Run the analysis</h2>
+Choose **Run** to count the words. The settings are locked while it works, and **Stop** cancels it.
 
-Choose **Run** to start. Settings are locked while it works. After it finishes,
-Run turns on again only when you change a setting that affects the counts.
-Stop words and the Cloud and List display limits only change what is shown, so
-they do not turn Run on. **Clear results**, at the end of the same row, removes
-this tab's results; see [Clear results](#help-token-frequency-clear-results).
-See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+- After it finishes, **Run** turns on again only when you change a setting that changes the counts.
+- Stop words, **Filter tokens** and the display limits only change what is shown, so they do not turn **Run** on.
+- If **Run** is greyed out, click it: Wordflow outlines what it is waiting for, such as an empty **Tokeniser model**.
+- **Clear results**, at the end of the same row, removes this tab's results. See [Clear results](#help-token-frequency-clear-results).
 
-<h2 id="help-token-frequency-results">Result panel</h2>
+[How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear) explains these buttons for every tool.
 
-The results panel starts with the stop words in one row, which wraps onto more lines when the panel is narrow. The opened list, or the line naming the hidden words, comes under it. Below that, **Filter tokens**, the display limit and the **Cloud view / List view** selector share a row, and the results follow. Cloud view shows the **Cloud display limit** and List view shows the **List display limit**. The **Enable stop words** switch is remembered with the tab, so it stays on across tool switches, reloads, and new runs until you turn it off. Results for each Data Block appear in the same order as the Data Block cards in the parameter panel.
+<h2 id="help-token-frequency-results">Results</h2>
 
-<h3 id="help-token-frequency-token-limit">Cloud display limit</h3>
+The results appear in the **Frequency Results** box. At the top are the stop words row, then **Filter tokens**, the display limit and the **Cloud view / List view** buttons. The result for each Data Block follows, in the order of the cards above, and then the comparison when there are two.
 
-![Filter tokens, then the Cloud display limit beside the Cloud view and List view selector](tutorials/assets/token_frequency/display_limits.png)
+The controls at the top change only what is shown. The counts stay the same until the next **Run**.
 
-The **Cloud display limit** (range 10–100, default 40) sets the maximum number of tokens shown in the word clouds. It shows in Cloud view. Type a number, or use the arrows, then press Enter or click away to apply it. Changing this value also updates the List display limit to the same number (capped at 100).
+<h3 id="help-token-frequency-stop-words">Stop words</h3>
 
-<h3 id="help-token-frequency-list-limit">List display limit</h3>
+[Stop words](./glossary.md#help-glossary-stop-words) are words you choose to hide from the results, usually very common ones such as *the* and *and* that would otherwise fill the cloud. They are still counted; they are only hidden.
 
-The **List display limit** (range 10 to vocabulary size) sets the maximum number of tokens shown in the ranked frequency lists. It shows in List view and applies the same way, on Enter or when you click away. Values up to 100 stay in sync with the Cloud display limit; setting the list limit above 100 lets you see a longer tail in list view while the cloud remains capped at 100.
+![The stop words list open for editing](tutorials/assets/token_frequency/stop_words.png)
+
+The row reads **Stop words filter** with the number of words being hidden.
+
+- **Use a ready-made list.** Open the list beside the switch (**Select language**, or **Saved list (N words)** once the tab has words) and pick one. Its words are added to yours, without repeats, so you can combine lists. Picking a list turns the filter on.
+- **Add one word.** Right-click a word in a cloud or a list. It goes to the start of your list, where you can find it, and the filter turns on.
+- **Type your own.** Turn on **Enable stop words** and choose **Edit list**. Type words with commas or new lines between them. Your changes apply when you click outside the box. **Hide list** closes it.
+- **Start again.** Choose **Clear stop words** in the same list.
+
+![The stop words list of ready-made lists: from other tabs, the classic lists and the detected language](tutorials/assets/token_frequency/stop_words_menu.png)
+
+The ready-made lists come in three groups:
+
+| Group | What it holds |
+|---|---|
+| **From other tabs** | The lists of your other Frequency and Topic Modelling tabs, for example *Topic Modelling · TM-1*. The words are copied: later changes in one tab do not reach the other. |
+| **Wordflow classic lists** | The lists earlier versions of Wordflow used, including the revised English list. |
+| **Languages (stopword library)** | Lists for about 60 languages. The language found in your first Data Block is shown, marked **(Detected)**; **Show all languages** shows the rest. |
+
+**Good to know**
+
+- While the list is closed and the filter is on, a line under the row, **Hidden words**, names the first eight words of the list, newest first, and counts the rest.
+- Capital letters make no difference: *The* hides *the*.
+- **Sort** puts the list in alphabetical order. It shows only while the list is open.
+- Turning **Enable stop words** off keeps your list but stops hiding its words, and the list cannot be edited until you turn it on again. The switch is remembered with the tab. (In Topic Modelling the list opens in its own window, has a **Save** button, and can be edited while it is off.)
+- Hiding words does not change the figures of the other words, in the lists or in Keyword Analysis.
+- The sources and licences of the ready-made lists are under **Stop-word lists** in the References.
 
 <h3 id="help-token-frequency-token-filter">Filter tokens</h3>
 
-The result-level **Filter tokens** input remains active in both Cloud and List views, with either one or two Data Blocks. Type a pattern to narrow every frequency cloud, frequency list, Juxtorpus cloud, and Keyword Analysis table simultaneously. Filtering searches the full stopword-filtered vocabulary before applying the Cloud or List display limit, so matches outside the original top results remain discoverable. Use `*` as a wildcard:
+**Filter tokens** narrows every cloud, list and table to the words that fit what you type. Use `*` to stand for any letters:
 
-- `pre*`: all tokens starting with _pre_
-- `*ing`: all tokens ending in _ing_
-- `*ation*`: all tokens containing _ation_
+- `pre*`: words that start with *pre*
+- `*ing`: words that end in *ing*
+- `*ation*`: words that contain *ation*
 
-![Filter tokens set to *ing, with both clouds showing only words ending in ing](tutorials/assets/token_frequency/filter_tokens.png)
+![Filter tokens set to *ing: both clouds show only words ending in ing](tutorials/assets/token_frequency/filter_tokens.png)
 
-Click **Clear filter** to remove the filter. Downloads also follow the active filter: frequency and Keyword Analysis CSVs contain all matching rows, while cloud image exports capture the filtered cloud.
+The filter looks through every word that is not a stop word, not only the ones on screen, so it also finds rarer words. Downloads follow it: a table download holds every matching row, and a cloud picture shows the filtered cloud. **Clear filter** removes it.
+
+<h3 id="help-token-frequency-token-limit">Cloud display limit</h3>
+
+The **Cloud display limit** sets how many words each word cloud shows, from 10 to 100. It starts at 40 and shows in Cloud view.
+
+![Filter tokens, then the Cloud display limit beside the Cloud view and List view buttons](tutorials/assets/token_frequency/display_limits.png)
+
+Type a number, or use the arrows, then press Enter or click away. The List display limit changes to the same number.
+
+<h3 id="help-token-frequency-list-limit">List display limit</h3>
+
+The **List display limit** sets how many words each frequency list shows, from 10 up to every different word in the Data Block. It shows in List view and applies in the same way.
+
+Up to 100, it and the Cloud display limit follow each other. Above 100, the list grows longer while the cloud stays at 100.
 
 <h2 id="help-token-frequency-cloud-view">Cloud view</h2>
 
-![Cloud view screenshot](tutorials/assets/token_frequency/cloud_view.png)
+Cloud view shows a [word cloud](./glossary.md#help-glossary-word-cloud) for each Data Block: the more often a word is used, the larger it is. With two Data Blocks, the [Juxtorpus](#help-token-frequency-unified-word-cloud) cloud follows.
 
-Cloud view shows a word cloud for each selected Data Block, followed by the Juxtorpus cloud when two Data Blocks are selected. The shared token filter applies before the cloud display limit.
+![Cloud view: one word cloud for each of two Data Blocks](tutorials/assets/token_frequency/cloud_view.png)
 
-Word size in each Data Block's cloud follows frequency, scaled by the square root of each count so that the most frequent words do not crowd out the rest (the counts shown are unchanged). Words are sized to fill the cloud, and they rescale when you resize it. Interaction:
+- **Click** a word to read it in context: a new Concordance tab opens and searches the same Data Blocks for that word.
+- **Right-click** a word to add it to the stop words.
+- The download button on each cloud saves it as PNG, JPEG or SVG. With **Download stop words as well** ticked, you get the picture and your stop-word list in one zip file.
 
-- **Left-click** any word to jump to the Concordance tab and search for that term in context.
-- **Right-click** any word to add it to the stop-word list (it is inserted at the start of the list).
+**Good to know**
 
-A download button is available for each cloud (PNG, SVG, or PDF). You can optionally include the associated stop-word list in the download as a zip file.
+- A cloud gives a quick impression. For exact figures, and for anything you report, use [List view](#help-token-frequency-list-view).
+- Words are sized to fill the cloud, and resize when you drag its corner. A word used four times as often is drawn about twice as large, so the most frequent words do not crowd out the rest.
 
 <h3 id="help-token-frequency-unified-word-cloud">Juxtorpus</h3>
 
-When two Data Blocks are selected, the Juxtorpus cloud appears below the clouds for each Data Block. It highlights the words that are most distinctively used by each Data Block, using the keyword analysis method (log-ratio comparison).
+Juxtorpus is one cloud that compares your two Data Blocks. It shows the words each one uses distinctively: more than the other does, for the amount of text in each.
 
-- **Size** reflects combined frequency across both Data Blocks.
-- **Colour** shifts toward the Data Block where the word has the higher proportional share, so differences in corpus size do not dominate the palette.
-- Words are ranked by log₁₀(O<sub>S</sub> + O<sub>R</sub>) × LogRatio; each end shows its strongest words by that score, up to the cloud display limit at each end. Slots one end can't fill go to the strongest words left at the other.
-- **Show words used at least** … **times in** each Data Block sits above the cloud: one box per Data Block, in the same order as the clouds above, with the Data Block's name in its colour. It keeps words used once or twice from crowding the ends. Words used relatively more in the Reference Data Block are placed only if used at least that many times there; the Study Data Block works the same way. Hover over a box to see its number as a rate per million words of its Data Block, and how many words reach it.
-- These numbers are chosen for each result. Each end may go up to 10 for the smaller Data Block, or proportionally higher for the larger one, as long as at least twice as many words reach it as that end shows. Both ends then take the same rate per million words, so when a large Data Block meets a small one, the words on each side are about as common for their side: 3 uses in 5,000 words is like 600 uses in 1,000,000. No minimum goes below 3. Two large Data Blocks of about the same size get 10 at both ends; small ones get lower minimums, so their differences still show. Stop words, the token filter and the cloud display limit are taken into account.
-- To choose a number yourself, type it in its box and press Enter. Clear a box, or choose **Automatic**, to go back. A number you type lasts until the next run, which starts automatic again. When the cloud holds every word that reaches its number, a line under the boxes says that some may be used about equally by both.
-- A suggestion appears beside the boxes, and outlines them, when one Data Block is 10 or more times the size of the other, or when a minimum is below 5. Differences that rest on so few uses may be chance rather than a pattern, so check whether to raise the minimum.
-- The colour bar at the top names the **Reference** and **Study** Data Blocks beside their colours. A downloaded Juxtorpus cloud carries the same names and colours in a header and legend, so it can be read outside Wordflow. Its header also gives both numbers of uses needed and whether each was automatic or set by hand.
+![Juxtorpus cloud: words used more by the Study corpus in blue, words used more by the Reference corpus in green](tutorials/assets/token_frequency/juxtorpus.png)
 
-![Juxtorpus cloud comparing the Study corpus (blue) with the Reference corpus (green)](tutorials/assets/token_frequency/juxtorpus.png)
+How to read it:
+
+- **Colour** says whose word it is. The bar at the top names the **Reference** and **Study** Data Blocks beside their colours. A word takes the colour of the side that uses it relatively more, and a colour in between when both use it about equally.
+- **Size** says how often the word is used in the two Data Blocks together.
+
+**Show words used at least … times in** each Data Block sits above the cloud, with one box for each Data Block. The two boxes leave out rare words: a word used only once or twice can look typical of one side by chance. A word is shown on a side only if that side uses it at least as many times as the number in its box.
+
+- Wordflow sets both numbers for each result, so that a small and a large Data Block are held to the same standard. A number is never below 3. It goes up to 10 for the smaller Data Block, and higher in proportion for the larger one.
+- Point to a box to see its number as a rate for each million words, and how many words pass it.
+- To choose a number yourself, type it and press Enter. Clear the box, or choose **Automatic**, to go back. A number you type lasts until the next **Run**.
+- A suggestion appears beside the boxes when one Data Block is 10 or more times the size of the other, or when a number is below 5. Differences that rest on so few uses may be chance.
+
+**Good to know**
+
+- Stop words, **Filter tokens** and the Cloud display limit apply here too. Each side shows up to the limit; if one side has fewer words, the other shows more.
+- When so few words pass that the cloud shows all of them, some may be used about equally by both sides. A line under the boxes says so.
+- A downloaded Juxtorpus cloud carries the Data Blocks' names, their colours and both numbers.
+
+**How it works.** Both sides take the same rate for each million words: 3 uses in 5,000 words count like 600 in 1,000,000. Wordflow raises a number only while at least twice as many words still pass it as the cloud shows for that side. Words are ranked by log₁₀(O<sub>S</sub> + O<sub>R</sub>) × LogRatio (see [Keyword Analysis](#help-token-frequency-statistical-measures)), and each side shows its strongest.
 
 <h2 id="help-token-frequency-list-view">List view</h2>
 
-![List view screenshot](tutorials/assets/token_frequency/list_view.png)
+List view shows the words of each Data Block as a ranked list, most frequent first. With two Data Blocks, the [Keyword Analysis](#help-token-frequency-statistical-measures) table follows.
 
-List view shows a ranked horizontal bar chart for each selected Data Block, with the statistics table below when two Data Blocks are compared. The shared token filter applies to the full vocabulary before the list display limit.
+![List view: the five most frequent words of two Data Blocks, each with its Count and Per million](tutorials/assets/token_frequency/list_view.png)
 
-**Word ranking**
+Each row has:
 
-Tokens are listed in descending order of frequency. The bar length for each token is proportional to its count relative to the most frequent token in that Data Block. Beside each token, **Count** is its raw frequency and **Per million** is its normalised frequency: count ÷ all tokens in the Data Block × 1,000,000, rounded to a whole number. Per million is calculated from every token in the Data Block, so stop words and the token filter do not change it; use it to compare Data Blocks of different sizes. The frequency download includes both columns. When two Data Blocks are shown side by side, the lists are scrolled **synchronously**: scrolling one list scrolls the other to the same position, making it easy to compare the same rank across both corpora.
+- **Token**: the word, on a bar. The longer the bar, the closer the word is to the most frequent one.
+- **Count**: how many times the word occurs.
+- **Per million**: how many times it would occur in a million tokens of this Data Block (its [normalised frequency](./glossary.md#help-glossary-frequency)). Use it to compare Data Blocks of different sizes.
+
+As in the clouds, click a word to open it in Concordance, and right-click it to add it to the stop words. The download button saves the list as CSV or Markdown, with both figures.
+
+**Good to know**
+
+- **Per million** is worked out from every token in the Data Block: Count ÷ all tokens × 1,000,000. Stop words and **Filter tokens** do not change it.
+- With two lists side by side, scrolling one scrolls the other, so the same ranks stay level.
 
 <h3 id="help-token-frequency-statistical-measures">Keyword Analysis</h3>
 
-![Keyword Analysis table screenshot](tutorials/assets/token_frequency/statistical_measures.png)
+The **Keyword Analysis** table lists, word by word, how differently your two Data Blocks use each word. [Keyword analysis](./glossary.md#help-glossary-keyword) is the name of this method: it finds the words that are unusually frequent in the Study corpus compared with the Reference corpus.
 
-The **Keyword Analysis** table summarises token-level differences between the Study and Reference corpora. The **Reference** and **Study** labels above the table use the chart colour you picked for each Data Block; hover over a label to see the Data Block's name. Hover over any column header for a short explanation, and click it to sort ascending or descending.
+![Keyword Analysis table](tutorials/assets/token_frequency/statistical_measures.png)
 
-| Column       | What it shows                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------ |
-| OR / OS      | Observed frequency in the Reference and Study corpora                                        |
-| %R / %S      | The token's share of all tokens in each Data Block, as a percentage (relative frequency)         |
-| LL           | Log-likelihood (G²): how sure we can be the difference is real. Above 3.84 is significant (p < 0.05) |
-| Overuse      | **Study** when the token is relatively more frequent in the Study corpus, otherwise **Reference**. Sorting by this column orders by Signed LL: the token most overused in Study first, or the one most overused in Reference |
-| Signed LL    | LL, positive for study overuse and negative for study underuse                                   |
-| %DIFF        | How much more (or less) frequent the token is in the Study corpus, as a percentage                |
-| Bayes        | Bayes factor (BIC): above 2 is positive evidence, above 6 strong, above 10 very strong           |
-| ELL          | Effect size for log-likelihood                                                                   |
-| RRisk        | Relative risk: study relative frequency divided by reference relative frequency                  |
-| LogRatio     | Binary log of RRisk: 1 means twice as frequent in the Study corpus, −1 half as frequent           |
-| OddsRatio    | Odds of the token in the Study corpus divided by its odds in the Reference corpus                  |
-| Significance | \*\*\*\* p < 0.0001, \*\*\* p < 0.001, \*\* p < 0.01, \* p < 0.05, **n.s.** not significant (shown below the table too) |
+Three columns answer most questions:
+
+- **Overuse**: which side uses the word more for its size, **Study** or **Reference**.
+- **Significance**: how sure we can be that the difference is not chance. More stars mean more sure; **n.s.** means not significant.
+- **LogRatio**: how big the difference is. 1 means twice as frequent in the Study corpus, 2 four times, and −1 half as frequent.
+
+Using the table:
+
+- Point to a column heading for a short explanation, and click it to sort.
+- Click a word to open it in Concordance for both Data Blocks.
+- The **Reference** and **Study** labels above the table are in each Data Block's colour. Point to one to see its name.
+- Sorting covers the whole table, not only the page shown, and **N/A** values stay last. **Words per page** is below the table.
+- The download button saves the whole table, in the order shown. With **Filter tokens** in use, it holds every matching row.
+
+Every column:
+
+| Column | What it shows |
+|---|---|
+| OR / OS | How many times the word occurs in the Reference and the Study corpus |
+| %R / %S | The word's share of all tokens in each corpus, as a percentage |
+| LL | Log-likelihood: how sure we can be the difference is real. Above 3.84, a difference this large would turn up by chance fewer than 5 times in 100 (written p < 0.05), the usual threshold for calling it [significant](./glossary.md#help-glossary-significance) |
+| Overuse | The side that uses the word relatively more. Sorting puts the word most overused in Study first, or the one most overused in Reference |
+| Signed LL | LL with a sign: plus when Study uses the word more, minus when Reference does |
+| %DIFF | How much more (or less) frequent the word is in the Study corpus, as a percentage |
+| Bayes | Bayes factor (BIC): a second measure of how sure we can be that the two corpora differ on this word. Above 2 is some evidence, above 6 strong, above 10 very strong |
+| ELL | Effect size for log-likelihood: how big the difference is, on a scale that does not grow because the corpora are large |
+| RRisk | Relative risk: %S divided by %R. 2 means twice as frequent in the Study corpus |
+| LogRatio | RRisk on a doubling scale (binary log): 1 means twice as frequent, −1 half as frequent |
+| OddsRatio | Close to RRisk for all but very common words: above 1 means more frequent in the Study corpus. (The odds of the word in the Study corpus divided by its odds in the Reference corpus) |
+| Significance | \*\*\*\* p < 0.0001, \*\*\* p < 0.001, \*\* p < 0.01, \* p < 0.05, **n.s.** not significant (also below the table) |
+
+The downloaded file uses the same column names with each Data Block's name added, for example `OR_speeches`. It has two more columns for each: `Expected_…`, the count the word would have if both used it equally, and `Total_…`, the number of tokens in that Data Block.
 
 <h4 id="help-token-frequency-keyness-formulas">How the statistics are calculated</h4>
 
-For a token, O<sub>S</sub> and O<sub>R</sub> are its counts in the Study and Reference corpora, N<sub>S</sub> and N<sub>R</sub> are the corpora's total token counts, and N = N<sub>S</sub> + N<sub>R</sub>.
+This part is for your methods section. For a token, O<sub>S</sub> and O<sub>R</sub> are its counts in the Study and Reference corpora, N<sub>S</sub> and N<sub>R</sub> are the corpora's total token counts, and N = N<sub>S</sub> + N<sub>R</sub>.
 
 - **Relative frequency:** %S = O<sub>S</sub> ÷ N<sub>S</sub> × 100 and %R = O<sub>R</sub> ÷ N<sub>R</sub> × 100.
 - **Expected frequencies:** E<sub>S</sub> = N<sub>S</sub> × (O<sub>S</sub> + O<sub>R</sub>) ÷ N, and E<sub>R</sub> likewise with N<sub>R</sub>.
@@ -158,52 +263,49 @@ For a token, O<sub>S</sub> and O<sub>R</sub> are its counts in the Study and Ref
 - **LogRatio** = log₂(%S ÷ %R), counting a zero frequency as 0.5 so the ratio stays finite (Hardie 2014).
 - **OddsRatio** = (O<sub>S</sub> ÷ (N<sub>S</sub> − O<sub>S</sub>)) ÷ (O<sub>R</sub> ÷ (N<sub>R</sub> − O<sub>R</sub>)).
 
-Results created before Wordflow 0.7.8 measured the Reference corpus against the Study corpus, so their %DIFF, RRisk, LogRatio, and OddsRatio are reversed. Run the analysis again to get the current direction.
+To read more, see the [Lancaster corpus linguistics resource](https://www.lancaster.ac.uk/fss/courses/ling/corpus/blue/l03_2.htm) and Paul Rayson's [log-likelihood and effect size calculator](https://ucrel.lancs.ac.uk/llwizard.html), which these formulas follow.
 
-The table is paged: use **Words per page** and the page controls below it. Sorting always applies to the whole table before paging, and N/A values stay at the bottom whichever way you sort.
-
-The full table can be downloaded as a CSV file, in the order the table is sorted; when the shared token filter is active, the download contains all matching rows. The CSV uses the same column names as the table, with each corpus's name added (for example `OR_speeches`), plus `Expected_…`, the count the token would have in that corpus if both corpora used it equally, and `Total_…`, the corpus's total number of tokens. For further reading on keyword analysis methodology, see the [Lancaster corpus linguistics resource](https://www.lancaster.ac.uk/fss/courses/ling/corpus/blue/l03_2.htm) and Paul Rayson's [log-likelihood and effect size calculator](https://ucrel.lancs.ac.uk/llwizard.html), which these formulas follow.
+Results made before Wordflow 0.7.8 compared the Reference corpus with the Study corpus, so their %DIFF, RRisk, LogRatio and OddsRatio are reversed. Choose **Run** again to get the current direction.
 
 <h3 id="help-token-frequency-clear-results">Clear results</h3>
 
-The tab keeps its result when you move to another tool or reopen the Project.
-**Clear results** removes it and resets the tab. After a failure or a stop, the settings
-stay editable but Run stays off until you choose **Clear results**. See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+**Clear results** removes this tab's result so you can start again. Until then, the result stays with the tab: it is still there when you go to another tool or reopen the Project.
 
-<h2 id="help-token-frequency-troubleshooting">Troubleshooting</h2>
+After a failure or a stop, you can change the settings, but **Run** stays off until you choose **Clear results**. See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
 
-| Symptom                                               | Likely cause                                                   | What to try                                                                               |
-| ----------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Results unchanged after removing stop words           | Filter off, or the text box still has focus                    | Turn on the stop words switch, then click outside the text box to apply your edits        |
-| Word cloud dominated by common words                  | No stop words applied                                          | Pick your corpus language from the stop words **Select language** dropdown                |
-| Juxtorpus or Keyword Analysis table are missing       | Only one Data Block selected                                   | Select a second Data Block to enable comparison mode                                      |
-| Keyword Analysis table shows no significant words     | Corpora are very similar or one is very small                  | Try a larger or more distinct pair of Data Blocks                                         |
-| Juxtorpus shows few words, or words used about equally | Few words are used as often as **Show words used at least** asks, as in small Data Blocks | Lower the numbers in **Show words used at least** above the cloud; hover over a box to see how many words reach it |
-| A Data Block I selected isn't showing in the panel | Frequency caps the panel to the 2 most-recent selections | Deselect a newer Data Block to make room, or run the comparison on the visible pair            |
-| Right-clicked stop word is hard to find               | List was already long when the word was added                  | New words are inserted at the top: scroll to the start, or click **Sort** to alphabetise |
-| Run button is disabled                                | No Data Block, text column, or tokeniser model selected        | Select a Data Block, text column, and tokeniser model                                     |
+<h2 id="help-token-frequency-troubleshooting">When something looks wrong</h2>
 
-<h2 id="help-token-frequency-defaults">Quick-reference defaults</h2>
+| What you see | Why | What to do |
+|---|---|---|
+| **Run** is greyed out | A Data Block, a text column or a tokeniser is missing | Add a Data Block and choose its **Text column** and **Tokeniser model**; clicking **Run** outlines what is missing |
+| A Data Block you selected is not in Frequency | Selecting only opens a Data Block in the Data Editor | Use **Add Data Block**, the Data Block's **+** button, or drag it onto Frequency |
+| **Add Data Block** is greyed out | Two Data Blocks are already added | Take one out with its **×** |
+| The cloud is full of common words | No stop words are hidden | Pick your language in the stop words list |
+| Nothing changes after you edit the stop words | The filter is off, or you are still in the box | Turn on **Enable stop words**, then click outside the box |
+| Juxtorpus and Keyword Analysis are missing | Only one Data Block is added | Add a second Data Block and choose **Run** |
+| Juxtorpus shows few words, or words used about equally | Few words are used as often as **Show words used at least** asks | Lower the numbers above the cloud; point to a box to see how many words reach it |
+| No word in Keyword Analysis is significant | The two Data Blocks are much alike, or one is very small | Compare a larger or more different pair |
 
-| Setting              | Default                              | Notes                                                                                                                                         |
-| -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data Blocks          | None                                 | Up to 2; comparison mode activates when 2 are selected. If more than 2 are selected Project-wide, only the 2 most recent show in the panel.   |
-| Tokeniser model      | Saved Data Block preference or none  | Required for each selected Data Block; the submitted Analysis freezes the exact mapping                                                            |
-| Corpus role switches | First selected Data Block is the Study corpus | Swaps which Data Block is OS/%S and which is OR/%R in the statistics table                                                                         |
-| Stop words           | Empty                                | Pick a language from the **Select language** dropdown for default stop words                                                                  |
-| Token filter         | Empty                                | Applies to every Cloud/List result and download; `*` matches any sequence of characters                                                       |
-| Cloud display limit  | 40                                   | Range 10–100; mirrors to list limit                                                                                                           |
-| List display limit   | 40                                   | Range 10 to vocabulary size; values > 100 diverge from cloud                                                                                   |
+<h2 id="help-token-frequency-defaults">What each setting starts as</h2>
+
+| Setting | Starts as | Notes |
+|---|---|---|
+| Data Blocks | None | Up to 2; two also give Juxtorpus and Keyword Analysis |
+| Tokeniser model | The first recommended one for the text's language | Needed for every Data Block; a result keeps the one it was made with |
+| Use as Study corpus | On for the first Data Block | Decides which side is OS/%S and which is OR/%R |
+| Stop words | Empty, filter off | Pick a list for your language to begin |
+| Filter tokens | Empty | Applies to every cloud, list, table and download; `*` stands for any letters |
+| Cloud display limit | 40 | 10 to 100; the list limit follows it |
+| List display limit | 40 | 10 to every different word; above 100 the cloud stays at 100 |
 
 ## Practice exercise
 
-1. Select a Data Block and click **Run** with the default settings.
-2. Pick the detected language from the stop words **Select language** dropdown to add its default stop words, and compare the top tokens.
-3. Right-click one of the remaining high-frequency words in the cloud to add it as a custom stop word. The stop words filter switches on automatically if it was off. Confirm the word appears at the start of the stop-word list.
-4. Select a second Data Block. Use the card-level **Use as Study corpus** toggles to choose the Study corpus (the other Data Block becomes the Reference corpus), then choose **Run** again.
-5. Use **Filter tokens** with a wildcard pattern (e.g. `*ing`) and confirm that Cloud view, List view, and their downloads remain filtered while switching views.
-6. In **List view**, scroll one frequency list and observe that the other list scrolls in sync.
-7. Sort the statistics table by **LogRatio** to find the words most distinctively associated with each Data Block.
-8. Left-click one of the top distinctive words to jump to Concordance and inspect it in context.
+1. Add a Data Block and choose **Run**.
+2. In the stop words list, pick the language marked **(Detected)** and compare the cloud before and after.
+3. Right-click a frequent word that tells you little. Check that it is at the start of the stop-word list.
+4. Add a second Data Block, choose which one is the Study corpus, and choose **Run** again.
+5. Type `*ing` in **Filter tokens** and switch between Cloud view and List view.
+6. In List view, sort the Keyword Analysis table by **LogRatio** to find the words most typical of each Data Block.
+7. Click one of those words to read it in Concordance.
 
 [← Back to Help home](./index.md)

@@ -2,66 +2,30 @@
 
 <h1 id="info-concordance-overview">About Concordance Search</h1>
 
-A concordance shows every match from the current source-document page with its
-left and right context. It supports close reading, comparison, and dispersion
-analysis without loading a whole-corpus result into the browser.
+- **What is this?**
+  A concordance is a display of every single instance of a search term in your text / text collection, together with words on the left and on the right. This shows you how the words are used in your data and is useful for qualitative analysis and identifying patterns (by sorting what occurs to the left and right).
 
-- **What do I select?**
-  Add one or two Data Blocks and choose a source text column for each. Document
-  column and tokeniser preferences fill in new selectors; reopening a result
-  shows the exact values it was made with.
+- **What do I need to know before using this?**
+  Your textual data should be consistently encoded (UTF-8) and should not contain any XML tags. If necessary, you can use **Clean text** in the Data Editor to remove any content within angle brackets.
 
-- **Which search mode should I use?**
-  **Text** supports whole-word, regular-expression, and case-sensitive search
-  over the selected source column. **Tokens** performs exact-token matching and
-  requires a tokeniser for every selected Data Block before running. Fresh
-  Concordance Analyses start in Text mode; to choose Tokens, turn on
-  **Advanced**, then selecting Tokens enables the tokeniser controls.
+  The default is to search for **whole words**. For example, a search for *student* will retrieve *student* but not *students*. If you untick the default, results will show all words that contain the search expression but which may include irrelevant results.
 
-- **How does punctuation affect context?**
-  Text mode starts with **Ignore punctuation** on. Punctuation and symbol-only
-  tokens remain visible in the original context but do not consume the context
-  count or become L1/R1. Search matching itself is unchanged. Tokens mode
-  already filters punctuation through its tokeniser and therefore hides this
-  Text-only option.
+  You can use regular expressions to search for various word patterns, or combinations of words. For example, if you tick the **Regular expression** box and input `child\w*`, it will retrieve any word starting with the string *child* (followed by **zero** or more characters), such as *child*, *children*, *childhood*. If you want to retrieve all the hashtags in your data, you can use the regular expression `#\w+`. This will retrieve anything starting with a hashtag followed by **one** or more characters. Another example is `tax|budget|welfare`, which can be used to search three words at one time. For more understanding of regular expressions, please refer to online tutorials like [RegexOne](https://regexone.com/), or ask a generative AI tool to create patterns for you (but carefully review and test them).
 
-- **How are Results paged?**
-  **Documents per page** controls how many source documents are evaluated for
-  the current page. Documents without a match are omitted, while one document
-  can produce several rows. Changing the page, page size or a metadata sort
-  reuses the same result and the data as it was when the result was made; it
-  does not read later edits to the Data Block.
-
-- **What can I sort?**
-  In separated Preview tables, selected source metadata is sortable and
-  generated scalar headers explain that Run is required. After Run,
-  separated tables also sort the matched text, L1/R1, their
-  frequencies, and match offsets. Text ordering is case-sensitive and equal
-  values have no guaranteed secondary order. Full document and left/right
-  context strings remain display-only, as do all combined-table headers.
-
-- **What are L1 and R1?**
-  **L1** is the token immediately left of a match; **R1** is the token immediately
-  right. Their frequency columns count those values across the complete Run
-  Result. Table view gives matched text strong source-colour emphasis, then
-  highlights the last exact L1 occurrence in the left context and first exact
-  R1 occurrence in the right context in bold source-colour text. Empty, missing, or
-  case-mismatched anchors remain plain. **Highlight L1/R1 for sorting** is on
-  by default and, for the current tab session, controls that L1/R1 colouring and
-  makes the left and right context headers sort by L1 and R1 (off, they sort by
-  their own text); direct L1/R1 cells remain plain.
+  If you tick **Case sensitive**, the results for *students* will only show you instances of *students* but not *Students*. The default is for results to include all instances (case insensitive), but you can adjust this if you want results for *Apple* but not *apple*, for example.
 
 - **What do Preview and Run do?**
-  **Preview** works out only the page you open. **Run** can be started
-  directly and finds every match in each selected Data Block. **Concordance
-  Results** then shows the complete result. Table view pages matches.
-  Dispersion view pages the documents that contain matches and charts one
-  series per exact, case-sensitive term. After Run, hidden terms and selected
-  bins also decide which documents, markers and counts are shown, and what
-  **Add to Project** saves. From Table view it saves one row per match; from
-  Dispersion view it saves one row per document, with the matches in
-  `CONC_extraction`. With two Data Blocks, you can include either or both.
+  **Preview** searches your documents a page at a time, starting from the first, so you can test a search quickly. No match in a Preview does not mean the word is absent. **Run** searches every document. Sorting the whole result, the full chart, downloads and **Add to Project** all need a Run, so choose **Run** before you report a figure.
+
+- **Can I change any of the settings/parameters?**
+  Yes, you can adjust how many words you want to be included on the left and on the right of the search term/expression (0 to 50 on each side). You can also change the default options.
+
+  In addition, you can choose to view the dispersion: how the search expression is distributed in the individual texts. You can also choose which metadata you want to display in the concordance.
+
+  You can sort the results by the word just before a match (**L1**) or just after it (**R1**), to see which words most often stand next to yours. **Add to Project** keeps the matches, or the documents that contain them, as a new Data Block that you can analyse with any other tool. The **Advanced** switch shows the remaining options, such as searching the text after it is split into words (tokens), which helps with text written without spaces between words, such as Chinese or Japanese.
+
+- **Where can I read more about this method?**
+  The [Concordance Help page](../tutorials/concordance.md#help-concordance-section) explains every setting, view and column.
 
 - **Where can I get help?**
-  See the full Concordance page in Help, or use the Feedback button in the
-  sidebar to contact the Sydney Informatics Hub development team.
+  Please use the embedded feedback button at the bottom left of the interface to get in touch with the developer team in the Sydney Informatics Hub.
