@@ -9,9 +9,9 @@ If you use Wordflow in your research, please include the following statement (or
 
 > This study has utilised **Wordflow**, developed by the Sydney Informatics Hub (SIH) for the Language Data Commons of Australia (LDaCA), available at [https://doi.org/10.5281/zenodo.20408328](https://doi.org/10.5281/zenodo.20408328).
 
-Where relevant, please also cite specific tools, notebooks, datasets, or software releases used in your analysis (e.g. via provided DOIs or repository references). For the latest version or updates, please visit the [GitHub repository](https://github.com/Australian-Text-Analytics-Platform/Ldaca_Text_Analytics_Tools).
+Where relevant, please also cite the specific tools, notebooks, datasets or software releases you used, with their DOIs or web addresses. For the latest version, see the [GitHub repository](https://github.com/Australian-Text-Analytics-Platform/Ldaca_Text_Analytics_Tools).
 
-In addition, we kindly ask that you inform the LDaCA team of publications and grant applications that derive from the use of Wordflow or other LDaCA tools, where feasible. This helps support ongoing development and sustainability of the platform.
+Please also tell the LDaCA team about publications and grant applications that used Wordflow or other LDaCA tools. This helps to keep Wordflow funded and developed.
 
 ---
 
@@ -36,26 +36,26 @@ The design, development, and maintenance of Wordflow have been led and supported
 - *Kelvin Lee*
 
 
-Their contributions span software engineering, research infrastructure development, data processing pipelines, user interface design, and research translation.
+Their work covers software engineering, research infrastructure, data processing, interface design and research translation.
 
 ---
 
 ## Testing, Feedback, and Community Contributions
 
-We gratefully acknowledge the contributions of researchers, collaborators, and community members who have supported Wordflow through:
+We thank the researchers, collaborators and community members who have supported Wordflow by:
 
-- User testing and pilot studies  
-- Feedback on usability, features, and documentation  
-- Reporting issues and suggesting improvements  
-- Participating in workshops, demonstrations, and early‑adopter programs  
+- testing it and taking part in pilot studies;
+- giving feedback on how it works, its features and its Help;
+- reporting problems and suggesting improvements;
+- taking part in workshops, demonstrations and early trials.
 
-These contributions have been essential in ensuring that Wordflow meets the needs of diverse research communities.
+Their help has been essential in making Wordflow meet the needs of many research communities.
 
 ---
 
 <h2 id="ref-stop-word-lists">Stop-word lists: sources and licences</h2>
 
-Frequency and Topic Modelling offer ready-made stop-word lists. Their sources and licences are listed here.
+Frequency and Topic Modelling offer ready-made lists of stop words: very common words, such as *the*, that you can hide from results. Their sources and licences are listed here.
 
 **Wordflow classic lists**
 

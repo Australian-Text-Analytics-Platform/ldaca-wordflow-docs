@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.7.26",
-    "generated": "2026-12-16"
+    "generated": "2026-12-19"
   },
   "tutorial": {
     "ui.tool-choice": {
@@ -52,7 +52,7 @@
     "ui.analysis-layout": {
       "file": "tutorials/ui.md",
       "anchor": "help-ui-analysis-layout",
-      "label": "Parameters and results layout"
+      "label": "Settings and results layout"
     },
     "ui.tool-mode": {
       "file": "tutorials/ui.md",
@@ -72,7 +72,7 @@
     "data-loader.active-workspace.section": {
       "file": "tutorials/data-loader.md",
       "anchor": "help-data-loader-active-workspace",
-      "label": "Active Project overview"
+      "label": "The open Project"
     },
     "data-loader.tab": {
       "file": "tutorials/data-loader.md",
@@ -82,12 +82,12 @@
     "data-loader.workspace-manager.section": {
       "file": "tutorials/data-loader.md",
       "anchor": "help-data-loader-workspace-manager",
-      "label": "Project manager overview"
+      "label": "Project manager"
     },
     "data-loader.create-workspace.name": {
       "file": "tutorials/data-loader.md",
       "anchor": "help-data-loader-create-workspace-name",
-      "label": "Project name input"
+      "label": "Create a Project"
     },
     "data-loader.create-workspace.button": {
       "file": "tutorials/data-loader.md",
@@ -102,12 +102,12 @@
     "data-loader.unload.button": {
       "file": "tutorials/data-loader.md",
       "anchor": "help-data-loader-unload-button",
-      "label": "Close Project"
+      "label": "Close a Project"
     },
     "data-loader.files.section": {
       "file": "tutorials/data-loader.md",
       "anchor": "help-data-loader-files-section",
-      "label": "Files and uploads section"
+      "label": "Files & uploads"
     },
     "data-loader.upload.button": {
       "file": "tutorials/data-loader.md",
@@ -127,7 +127,7 @@
     "data-loader.add.button": {
       "file": "tutorials/data-loader.md",
       "anchor": "help-data-loader-add-button",
-      "label": "Add file to Project"
+      "label": "Add a file to the Project"
     },
     "data-loader.add-folder": {
       "file": "tutorials/data-loader.md",
@@ -147,7 +147,7 @@
     "preprocessing.join.column": {
       "file": "tutorials/preprocessing.md",
       "anchor": "help-preprocessing-join-column-picker",
-      "label": "Join column picker"
+      "label": "Match rows where"
     },
     "preprocessing.join.join-type": {
       "file": "tutorials/preprocessing.md",
@@ -157,17 +157,17 @@
     "preprocessing.join.new-node-name": {
       "file": "tutorials/preprocessing.md",
       "anchor": "help-preprocessing-join-node-name",
-      "label": "Join output name"
+      "label": "New Data Block name"
     },
     "preprocessing.common.node-selection": {
       "file": "tutorials/preprocessing.md",
       "anchor": "help-preprocessing-common-node-selection",
-      "label": "Data Block selection"
+      "label": "Adding Data Blocks"
     },
     "preprocessing.common.apply-button": {
       "file": "tutorials/preprocessing.md",
       "anchor": "help-preprocessing-common-apply-button",
-      "label": "Apply action"
+      "label": "Add to Project"
     },
     "preprocessing.common.preview": {
       "file": "tutorials/preprocessing.md",
@@ -257,7 +257,7 @@
     "analysis.token-frequency.parameters": {
       "file": "tutorials/token-frequency.md",
       "anchor": "help-token-frequency-parameters",
-      "label": "Frequency parameters"
+      "label": "Frequency settings"
     },
     "analysis.token-frequency.results": {
       "file": "tutorials/token-frequency.md",
@@ -297,7 +297,7 @@
     "analysis.token-frequency.statistical-measures": {
       "file": "tutorials/token-frequency.md",
       "anchor": "help-token-frequency-statistical-measures",
-      "label": "Statistical measures"
+      "label": "Keyword Analysis"
     },
     "analysis.token-frequency.stop-words": {
       "file": "tutorials/token-frequency.md",
@@ -322,7 +322,7 @@
     "analysis.concordance.parameters": {
       "file": "tutorials/concordance.md",
       "anchor": "help-concordance-parameters",
-      "label": "Concordance parameters"
+      "label": "Concordance settings"
     },
     "analysis.concordance.results": {
       "file": "tutorials/concordance.md",
@@ -347,7 +347,7 @@
     "analysis.concordance.regex-toggle": {
       "file": "tutorials/concordance.md",
       "anchor": "help-concordance-regex-toggle",
-      "label": "Regex mode toggle"
+      "label": "Case sensitive, Whole word and Regular expression"
     },
     "analysis.topic-modeling.run": {
       "file": "tutorials/topic-modeling.md",
@@ -362,7 +362,7 @@
     "analysis.topic-modeling.parameters": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-parameters",
-      "label": "Topic modelling parameters"
+      "label": "Topic Modelling settings"
     },
     "analysis.topic-modeling.clear-results": {
       "file": "tutorials/topic-modeling.md",
@@ -382,12 +382,12 @@
     "analysis.topic-modeling.options": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-options",
-      "label": "Topic parameters"
+      "label": "Topic Modelling settings: step 3"
     },
     "analysis.topic-modeling.embedding-model": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-embedding-model",
-      "label": "Embedding model"
+      "label": "Model"
     },
     "analysis.topic-modeling.segmentation-method": {
       "file": "tutorials/topic-modeling.md",
@@ -402,7 +402,7 @@
     "analysis.topic-modeling.max-segment-tokens": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-max-segment-tokens",
-      "label": "Maximum tokens per passage"
+      "label": "Max tokens"
     },
     "analysis.topic-modeling.remote-gpu": {
       "file": "tutorials/topic-modeling.md",
@@ -427,12 +427,12 @@
     "analysis.topic-modeling.top-topics-per-row": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-top-topics-per-row",
-      "label": "Top topics per document"
+      "label": "Topics per doc"
     },
     "analysis.topic-modeling.number-of-clusters": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-number-of-clusters",
-      "label": "Number of topics"
+      "label": "Topics"
     },
     "analysis.topic-modeling.topic-sampling": {
       "file": "tutorials/topic-modeling.md",
@@ -442,7 +442,7 @@
     "analysis.topic-modeling.random-seed": {
       "file": "tutorials/topic-modeling.md",
       "anchor": "help-topic-modeling-random-seed",
-      "label": "Random seed"
+      "label": "Seed"
     },
     "analysis.topic-modeling.words-per-topic": {
       "file": "tutorials/topic-modeling.md",
@@ -467,7 +467,7 @@
     "analysis.sequential-analysis.parameters": {
       "file": "tutorials/sequential-analysis.md",
       "anchor": "help-sequential-parameters",
-      "label": "Trends parameters"
+      "label": "Trends settings"
     },
     "analysis.sequential-analysis.results": {
       "file": "tutorials/sequential-analysis.md",
@@ -482,12 +482,12 @@
     "analysis.sequential-analysis.time-column": {
       "file": "tutorials/sequential-analysis.md",
       "anchor": "help-sequential-time-column",
-      "label": "Time or number column"
+      "label": "Time, number or category column"
     },
     "analysis.sequential-analysis.frequency": {
       "file": "tutorials/sequential-analysis.md",
       "anchor": "help-sequential-frequency",
-      "label": "Frequency selector"
+      "label": "Period"
     },
     "analysis.sequential-analysis.group-by": {
       "file": "tutorials/sequential-analysis.md",
@@ -547,7 +547,7 @@
     "analysis.annotation.manual": {
       "file": "tutorials/annotation.md",
       "anchor": "help-annotation-manual",
-      "label": "Manual annotation"
+      "label": "Coding by hand (Manual)"
     },
     "analysis.annotation.run": {
       "file": "tutorials/annotation.md",
@@ -587,7 +587,7 @@
     "analysis.quotation.parameters": {
       "file": "tutorials/quotation.md",
       "anchor": "help-quotation-parameters",
-      "label": "Quotation parameters"
+      "label": "Quotation settings"
     },
     "analysis.quotation.results": {
       "file": "tutorials/quotation.md",
@@ -617,7 +617,7 @@
     "analysis.export.parameters": {
       "file": "tutorials/export.md",
       "anchor": "help-export-parameters",
-      "label": "Export parameters"
+      "label": "Choose what to export"
     },
     "analysis.export.results": {
       "file": "tutorials/export.md",

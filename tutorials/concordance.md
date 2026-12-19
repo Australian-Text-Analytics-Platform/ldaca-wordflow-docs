@@ -4,469 +4,380 @@
 
 <h1 id="help-concordance-section">Concordance</h1>
 
-Concordance searches one or two Data Blocks for a word or phrase and shows each
-match in context. It is useful for comparing how terms are used and where they
-appear within documents.
+Concordance finds every place a word or phrase is used in your texts and shows each one with the words around it. You can read how the word is used, see where in the documents it falls, and pull the passages out as a new Data Block. For example: every mention of *housing* in a set of speeches, each with the ten words before and after.
 
-<h2 id="help-concordance-parameters">Parameter panel</h2>
+A list like this is called a [concordance](./glossary.md#help-glossary-concordance), or key word in context (KWIC).
+
+**In short**
+
+1. [Add one or two Data Blocks](#help-concordance-data-block) and check the text column of each.
+2. Type a word or phrase in [**Search word or phrase**](#help-concordance-search-term).
+3. Choose [**Preview**](#help-concordance-run) to check the first matches.
+4. Choose [**Run**](#help-concordance-run-all) to find every match.
+5. Read the matches in [Table view](#help-concordance-table-view), or see where they fall in [Dispersion view](#help-concordance-dispersion-view).
+6. Choose [**Add to Project**](#help-concordance-run-all) to keep the matches as a Data Block, or download them.
+
+**On this page**
+
+- [Settings](#help-concordance-parameters): [your data](#help-concordance-data-block), [the search](#help-concordance-search-term), [search options](#help-concordance-regex-toggle), [context](#help-concordance-context), [Search mode](#help-concordance-search-mode)
+- [Preview and Run](#help-concordance-run)
+- [Results](#help-concordance-results): [Table view](#help-concordance-table-view), [Dispersion view](#help-concordance-dispersion-view), [the chart](#help-concordance-summary-plot), [Show metadata](#help-concordance-metadata), [two Data Blocks](#help-concordance-display-mode)
+- [After Run: sort, download and Add to Project](#help-concordance-run-all)
+- [When something looks wrong](#help-concordance-troubleshooting) and [what each setting starts as](#help-concordance-defaults)
+
+<h2 id="help-concordance-parameters">Settings</h2>
+
+The settings are in the **Concordance Search** box at the top. They say which texts to search, what to look for, and how much text to show around each match.
 
 <h3 id="help-concordance-data-block">Step 1: Select your data</h3>
 
-Add up to two Data Blocks and choose the source text column for each one. A
-fresh selector initialises that choice from the Data Block's saved Document
-Column Preference when it has one.
+Add the [Data Blocks](./glossary.md#help-glossary-data-block) you want to search: one, or two to compare.
+
+1. Choose **Add Data Block**, drag a Data Block onto Concordance, or use its **+** button.
+2. Under **Text column**, choose the column that holds the texts.
+
+Wordflow remembers each Data Block's text column and fills it in the next time you add it.
 
 <h3 id="help-concordance-search-term">Step 2: Enter a search term</h3>
 
-Enter the word, phrase, or token alternatives to find. Each result includes the
-left context, matched text, right context, and any source metadata columns you
-choose to display.
+Type the word or phrase to find in **Search word or phrase**. Each match is shown with the text before it, the text found and the text after it.
 
-![Search term, context window, and search options](tutorials/assets/concordance/search_options.png)
+![The search term, the context boxes and the search options](tutorials/assets/concordance/search_options.png)
 
-<h4 id="help-concordance-search-mode">Search mode</h4>
+<h4 id="help-concordance-regex-toggle">Case sensitive, Whole word and Regular expression</h4>
 
-Search mode is an advanced setting: turn on [**Advanced**](./ui.md#help-ui-tool-mode)
-at the top right of the Concordance parameters to choose it. With **Advanced**
-off, Concordance searches in Text mode, with **Ignore punctuation** on, and keeps
-the results of two Data Blocks separated; what you set under **Advanced
-settings** is kept for when you turn it on again.
+Three tick boxes under the search term say how exactly the text must match.
 
-- **Text** searches the original text column. Whole-word, regular-expression,
-  and case-sensitive options apply in this mode.
-- **Tokens** finds each term as one whole token, exactly as the tokeniser wrote
-  it. A space, comma, or `|` between terms means *any of them*, not a phrase:
-  `cat dog` finds every *cat* and every *dog*. A different word form is a
-  different token (*went* does not find *go*). For a phrase or several word
-  forms, use Text mode with a regular expression. The tokeniser lowercases
-  tokens and drops punctuation, so Tokens mode always ignores capitals
-  (*apple* also finds *Apple*) and has no **Case sensitive** or **Ignore
-  punctuation** option.
+| Option | Starts | What it does |
+|---|---|---|
+| **Case sensitive** | Off | If you tick it, the results for *students* will only show you instances of *students* but not *Students*. Leave it unticked to include all instances; tick it if you want results for *Apple* but not *apple*, for example |
+| **Whole word** | On | Searches for whole words: a search for *student* will retrieve *student* but not *students*. If you untick it, results will show all words that contain the search expression, which may include irrelevant results |
+| **Regular expression** | Off | Reads the term as a pattern instead of exact text |
 
-Running Tokens mode requires a tokeniser model for every selected Data Block.
-The selector saves each model as that Data Block's Tokeniser Preference,
-separately from its Document Column Preference. A fresh Concordance Analysis
-always starts in Text mode, including when every selected Data Block already has
-a saved model or you arrive from Frequency. Select Tokens mode explicitly
-to enable the tokeniser selectors, then choose or confirm a model for each
-source. As in Frequency, each tokeniser in the list shows the language it is
-for, and the link icon beside the selected tokeniser opens its project page.
+**Regular expression.** A [regular expression](./glossary.md#help-glossary-regular-expression) is a short pattern that describes the text you are looking for. One pattern can find several word forms, or several terms at once.
 
-Preview and Run keep the source columns, tokenisers, and search mode they were
-started with, even if you later change a Data Block's tokeniser preference.
+For example, if you tick the **Regular expression** box and input `child\w*`, it will retrieve any word starting with the string *child* (followed by **zero** or more characters), such as *child*, *children*, *childhood*. If you want to retrieve all the hashtags in your data, you can use the regular expression `#\w+`. This will retrieve anything starting with a hashtag followed by **one** or more characters. Here are some examples of regular expression patterns:
 
-<h5 id="help-concordance-regex-toggle">Regular expressions</h5>
-
-In Text mode, tick **Regular expression** to search for a pattern instead of the exact text. This lets you find word variants, several terms at once, or more complex patterns. For example, `child\w*` finds any word starting with *child* followed by **zero** or more characters, such as *child*, *children*, and *childhood*. To find all the hashtags in your data, use `#\w+`: a hashtag followed by **one** or more characters. [Regular expressions](./ui.md#help-ui-regular-expressions) explains what a pattern is, with more examples and a cheat sheet.
-
-| Pattern | What it matches |
+| Pattern | What it finds |
 |---|---|
-| `child\w*` | Any word starting with *child* followed by zero or more characters |
+| `child\w*` | Any word starting with the string *child* followed by zero or more characters |
 | `child(ren)?` | *child* or *children* |
 | `tax\|budget\|welfare` | Any one of the three words |
 | `#\w+` | Any hashtag |
 | `\w{2}-\d{4,6}` | IDs such as *SA-3988* or *id-4589* |
 
-Use [regex101.com](https://regex101.com/) (choose the **Rust** flavour) to test unfamiliar patterns. **Whole
-word** excludes partial-word matches, and **Case sensitive** keeps letter case
-distinct: with it ticked, *Apple* finds *Apple* but not *apple*. It also decides
-how the words just before and after a match (L1 and R1) are counted, and how
-the matched text, L1 and R1 sort: with it off, the default, *The* and *the*
-count as one word and sort together; their text keeps its own capitals. You can also
-ask a generative AI tool to write a pattern for you, but carefully review and
-test it before relying on the results. Whole word relies on spaces between words, so it does not apply to
-Japanese, Chinese, Thai, or other text written without them: there it matches
-anywhere, as if it were off.
+[Regular expressions](./ui.md#help-ui-regular-expressions) explains patterns, with more examples and a cheat sheet. To try a pattern first, use [regex101.com](https://regex101.com/) and choose the **Rust** flavour. You can also ask a generative AI tool to write a pattern for you, but carefully review and test it before relying on the results.
 
-Whole word also works for a term that starts or ends with punctuation, such as
-*C++*, *#reef* or *.NET*: it is found only where no letter or digit touches
-it. *C++* is found in *I write C++ today.* but not in *C++17*, and *#reef* is
-found in *Save the #reef!* but not in *#reefs*.
+**Good to know**
 
-<h5 id="help-concordance-unspaced-text">Japanese, Chinese, and other text without spaces</h5>
+- **Whole word** turns off while **Regular expression** is ticked.
+- **Whole word** also works for a term that starts or ends with punctuation, such as *C++* or *#reef*. It is found only where no letter or digit touches it: *C++* in *I write C++ today*, but not in *C++17*.
+- **Whole word** relies on spaces between words. In Japanese, Chinese, Thai and other text written without them, it finds the term anywhere, as if it were off.
+- **Case sensitive** also decides how the words just before and after a match (L1 and R1) are counted and sorted. With it off, *The* and *the* count as one word and sort together.
 
-In Tokens mode, a tokeniser such as UniDic for Japanese splits an expression
-into several short tokens. For example, *発表させていただきます* becomes
-発表 / さ / せ / て / いただき / ます, so *させていただく* typed as one term
-finds nothing, and *いただく* does not find *いただき*.
+<h4 id="help-concordance-unspaced-text">Japanese, Chinese, and other text without spaces</h4>
 
-To find an expression with all its spellings and forms, use Text mode, tick
-**Regular expression**, and list the variants separated by `|`. For
-example, `せていただ|せて頂|していただ|して頂` finds the expression written in
-kana or with kanji, including the して variant. Check a few results by hand to
-make sure the pattern finds nothing unrelated.
+To find an expression in all its spellings and forms, tick **Regular expression** and list the variants with `|` between them. For example, `せていただ|せて頂|していただ|して頂` finds the expression written in kana or with kanji, including the して variant. Check a few results by hand to make sure the pattern finds nothing unrelated.
 
-In Text mode, the context and **L1** / **R1** count stretches of text between
-spaces or punctuation, and Japanese and Chinese have no spaces, so one "token"
-can be a whole clause. For context counted in words, use Tokens mode.
+**Good to know**
+
+- In [Tokens mode](#help-concordance-search-mode), a tokeniser such as UniDic splits an expression into short pieces: *発表させていただきます* becomes 発表 / さ / せ / て / いただき / ます. So *させていただく* typed as one term finds nothing, and *いただく* does not find *いただき*.
+- In Text mode, the context is counted in stretches of text between spaces or punctuation. Without spaces, one stretch can be a whole clause. For context counted in words, use Tokens mode.
 
 <h3 id="help-concordance-context">Step 3: Set the context window</h3>
 
-**Left context** and **Right context** control how many tokens appear around a
-match. Both default to 10 and accept values from 0 to 50. In Text mode,
-**Ignore punctuation**, under **Advanced settings**, is on by default: punctuation and symbol-only tokens do
-not consume those counts or become L1/R1, but the original punctuation and
-whitespace remain visible in each context. This option does not change which
-text or regular-expression matches are found. Tokens mode already applies its
-tokeniser's punctuation filtering and does not show this option.
+**Left context (tokens)** and **Right context (tokens)** set how much text to show before and after each match. Both start at 10 and take 0 to 50.
 
-<h3 id="help-concordance-batch-size">Step 4: Choose documents per page</h3>
+The context is counted in [tokens](./glossary.md#help-glossary-token): here, roughly words. Punctuation marks are shown but not counted, unless you turn off **Ignore punctuation** (see below).
 
-Concordance Preview is document-paged. **Documents per page** controls how many
-source documents the current page evaluates: 10, 20, 50, 100, 200, 400, or
-800. A page can contain fewer visible rows because documents without a match
-are omitted, while a document with several matches contributes several rows.
+<h3 id="help-concordance-search-mode">Advanced: Search mode</h3>
 
-The footer reports the matches and matching documents found in the current
-page of documents, and how many of the Data Block's documents that page checked,
-for example "after checking 20 of 26,163 documents. Choose Run to check all
-26,163 documents." No matches in a Preview does not mean the word is absent:
-choose **Run** to search every document.
+**Search mode** says what the search looks through: the text as written, or the text split into tokens. It is an advanced setting: turn on [**Advanced**](./ui.md#help-ui-tool-mode) at the top right of the settings to see it. Most searches never need it.
 
-![Preview footer: matches found so far and Documents per page](tutorials/assets/concordance/documents_per_page.png)
+- **Text** searches the text as written. **Whole word**, **Case sensitive** and **Regular expression** belong to this mode. A new tab always starts here.
+- **Tokens** finds each term as one whole token, as the [tokeniser](./glossary.md#help-glossary-tokeniser) split it.
 
-<h2 id="help-concordance-run">Step 5: Preview and Run</h2>
+Using **Tokens**:
 
-Choose **Preview** to see the first pages of matches. Each page is worked out
-when you open it, from the data as it was when you chose Preview. Choose
-**Run** for every match; see [Run and Concordance Results](#help-concordance-run-all).
-**Clear results**, at the end of the same row, removes this tab's results; see
-[Clear results](#help-concordance-clear-results). See
-[How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+- A space, a comma or `|` between terms means *any of them*, not a phrase: `cat dog` finds every *cat* and every *dog*.
+- A different word form is a different token: *went* does not find *go*. For a phrase or several word forms, use Text mode with a regular expression.
+- Capital letters and punctuation are ignored: *apple* also finds *Apple*.
+- Each Data Block needs a tokeniser. Choose **Tokens**, then choose or check the **Tokeniser model** on each card. The list is the same as in [Frequency](./token-frequency.md#help-token-frequency-data-block).
+- **Tokens** can be chosen once every Data Block has a text column.
 
-While Preview Results are showing, each Data Block's title ends in
-**(Preview)**, for example **ACE-Text (Preview)**, in both Table view and
-Dispersion view. The download icon and **Add to Project** stay in the
-**Concordance Results** header but are greyed out: hover over one to see why.
-They turn on when Run finishes, and **(Preview)** disappears from the titles.
+**Ignore punctuation** is beside **Search mode**, in Text mode, and starts on. Punctuation marks then do not use up the context count, and are never the word before or after a match. They are still shown, and the search finds the same matches either way.
 
-<h2 id="help-concordance-results">Result panel</h2>
+**Good to know**
 
-In separated Preview tables, selected source metadata headers are sortable.
-Generated scalar headers such as the left and right contexts, matched text,
-L1/R1 and frequencies show **Run to enable sorting** because Preview has not
-processed the whole Result. The full document stays unsorted.
+- With **Advanced** off, Concordance searches in Text mode with **Ignore punctuation** on, and keeps two Data Blocks in separate tables. What you set under **Advanced settings** comes back when you turn **Advanced** on again.
+- A result keeps the settings it was made with, even if you change a Data Block's tokeniser afterwards.
+
+<h2 id="help-concordance-run">Step 4: Preview and Run</h2>
+
+Two buttons start a search, and a third removes its results.
+
+- **Preview** searches your documents a page at a time, starting from the first, so you can check the search quickly.
+- **Run** finds every match in every document. See [After Run](#help-concordance-run-all).
+- **Clear results** removes this tab's results. See [Clear results](#help-concordance-clear-results).
+
+[How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear) explains these buttons for every tool.
+
+**A Preview says it is a Preview.** While its results are showing:
+
+- Each Data Block's title ends in **(Preview)**, for example **ACE-Text (Preview)**, in both views.
+- The download icon and **Add to Project** are greyed out. Point to one to see why. They turn on when **Run** finishes.
+- Only the columns of your own data can be sorted. The columns Concordance adds read **Run to enable sorting**.
+
+<h3 id="help-concordance-batch-size">Documents per page</h3>
+
+A Preview works through your documents a page at a time. **Documents per page**, below the results, sets how many documents each page checks: 10, 20, 50, 100, 200, 400 or 800.
+
+![Preview footer: the matches found on this page of documents, and Documents per page](tutorials/assets/concordance/documents_per_page.png)
+
+- A page can show fewer rows than documents, because a document without a match has no row. It can show more, because a document with several matches has several.
+- The line above it says what the page found, for example "after checking 20 of 26,163 documents. Choose Run to check all 26,163 documents."
+- No matches on a page does not mean the word is absent. Go to the next page, or choose **Run**.
+- Each page is worked out when you open it, from the data as it was when you chose **Preview**.
+
+<h2 id="help-concordance-results">Results</h2>
+
+The results appear in the **Concordance Results** box, with a part for each Data Block. **Table view** and **Dispersion view**, at the top left, are two ways of looking at the same matches.
 
 <h3 id="help-concordance-views">Table and dispersion views</h3>
 
+**Table view** lists the matches one to a row. **Dispersion view** shows where in each document they fall.
+
 <h4 id="help-concordance-table-view">Table view</h4>
 
-Table view shows one row per match. Click a row to open **Row Details**: the
-full source document, scrolled to the match, with the match in bold and its
-left and right contexts highlighted, followed by the document's metadata.
-**Previous row** and **Next row** follow the table, whether the next match is in
-the same document or another. Use the metadata selector to add source columns
-to the table.
+Table view shows one row for each match, with the text found in the middle so that the matches line up.
 
-![Table view after Run: the matched text is highlighted, and L1 and R1 are in the source colour](tutorials/assets/concordance/table_view.png)
+![Table view after Run: the text found is highlighted, and the words before and after it are in the Data Block's colour](tutorials/assets/concordance/table_view.png)
 
-**L1** (`CONC_l1`) is the token immediately left of the match and **R1**
-(`CONC_r1`) is the token immediately right. Their frequency columns count each
-value across the complete Run Result. The matched-text cell always uses
-strong source-colour emphasis. The last L1 occurrence in the left context and
-the first R1 occurrence in the right context are shown in bold text in the
-source colour. An exact match is used when there is one; otherwise capitals are
-ignored, because in Tokens mode L1 and R1 are lowercased tokens (*australian*
-marks *Australian* in the context). Empty or unmatched anchors remain plain. The direct L1/R1
-cells remain plain and available for sorting, frequencies, export, and
-**Add to Project**.
+Each column heading has the column's name, with a few words in grey saying what it holds. Point to it for more.
 
-**Highlight L1/R1 for sorting** is on by default and sets two things for the
-current tab session: the L1/R1 colouring in the contexts, and how the context
-headers sort.
-While it is on, clicking the left context header sorts by L1 and clicking the
-right context header sorts by R1, the usual way to read a concordance; each
-header's tooltip says so. Turn it off to show the contexts in plain text and sort each context
-alphabetically by its own text. With **Ignore punctuation** on, R1 can differ
-from the first word of the right context, so the two sorts can give different
-orders. With it off, L1 or R1 can be a punctuation mark, and marks sort by
-character: commas, full stops and straight apostrophes come before letters,
-while curly apostrophes (’) come after them.
+| Column | What it holds |
+|---|---|
+| `CONC_left_context` | Text before the match |
+| `CONC_matched_text` | Text found, as written in the document |
+| `CONC_right_context` | Text after the match |
+| `CONC_l1`, `CONC_r1` | **L1** and **R1**: the word just before and the word just after the match |
+| `CONC_l1_freq`, `CONC_r1_freq` | How often that L1 or R1 word occurs beside the matches, across the whole result after **Run** |
 
-The table leaves out where each match starts and ends in the document
-(`CONC_start_idx` and `CONC_end_idx`, character positions). A Data Block made
-with **Add to Project** from Table view still includes both columns.
+**Read a match in full.** Click a row to open **Row Details**: the whole document, scrolled to the match, with the match in bold and its context highlighted, then the document's other columns. **Previous row** and **Next row** follow the table.
+
+**Highlight L1/R1 for sorting** starts ticked. It does two things:
+
+- The L1 word and the R1 word are shown in bold, in the Data Block's colour.
+- Clicking the heading of the text before sorts by L1, and the heading of the text after sorts by R1. This is the usual way to read a concordance: the same neighbouring words come together.
+
+Untick it to show the context as plain text. Sorting then goes by the first word of each context as shown, which for the text before a match is the word farthest from it.
+
+**Good to know**
+
+- With **Ignore punctuation** off, L1 or R1 can be a punctuation mark. Marks sort before letters, except curly apostrophes (’), which come after.
+- The table leaves out where each match starts and ends in the document (`CONC_start_idx` and `CONC_end_idx`, counted in characters). A Data Block made with **Add to Project** still has both.
+- **Highlight L1/R1 for sorting** is not saved with the tab: it is ticked again when you come back to Concordance.
 
 <h4 id="help-concordance-dispersion-view">Dispersion view</h4>
 
-Dispersion view groups the current page by source document. Vertical marks show
-the relative position of each match within the document. **Bar length
-proportional to text length** scales bars by document length; with it off, all
-bars use the same width for easier positional comparison.
+Dispersion view shows where in each document the matches fall. Each document is a bar from its start to its end, with a mark at each match. [Dispersion](./glossary.md#help-glossary-dispersion) is the name for this spread.
 
-![Dispersion view: one bar per document, with a mark at each match](tutorials/assets/concordance/dispersion_view.png)
+![Dispersion view: one bar for each document, with a mark at each match](tutorials/assets/concordance/dispersion_view.png)
 
-Match markers and dispersion series use the colour assigned to their exact,
-case-sensitive matched text. Colours come from the sorted union of term labels
-for the Result and remain stable when terms are hidden.
+- **Bar length proportional to text length** makes longer documents longer bars. Untick it to give every bar the same length, which makes positions easier to compare. The [chart](#help-concordance-summary-plot) shows only while it is unticked.
+- Click a document to open **Match Details**. It shows the document one match at a time: the current match in bold with its context highlighted, and the document's other matches in a lighter tint.
+- The top of that window says which match you are on, for example 3 of 9, with its L1 and R1. **Previous match** and **Next match** step through the document, then go on to the previous or next document.
+- Each mark takes the colour its term has in the legend.
 
-Click a document to open **Match Details**, which shows the document one match
-at a time: the current match in bold with its contexts highlighted, and the
-document's other matches in a lighter tint. Each match takes its colour from
-the legend, so with **Ignore capitals** on, *what* and *What* share one colour.
-The top of the window shows which match you are on (for example 3 of 9) and its
-L1 and R1. **Previous match** and **Next match** step through the document's
-matches and continue into the previous or next document.
+<h4 id="help-concordance-tooltip">Point to a mark</h4>
 
-<h4 id="help-concordance-tooltip">Hover details</h4>
+Point to a mark to see the text before it, the text found and the text after it.
 
-![Hover tooltip on a dispersion bar](tutorials/assets/concordance/dispersion_tooltip.png)
+![The note that appears when you point to a mark on a document's bar](tutorials/assets/concordance/dispersion_tooltip.png)
 
-Hover over a match line to see its immediate left context, matched text, and
-right context.
+<h3 id="help-concordance-summary-plot">The chart: where matches occur</h3>
 
-<h3 id="help-concordance-summary-plot">Dispersion summary</h3>
+The chart **Where matches occur in the documents** adds up the bars: it shows whether the matches come early, late or throughout. It is in Dispersion view, while **Bar length proportional to text length** is unticked.
 
-When proportional bar length is off, the chart shows one series for each exact
-matched term across relative-position bins. Preview derives its static legend
-from the current page. After Run, the chart uses whole-Result density, so changing the table
-page does not change the chart.
+- **Position in document (%)** runs along the bottom, from the start of a document (0%) to its end (100%). **Matches** runs up the side.
+- There is one line for each different text found, exactly as written. *jobs* and *Jobs* are two lines unless you tick **Ignore capitals**.
+- In a Preview, the chart covers only the documents on the current page. After **Run**, it covers the whole result and stays the same from page to page.
 
 <h4 id="help-concordance-chart-type">Chart type</h4>
 
-The chart, **Where matches occur in the documents**, has **Position in document
-(%)** along the bottom and **Matches** up the side. Choose **Line**, **Bars**,
-**Area**, or **Running total** from the **Chart** menu; **Running total** adds
-up the matches from the start of the document to each position. This presentation choice applies to the
-dispersion blocks in the current session. Bar charts use side-by-side series
-with alternating section backgrounds at 4, 5, or 10 sections. At 20, 25, 50, or 100
-sections, the series stack into one bar per section so the bars remain visible. Other
-chart types are unchanged by the number of sections.
+The **Chart** menu offers **Line**, **Bars**, **Area** and **Running total**.
 
 ![The Chart menu](tutorials/assets/concordance/chart_type_menu.png)
 
+- **Running total** adds up the matches from the start of the document to each position. The side then reads **Matches so far**.
+- **Bars** stand side by side with 4, 5 or 10 sections. With 20 or more, they stack into one bar for each section so they stay wide enough to see.
+
 <h4 id="help-concordance-bin-count">Sections</h4>
 
-**Sections** divides each document, from start (0 %) to end (100 %), into 4,
-5, 10, 20, 25, 50, or 100 equal parts. Changing the number clears the selected
-sections, because the old ones no longer line up with the new boundaries.
+**Sections** divides each document, from start to end, into 4, 5, 10, 20, 25, 50 or 100 equal parts. The chart counts the matches in each part. Changing the number clears any sections you had selected, because the old ones no longer line up.
 
-<h4 id="help-concordance-bin-selection">Selecting bins</h4>
+<h4 id="help-concordance-bin-selection">Selecting sections and terms</h4>
 
-After Run, click anywhere inside the plot to select the bin nearest the vertical
-axis pointer, and click it again to deselect it. **Shift-click** another bin to
-select every bin between them; a reminder sits under the chart. As in Trends,
-use the zoom buttons beside the chart or hold ⌘ on a Mac (Ctrl elsewhere) while scrolling over the chart. A plain scroll scrolls the page. Selected bins are shaded with a soft band across the chart, as in
-Trends: in Line and Area charts their points become large solid dots while the
-other points stay small hollow circles, and in Bar charts the unselected bars
-are dimmed. **Clear selection** removes the bin filter. Click a legend term to
-hide or show it. To give a term another colour, click the line or square
-before it and choose a colour: the term's matches in the rows and the row
-detail take the same colour, and the choice is saved with the tab (with
-**Ignore capitals** on, for every case variant of the term). Visible terms intersected with selected bins control the
-displayed documents, match markers, legend counts, and the documents that
-**Add to Project** saves.
-Each document row shades the selected range, so its match markers line up with
-the selection (positions count characters, so emoji and other symbols count once).
-Documents without a surviving match disappear. Preview has a static legend and
-does not apply these filters. Select **Ignore capitals** beside a chart legend to merge
-case variants into one series, colour, and summed legend count; for example,
-`jobs (35)` and `Jobs (2)` become `jobs/Jobs (37)`. This checkbox is shared by
-all separated charts and Combined view. Changing it restores all hidden legend
-terms while preserving selected bins.
+After **Run**, you can keep only the documents that have a match in a chosen part of the document, such as the first quarter, or a match of one chosen term. A term is each different text the search found, such as *jobs* and *Jobs*.
 
-![Two bins selected: the legend shows selected / total matches for each term](tutorials/assets/concordance/dispersion_summary.png)
+![Two sections selected: the legend shows selected and total matches for each term](tutorials/assets/concordance/dispersion_summary.png)
 
-<h4 id="help-concordance-download">Download the plot</h4>
+**Sections**
 
-![Plot download dialog](tutorials/assets/concordance/download_dialog.png)
+- Click a section of the chart to select it. Click it again to deselect it.
+- Shift-click another section to select every section in between. A reminder sits under the chart.
+- Selected sections are shaded on the chart and on each document's bar.
+- **Clear selection** removes them.
 
-Download the current chart as PNG, SVG, JPEG or **Interactive HTML**. An image
-download includes the visible term series, complete legend with hidden-state
-indication, and active bin and term-filter summary.
+**Terms, in the legend**
 
-You can download the chart of a Preview too, but it shows only the matches in
-the documents on the current page, not the whole Data Block. Its title says so:
-on screen the chart is **Where matches occur in the documents (Preview)**, and
-the downloaded title reads, for example, **ACE-Text (Preview): matches in the
-documents on this page**. The file name says it too, for example
-`ACE-Text_concordance_dispersion_preview.png`. Do not use a
-Preview chart to describe the whole Data Block: choose **Run** first, then
-download the chart again. After Run, the title reads **all matches in the
-Result**.
+- Click a term's name to hide it or show it again.
+- Click the line or square before a name to choose its colour. The term's matches in the rows and in Match Details take the same colour, and the choice is saved with the tab.
+- Tick **Ignore capitals** to treat *jobs* and *Jobs* as one term: `jobs (35)` and `Jobs (2)` become `jobs/Jobs (37)`. It applies to every chart. Changing it brings hidden terms back and keeps your selected sections.
 
-**Interactive HTML** saves the chart as one web page that opens in any browser, offline: it shows the chart exactly as it is on screen (the same groups, selected bins, zoom and theme colours), and keeps its tooltips, a legend whose entries hide or show groups, and the zoom slider (hold Command on a Mac or Control on Windows while scrolling to zoom; plain scrolling moves the page). Its last line links to the Wordflow home page. It is a picture you can explore, not a copy of Wordflow: it cannot change the search or the terms, or add anything to a Project.
+**What changes.** The list keeps only the documents that have a match, of a term you have not hidden, inside a section you selected. The marks and the legend counts (selected / total) change to match, and [**Add to Project**](#help-concordance-run-all) from Dispersion view saves only those documents.
+
+**Good to know**
+
+- To zoom, use the zoom buttons beside the chart, or hold ⌘ on a Mac (Ctrl elsewhere) while scrolling over it. A plain scroll moves the page.
+- A Preview has a fixed legend, and nothing can be selected or hidden.
+- The chart type and the number of sections are not saved with the tab.
+
+<h4 id="help-concordance-download">Download the chart</h4>
+
+The download button on the chart saves it as PNG, SVG, JPEG or **Interactive HTML**.
+
+![The chart download window](tutorials/assets/concordance/download_dialog.png)
+
+- A picture shows the lines on screen, the whole legend with hidden terms marked, and a note of the sections and terms you selected.
+- **Interactive HTML** is one web page that opens in any browser, offline. It shows the chart as it is on screen, and you can still point to it for figures, hide terms in the legend and zoom. It cannot change the search or add anything to a Project.
+
+**A Preview chart is not the whole Data Block.** It shows only the matches in the documents on the current page, and says so:
+
+- On screen its title is **Where matches occur in the documents (Preview)**.
+- A downloaded title reads, for example, **ACE-Text (Preview): matches in the documents on this page**, and the file is named `ACE-Text_concordance_dispersion_preview.png`.
+- To describe the whole Data Block, choose **Run** first, then download again. The title then reads **all matches in the Result**.
 
 <h3 id="help-concordance-metadata">Show metadata</h3>
 
-Open **Show metadata** and tick the source columns to display beside matches; the
-number in brackets shows how many are shown. The analysed text column is in the
-list too, unticked at first. With a long list, type in the box at the top to
-find a column by name.
+**Show metadata** adds other columns of your Data Block beside the matches. [Metadata](./glossary.md#help-glossary-metadata) is information about each text, such as its date or author.
 
-To move a column, drag the grip at the left of its header (or focus the grip,
-press Space, move with the arrow keys and press Space again). Clicking the rest
-of a header still sorts. A column can go anywhere, for example before the left
-context or between L1 and R1. The tab remembers the shown columns and their
-order, and **Add to Project** and downloads of the matches keep the same order.
-With two Data Blocks, common columns and source-specific columns are grouped
-and colour-coded. Generated Concordance columns are already part of the Result
-and do not become source-metadata sort keys.
+![The Show metadata list with party and gender ticked](tutorials/assets/concordance/show_metadata.png)
 
-![Show metadata list with party and gender ticked](tutorials/assets/concordance/show_metadata.png)
+- Open **Show metadata** and tick the columns to show. The number in brackets counts them.
+- In a long list, type in the box at the top to find a column by name.
+- The text column you searched is in the list too, unticked at first.
+- To move a column, drag the grip at the left of its heading. A column can go anywhere, for example between L1 and R1. Clicking the rest of a heading still sorts.
+
+**Good to know**
+
+- The tab remembers the columns shown and their order. **Add to Project** and downloads of the matches keep the same order.
+- With the keyboard: go to the grip, press Space, move with the arrow keys and press Space again.
+- With two Data Blocks, the columns both have and the columns only one has are in separate, colour-coded groups.
 
 <h3 id="help-concordance-display-mode">Separated and combined display</h3>
 
-With two Data Blocks, **Separated** gives each source its own Result block and
-sort state. With **Advanced** on, the results header also offers **Combined**,
-which interleaves the current pages and colours rows by
-source. Combined headers are display-only because one sort order cannot be
-applied to two Data Blocks at once.
+With two Data Blocks, **Separated** gives each one its own table, with its own sorting. With **Advanced** on, the results header also offers **Combined**, which shows the rows of both together, coloured by Data Block. A combined table cannot be sorted.
 
 <h4 id="help-concordance-sources-mode">Combined filters</h4>
 
-In Separated mode, each source has independent hidden terms and selected bins.
-In Combined mode, one frontend-only filter is applied separately to both
-source Results before their pages are interleaved. Terms, rather than sources,
-remain the chart series: each line counts its term in both Data Blocks together,
-which keeps the chart readable with several terms and works for area and bar
-charts. A note under the chart title names the combined Data Blocks, and
-downloads list them as combined. For one chart per Data Block, choose Separated
-view.
+With two Data Blocks, hiding a term or selecting sections works on one Data Block at a time in **Separated** view, and on both at once in **Combined** view.
 
-<h3 id="help-concordance-run-all">Run and Concordance Results</h3>
+The combined chart still has one line for each term, counting that term in both Data Blocks together. A note under the chart title names the Data Blocks, and downloads list them as combined. For one chart for each Data Block, choose **Separated**.
 
-**Run** can be started before or after Preview. It finds every match in each
-selected Data Block and keeps the complete result for each. Run does not add
-Data Blocks to the Project.
+<h3 id="help-concordance-run-all">After Run: sort, download and Add to Project</h3>
 
-After Run, **Concordance Results** shows the complete result. Table view always shows **Matches per page**. Dispersion
-view always shows qualifying **Documents per page**; filtering occurs before
-sorting, counting, and paging, and the selected page size applies independently
-to each source. After Run, there is no page-local Found summary.
+**Run** finds every match in each Data Block and keeps the whole result with the tab. You can choose it before or after **Preview**. It does not add anything to the Project: that is what **Add to Project** is for.
 
-![Concordance Results footer after Run: Matches per page and the whole-Result summary](tutorials/assets/concordance/review_footer.png)
+![Concordance Results footer after Run: Matches per page and the count for the whole result](tutorials/assets/concordance/review_footer.png)
 
-After Run, separated Table view can sort selected metadata, the left and right
-contexts (by L1 and R1 while **Highlight L1/R1 for sorting** is on), matched
-text, L1/R1 and their frequencies across the complete Result. Sorting is
-case-sensitive, except that the matched text, L1 and R1 (and the contexts
-sorted by them) ignore capitals unless **Case sensitive** was on for the
-search, so *The* and *the* sort as one word. Empty values (missing or blank)
-come last in either direction. Rows with equal values keep their order in the Data
-Block: by document, then by position in it, so matches of one word from one
-document stay together in reading order. Rows are shaded in alternate bands by
-source document, so consecutive matches from one document read as a group.
-Clicking a header again reverses the order; **Original order** in the source's
-header returns to the Data Block order. The document header remains plain, and
-the combined table remains unsorted.
+After **Run**:
 
-What you see is what you get: **Add to Project** from Table view writes the
-matches in the order each source's table shows, sorted or in Data Block order.
-Combined view is never sorted, so its Data Blocks keep the Data Block order, as
-do Data Blocks added from Dispersion view.
+- Table view has **Matches per page**. Dispersion view has **Documents per page**, counting only documents with a match.
+- A line under each table gives the totals, for example "Found 542 matches in 481 documents out of 2,380 documents."
+- The chart covers the whole result.
+- The download icon and **Add to Project** turn on.
 
-After Run, the density chart always summarises the complete result, not only
-the visible page.
+**Sorting**
 
-To save the table as a file instead, click the download icon beside **Add to
-Project**. It opens the same window, with the same column choices, and saves
-the table as CSV or Excel (a ZIP when you choose several sources), in the
-order the table shows, without adding anything to the Project.
+- Click a heading to sort the whole result by it, and click again to reverse. **Original order** returns to the order of the Data Block.
+- You can sort by the metadata columns, the text before and after (by L1 and R1 while **Highlight L1/R1 for sorting** is ticked), the text found, L1, R1 and their frequencies. The [document column](./glossary.md#help-glossary-document-column) (the text column you searched, which holds each whole document) and the combined table do not sort.
+- The text found, L1 and R1 ignore capitals, so *The* and *the* sort together, unless **Case sensitive** was ticked for the search. Other columns sort capital letters before small ones.
+- Empty values come last. Rows with equal values keep the order of the Data Block: by document, then by position in it.
+- Rows are shaded in bands by document, so the matches of one document read as a group.
 
-The document column starts ticked: with it you can check each result against
-the original text later, or run another analysis on the new Data Block. **Select none** leaves it ticked;
-only unticking it yourself leaves it out. Excel cells hold at most 32,767
-characters, so a long document cannot go in an Excel file. Untick the document
-column to download the other columns as Excel;
-its character positions (`CONC_start_idx` and `CONC_end_idx`) are left out with it, since they only make
-sense with the document. Excel also breaks a CSV with such long text into extra
-rows when it opens the file, so the columns no longer line up; the CSV itself
-is correct and opens properly in LibreOffice Calc, Numbers and other programs.
-See [Excel's cell limit](./export.md#help-export-excel-limit).
+**Download the table**
 
-Use **Add to Project** to create new Data Blocks after reviewing the
-result. The window opens with one line saying what each row of the new Data
-Block will be, before the list of columns. The new Data Block, or the downloaded file, is named after the Data
-Block and the search, for example *speeches_concordance_climate* (the first 20
-characters of the search term), so several searches of one Data Block can be
-told apart. You can change the name before adding.
+The download icon beside **Add to Project** saves the table as CSV or Excel, in the order shown, without adding anything to the Project. It opens the same window as **Add to Project**, with the same choice of columns. With two Data Blocks you get a ZIP.
 
-Two of the columns are easy to confuse. `CONC_matched_text` is the text the
-search found, as written in the document: with one plain search term it is
-that term on every row (with the capitals the document has), and with a
-regular expression or several terms it differs from row to row. `CONC_extraction` is the same match inside the text
-around it: the text before, the text found and the text after, as one passage.
+- The document column (the text column you searched) starts ticked, so you can check each match against the original text later. **Select none** leaves it ticked; untick it yourself to leave it out.
+- An Excel cell holds at most 32,767 characters, so a long document cannot go in an Excel file. Untick the document column to download the rest as Excel. `CONC_start_idx` and `CONC_end_idx` are left out with it.
+- Excel also breaks a CSV with such long text into extra rows when it opens it. The file itself is correct and opens properly in LibreOffice Calc or Numbers. See [Excel's cell limit](./export.md#help-export-excel-limit).
 
-From Table view, **Add Concordance Matches to Project** creates a Data
-Block with one row per match and the columns you select; the document column
-starts selected, and you can untick it. From Dispersion view,
-**Add Concordance Documents to Project** creates a Data Block with one row per
-qualifying original row. It contains the required original document, required
-`CONC_extraction` (surviving KWIC extractions joined with plain newlines), and
-optional metadata. The document and extraction columns are locked on and
-metadata starts off. Every source is checked by default; unchecking a source
-hides but retains its controls, and at least one source must remain checked.
-For multiple sources, enable **Sync columns** to limit optional choices to exact,
-case-sensitive column names shared by every checked source. Existing shared
-selections are combined when Sync columns is enabled, and individual changes or
-**Select all** and **Select none** then apply to every checked source. Unchecked
-sources keep their independent selections. Required document and extraction
-columns remain locked on and are not synchronised. If fewer than two sources
-remain checked, Sync columns turns off automatically.
-Submitting the checked sources is atomic, including when a source has no
-qualifying rows and therefore creates a schema-only Data Block.
+**Add to Project**
 
-You can search a Data Block made this way again. The new search replaces its
-Concordance columns with its own, in the usual order, so the Data Block keeps
-one set however many times you repeat this. The Concordance columns are
-`CONC_left_context`, `CONC_matched_text`, `CONC_right_context`,
-`CONC_start_idx`, `CONC_end_idx`, `CONC_l1`, `CONC_r1`, `CONC_l1_freq`,
-`CONC_r1_freq` and `CONC_extraction`; a column of yours with one of these names
-is treated the same way. If the text you search is itself one of them, for
-example stacked `CONC_extraction` text, the Result keeps it as `CONC_source`
-(or `CONC_source_2` if that name is taken).
+**Add to Project** makes a new Data Block from the result. What each row is depends on the view you are in, and the first line of the window says which.
 
-![Add to Project after searching the CONC_extraction text of a Data Block made from a Concordance Result: the searched text is kept as CONC_source, with one fresh set of Concordance columns](tutorials/assets/concordance/search_again.png)
+| From | Window title | Each row is | Columns |
+|---|---|---|---|
+| Table view | **Add Concordance Matches to Project** | One match, in the order the table shows | The ones you tick; the document column starts ticked |
+| Dispersion view | **Add Concordance Documents to Project** | One document with a match. Documents left out by hiding terms or selecting sections are not included | The document and `CONC_extraction` always; others start unticked |
 
 ![Add Concordance Documents to Project, from Dispersion view](tutorials/assets/concordance/add_to_project.png)
 
+- The new Data Block is named after the Data Block and the search, for example *speeches_concordance_climate* from Table view or *speeches_concordance_documents_climate* from Dispersion view, so several searches can be told apart. You can change the name.
+- Two columns are often confused. `CONC_matched_text` is the text found. `CONC_extraction` is the same match inside the text around it, as one passage. From Dispersion view, it holds all the document's matches, one to a line.
+- With two Data Blocks, each has a tick: untick one to leave it out (one always stays). **Sync columns** ticks the same columns for both, from the columns with the same name in each.
+- A Data Block with no matches is still added, with its columns and no rows.
+- From Combined view and from Dispersion view, rows keep the order of the Data Block.
+
+**Searching a result again.** You can search a Data Block made this way. The new search replaces the columns Concordance added before (`CONC_left_context`, `CONC_matched_text` and the rest) with its own, so the Data Block keeps one set however often you repeat this. If the text you search is itself one of them, such as `CONC_extraction`, the result keeps it as `CONC_source` (or `CONC_source_2` if that name is taken).
+
+![Add to Project after searching the CONC_extraction text of an earlier result: the searched text is kept as CONC_source, with one new set of Concordance columns](tutorials/assets/concordance/search_again.png)
+
 <h3 id="help-concordance-clear-results">Clear results</h3>
 
-**Clear results** removes this tab's Preview and Run results. Settings are locked while
-Preview or Run is working, and **Stop** cancels it. After a failure or a stop,
-Preview and Run stay off until you choose **Clear results**. See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+**Clear results** removes this tab's Preview and Run results. It does not remove Data Blocks you have added to the Project.
 
-<h2 id="help-concordance-troubleshooting">Troubleshooting</h2>
+The settings are locked while **Preview** or **Run** is working, and **Stop** cancels it. After a failure or a stop, **Preview** and **Run** stay off until you choose **Clear results**. See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
 
-| Symptom | Likely cause | What to try |
+<h2 id="help-concordance-troubleshooting">When something looks wrong</h2>
+
+| What you see | Why | What to do |
 |---|---|---|
-| No results on one page | The current source-document batch has no match | Continue to the next page |
-| Tokens mode is unavailable | At least one selected Data Block has no source column | Select a source text column for every input |
-| Too many partial matches | Whole word is off in Text mode | Tick **Whole word** (not for Japanese or Chinese, which have no spaces between words) |
-| A term such as *C++* is also found inside *C++17* | Whole word is off | Tick **Whole word**: a term that ends or starts with punctuation is then found only where no letter or digit touches it |
-| Tokens mode finds nothing for a phrase, or finds unrelated hits | Tokens mode matches one token at a time, and a space means *any of* | Use Text mode with a regular expression; see [text without spaces](#help-concordance-unspaced-text) |
-| A regular expression fails | Invalid pattern syntax | Test the pattern on regex101.com with the Rust flavour |
-| A generated Preview header does not sort | Sorting generated columns needs every match, which only Run processes | Run, then sort the separated table |
-| Run is disabled | Inputs are incomplete or another Run is active | Complete the inputs or wait for the active Analysis |
-| Preview does not show a later edit to the Data Block | Preview keeps the data as it was when you chose it | Choose **Preview** again after changing a setting |
+| A Preview page has no results | The documents on this page have no match | Go to the next page, or choose **Run** to search every document |
+| **Run** is greyed out | A Data Block, a text column or the search term is missing, or a Run is working | Fill in what is missing, or wait for the Run to finish |
+| Too many matches inside longer words | **Whole word** is off | Tick **Whole word** (it has no effect in Japanese or Chinese, which have no spaces between words) |
+| A term such as *C++* is also found inside *C++17* | **Whole word** is off | Tick **Whole word** |
+| A regular expression fails | The pattern has a mistake | Try it on regex101.com with the **Rust** flavour |
+| A heading reads **Run to enable sorting** | Sorting these columns needs every match | Choose **Run**, then sort |
+| A Preview does not show a later change to the Data Block | A Preview keeps the data as it was when you chose it | Choose **Preview** again |
+| **Tokens** cannot be chosen | A Data Block has no text column | Choose a **Text column** on every card |
+| Tokens mode finds nothing for a phrase, or finds unrelated matches | Tokens mode finds one token at a time, and a space means *any of them* | Use Text mode with a regular expression; see [text without spaces](#help-concordance-unspaced-text) |
 
-<h2 id="help-concordance-defaults">Quick-reference defaults</h2>
+<h2 id="help-concordance-defaults">What each setting starts as</h2>
 
-| Setting | Default | Notes |
+| Setting | Starts as | Notes |
 |---|---|---|
-| Search mode | Text | Advanced setting; select Tokens explicitly to enable tokeniser selection |
-| Left / Right context | 10 tokens each | Range 0–50 |
-| Whole word | On | Text mode only; off while Regular expression is ticked |
-| Regular expression | Off | Text mode only |
-| Case sensitive | Off | Text mode only (Tokens mode always ignores capitals); also decides whether L1/R1 counts and sorting ignore capitals |
-| Ignore punctuation | On | Advanced setting, Text mode only; punctuation remains visible but does not consume context tokens or become L1/R1; it never changes what the search or a regular expression matches |
-| Documents per page | 20 | Controls source documents evaluated per Preview page |
-| View | Table | Returning to Concordance starts in Table view |
-| Highlight L1/R1 for sorting | On | Local table-display state: L1/R1 shown in the source colour, and context headers sort by L1/R1; off, the contexts are plain text (matched text stays emphasised) and sort by their text |
-| Sections | 20 | 4, 5, 10, 20, 25, 50, or 100 |
-| Chart | Line | Line, Bars, Area, or Running total |
-| Term visibility after Run | All terms | Exact, case-sensitive labels |
+| Left / Right context | 10 tokens each | 0 to 50 |
+| Whole word | On | Text mode; off while **Regular expression** is ticked |
+| Case sensitive | Off | Text mode; also decides whether L1 and R1 counts and sorting ignore capitals |
+| Regular expression | Off | Text mode |
+| Search mode | Text | Advanced; choose **Tokens** to use a tokeniser |
+| Ignore punctuation | On | Advanced, Text mode; punctuation is shown but not counted as context, L1 or R1 |
+| Documents per page | 20 | How many documents a Preview page checks |
+| View | Table view | Again each time you come back to Concordance |
+| Highlight L1/R1 for sorting | On | Off: plain context, sorted by its own text |
+| Sections | 20 | 4, 5, 10, 20, 25, 50 or 100 |
+| Chart | Line | Line, Bars, Area or Running total |
 
 ## Practice exercise
 
-1. Select a Data Block and Preview a Text-mode search with **Whole word** ticked.
-2. Compare two source-metadata sort orders.
-3. Switch to Preview Dispersion and compare the per-term series.
-4. Run, open Dispersion view, hide a term, and select a bin range.
-5. Compare **Add to Project** from Table view (one row per match) with
-   Dispersion view (one row per document).
-6. Change a setting, then choose **Preview** again and compare the new matches
-   with the earlier ones.
+1. Add a Data Block, type a word and choose **Preview**.
+2. Click a row and read the match in its document. Step through a few with **Next row**.
+3. Choose **Run**, then click the heading of the text after the match to sort by R1. Which words most often follow yours?
+4. Open **Show metadata** and add a column, such as the author or the date.
+5. Switch to Dispersion view. Hide a term in the legend and select a range of sections.
+6. Compare **Add to Project** from Table view (one row for each match) with Dispersion view (one row for each document).
 
 [← Back to Help home](./index.md)
