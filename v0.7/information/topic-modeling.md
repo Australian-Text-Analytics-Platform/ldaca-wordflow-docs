@@ -2,87 +2,86 @@
 
 <h1 id="info-topic-modeling-overview">About Topic Modelling</h1>
 
-Topic modelling is an exploratory way to find recurring language patterns in a
-large collection without reading every document first. Wordflow groups similar
-text and summarises each group with statistically representative words.
+Topic Modelling shows you what a large collection of texts talks about before
+you have read it all. Wordflow cuts each text into **passages** and puts
+passages that are about similar things into groups, called **topics**. You
+read some passages of each topic, decide what it is about, and name it.
 
-The unit processed by the model is a **Topic Segment**. Depending on your
-segmentation setting, one source document can contribute one or many Topic
-Segments. Wordflow embeds and clusters the segments, then combines their topic
-assignments into source-character Topic Coverage for the source document.
+For example, in 26,000 news articles that mention obesity, it found topics
+about sleep, school canteens, a sugar tax and weight-loss surgery.
 
-<h3 id="info-topic-modeling-pipeline">How the result is produced</h3>
+<h3 id="info-topic-modeling-what-you-can-do">What you need and what you get</h3>
 
-1. Automatic, Paragraph, or Sentence segmentation creates non-overlapping Topic Segments.
-2. A sentence-transformer model converts each segment into an embedding.
-3. PaCMAP reduces the embeddings and HDBSCAN discovers natural clusters and
-   outliers.
-4. Wordflow builds a deterministic cosine average-linkage tree over real Topics.
-5. Class-based TF-IDF (c-TF-IDF) ranks representative words for each topic.
-6. Segment assignments are rolled up to document-level Topic Coverage, weighted
-   by the Unicode-character length owned by each segment.
+You need one or two Data Blocks with a text column. With two, Wordflow finds
+one set of topics across both and shows how much each has of each topic.
 
-For keyword extraction, c-TF-IDF combines all Topic Segments assigned to a
-topic into one class-level text. The configured vectoriser tokenises that text
-and removes applicable stopwords. A term receives a high score when it occurs
-often within that topic but is less common across the other topics. The highest
-scoring terms become the representative words. They describe distinctive
-vocabulary, not necessarily the topic's meaning or an author's intent.
+You get:
 
-<h3 id="info-topic-modeling-segmentation">Why segmentation matters</h3>
+- a chart with one bubble for each topic, sized by its number of documents,
+  with similar topics close together;
+- for each topic, the words that set it apart and the passages behind it,
+  the most typical first;
+- a grey **Ungrouped** bubble for the documents that fit no topic;
+- controls to merge topics into broader ones, find topics by their words,
+  colour the bubbles by a column such as party or decade, and give topics
+  your own names;
+- new Data Blocks with the documents or passages of the topics you choose.
 
-Automatic segmentation starts from paragraphs (blank-line blocks, or single lines
-when the text has no blank lines), Paragraph from each non-empty line, and
-Sentence from Unicode sentence boundaries. A unit that fits the model budget is
-one segment; an oversized unit is split into sentences and then at the clause
-punctuation nearest its middle, so segments end at natural pauses rather than
-leaving tiny fragments. Every source span is owned by at most one segment, so
-coverage is never repeated.
+<h3 id="info-topic-modeling-segmentation">Why passages and not whole documents</h3>
 
-<h3 id="info-topic-modeling-what-you-can-do">What you can do</h3>
-
-- Explore prominent and niche language patterns.
-- Compare the contribution of two corpora to the same discovered topics.
-- Adjust the displayed number of real Topics from the natural fit down to one.
-- Count each row in bubbles for its strongest one or more positive Topics.
-- Inspect representative words, topic sizes, similarity, and outliers.
-- Pan and zoom the fitted Topic graph, or cumulatively lasso Topics to filter
-  the topic list.
-- Read the most typical or random example texts of a topic, and open their
-  documents.
-- Add selected topic data and meanings to the Project as new Data Blocks.
+A long text is rarely about one thing. Wordflow groups passages: a paragraph,
+a few short paragraphs together, a single line or a sentence, depending on the **Passages**
+setting. One document can therefore belong to several topics, and no part of
+it is counted twice. How the text is cut changes the topics, so it is worth
+comparing two settings.
 
 <h3 id="info-topic-modeling-interpretation">Interpret with care</h3>
 
-Topic modelling is not a classifier or a definitive account of what a corpus
-is “about”. Clusters can reflect subject matter, genre, author, boilerplate,
-document length, or data-cleaning artefacts. Topic −1 is the expected outlier
-group rather than an error. Sampling, segmentation, Min and Max topic size, the
-displayed number of topics, and the random seed can all affect the result, so
-compare configurations and return to the source documents when naming or
-interpreting a topic.
+A topic is a place to start reading closely, not a finding by itself.
 
-Min topic size controls the smallest number of Topic Segments that can
-form a natural HDBSCAN Topic during the initial run. Its default is 10 and its
-minimum is 2. Changing it requires a new run and may change the maximum natural
-Topic count. Max topic size limits the largest Topic; its Auto default only steps
-in when one Topic would hold more than half of all Topic Segments.
+- The computer groups passages that use similar language. A group can reflect
+  subject matter, but also genre, one author, repeated notices, text length
+  or leftovers of data cleaning. Only you can say what it means.
+- The topic words are the words that set a topic apart from the others. They
+  are not a summary of it, and not what an author meant.
+- Much of a collection can be Ungrouped. That is expected, not an error, and
+  topic sizes are then not shares of the whole collection.
+- Sampling, **Passages**, **Topic size**, the number of topics shown and the
+  **Seed** all change the result. Compare a few runs, and go back to the
+  texts before you name or interpret a topic.
 
-The Number of topics Result control merges HDBSCAN's natural real Topics; it
-does not rerun the model and cannot split above that natural count. A Result
-opens with at most 100 Topics: when the run found more, they open merged into
-100 and the control reaches up to the natural count. Topic −1 is
-never counted or merged. After each change Wordflow recalculates representative
-words, coordinates, and document assignments.
+A topic here is a group of passages the computer found, not a theme in the
+sense qualitative researchers use the word. A critical overview is in
+[this open-access article](https://doi.org/10.1177/14614456241293075) and its
+expert commentaries. For readers who program, a notebook that finds topics by
+another method (a stochastic block model) is at
+[topsbm](https://github.com/Australian-Text-Analytics-Platform/topsbm).
 
-Top topics per document defaults to two. A bubble counts a source row when that
-Topic has a positive share among the row's strongest N real-topic shares.
-Outlier −1 and zero shares do not count; ties at the cutoff all count. A row can
-therefore contribute to several bubbles, and bubble totals can exceed the
-number of source rows. Changing only Top N updates counts without changing the
-map layout or clearing graph interactions.
+<h3 id="info-topic-modeling-pipeline">For your methods section</h3>
 
-The term *topic* is technical rather than authorial. A critical overview is
-available in [this open-access article](https://doi.org/10.1177/14614456241293075)
-and its expert commentaries. A notebook using a different stochastic block
-model approach is available in [topsbm](https://github.com/Australian-Text-Analytics-Platform/topsbm).
+The steps of a run, with the names to report:
+
+1. **Passages.** Each text is cut into passages that do not overlap, by
+   paragraph or by sentence (Unicode sentence boundaries), up to a maximum
+   number of tokens.
+2. **Embedding.** A sentence-transformer model turns each passage into a
+   vector: `all-MiniLM-L6-v2` (English) or
+   `paraphrase-multilingual-MiniLM-L12-v2` (Multilingual).
+3. **Grouping.** PaCMAP reduces the vectors, and HDBSCAN finds the groups of
+   passages (the topics) and leaves the rest out as Ungrouped, which HDBSCAN
+   calls noise. If you set **Ungrouped passages** to let them join, a
+   left-out passage joins a topic by its cosine similarity to the topic's
+   centre.
+4. **Topic words.** Class-based TF-IDF (c-TF-IDF) ranks the words of each
+   topic: a word scores high when it is frequent in the topic and less common
+   in the others.
+5. **Merging.** Lowering the number of topics merges the most similar ones,
+   by average-linkage clustering on the cosine similarity of their centres.
+6. **Documents.** How much of a document belongs to each topic is the share
+   of its characters in that topic's passages.
+
+Also report your settings (**Model**, **Passages**, **Max tokens**, **Topic
+size**, **Seed**, sampling, **Ungrouped passages**) and the Wordflow version.
+
+For every setting and control, see
+[Topic Modelling in Help](../tutorials/topic-modeling.md).

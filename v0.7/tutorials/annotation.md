@@ -3,652 +3,737 @@
 [← Back to Help home](./index.md)
 <h1 id="help-annotation-section">Annotation</h1>
 
-Use Annotation to apply one of the codes in a Codebook to each source row,
-either directly or with predictions from a configured AI provider.
+Annotation is where you code your texts: each text gets one code from your
+[Codebook](./glossary.md#help-glossary-codebook), such as *promise*, *cuts* or
+*other*. You can code by hand, let an AI model suggest the codes for you to
+check, or do both and see how far the two agree. For example, code 200 survey
+answers yourself, have a model code the same answers, and compare the two
+before the model codes the rest.
 
-<h2 id="help-annotation-setup">Set up the source and Codebook</h2>
+The codes are saved in a column beside the texts, so the other tools can
+filter, count and chart them.
 
-1. Under **Annotation Data Block**, add one Data Block and choose the text
-   column.
-2. Under **Annotation column**, select an existing text or category column,
-   or choose **Start new annotation** and name a new, empty column. The new
-   column is a category column (see
-   [Annotation column type](#help-annotation-column-type)). This is an
-   immediate Data Block Edit.
+## In short
 
-   ![Create annotation column dialog](tutorials/assets/annotation/create_annotation_column.png)
+1. Under **Annotation Data Block**, add the Data Block that holds your texts
+   and choose its **Text column**. See [Set up](#help-annotation-setup).
+2. In **Annotation column**, choose the column for the codes, or
+   **Start new annotation**.
+3. Under **Codebook**, add a Codebook or choose **Create new**, then **Edit**
+   its codes.
+4. To code by hand, leave the switch on **Manual** and choose **Start**. See
+   [Coding by hand](#help-annotation-manual).
+5. To code with AI, first add an AI provider and its key under
+   **Settings → Servers** (you do this once; see
+   [Generative AI](./settings.md#help-settings-servers-ai)). Then turn the
+   switch to **AI**, choose the **Provider** and a **Model**, and choose
+   **Preview**, then **Run**. See [Coding with AI](#help-annotation-ai).
+6. Use **Compare to** to set two coders side by side and read where they
+   differ. See [Reliability statistics](#help-annotation-reliability).
 
-3. Under **Codebook**, add a Data Block and map its code and description
-   columns. Use **Create new** when you need an empty Codebook, then click
-   **Edit** beside **Codes** to add, rename, or remove codes and their
-   descriptions before labelling. Drag a code by its grip to change the order;
-   the code lists and the Codes card follow it. The
-   [AI Code Designer](#help-annotation-code-designer) can draft a first set of
-   codes for you.
+## On this page
 
-   The window has two parts, each scrolling on its own: the brief for the AI
-   Code Designer at the top, and the codebook (Task context and the codes)
-   below. Drag the bar between them to give the codes more room; double-click
-   it to reset. The codes always keep some room, and the window remembers the
-   height on this computer.
+- [Set up your texts and Codebook](#help-annotation-setup):
+  [AI Code Designer](#help-annotation-code-designer),
+  [Categories](#help-annotation-categories),
+  [Ordered scales](#help-annotation-scale),
+  [Annotation column type](#help-annotation-column-type)
+- [Coding by hand (Manual)](#help-annotation-manual):
+  [The table toolbar](#help-annotation-table-toolbar),
+  [Reliability statistics](#help-annotation-reliability)
+- [Coding with AI](#help-annotation-ai):
+  [Long texts](#help-annotation-long-texts),
+  [Thinking](#help-annotation-thinking),
+  [AI explanation](#help-annotation-ai-explanation),
+  [Models we have checked](#help-annotation-checked-models),
+  [Preview](#help-annotation-preview),
+  [Run and review](#help-annotation-run-all)
+- [Download, Clear results and Undo](#help-annotation-results)
+- [If something goes wrong](#help-annotation-troubleshooting)
 
-   ![Edit codebook dialog: the Ordered scale switch at the top right, the Brief for the AI Code Designer with Maximum classes and the AI Code Designer button, and Task context above the codes](tutorials/assets/annotation/edit_codebook.png)
+<h2 id="help-annotation-setup">Set up your texts and Codebook</h2>
 
-   Each code should appear once, with its own description. If a code is
-   repeated, or two codes share a description, the Codes card and the Edit
-   dialog say so and suggest a fix: remove repeated rows, choose one of a
-   code's descriptions or merge them, or give each code its own description.
-   AI Preview and Run wait until each code has one description.
+Annotation needs three things: your texts, a column for the codes, and a
+Codebook. Coding by hand and coding with AI use the same three.
 
-   AI annotation gives every text one of the codes and never leaves it empty,
-   since an empty label means "not coded yet". Keep a code such as **Other**
-   for texts that fit none of the rest; without one, the model picks the
-   closest code.
+1. **Add your texts.** Under **Annotation Data Block**, choose **Add Data
+   Block** and pick one [Data Block](./glossary.md#help-glossary-data-block),
+   or drag one onto that box. Then choose its **Text column**: the column
+   that holds the texts to code.
+2. **Choose where the codes go.** In the **Annotation column** list, choose a
+   text or category column you already have. To make an empty one, choose
+   **Start new annotation**, type a name and choose **Create**. The new column
+   is added to the Data Block straight away, as a category column (see
+   [Annotation column type](#help-annotation-column-type)).
 
-   **Task context** (optional, at the top of the Edit dialog) says what the
-   texts are and what the codes are for, for example "Posts from a workers'
-   forum, 2019 to 2023; the codes record attitudes to working from home". It
-   is saved with the Codebook, so it goes wherever the Codebook is used, and
-   AI annotation sends it after the **Prompt**, before the codes. In the
-   Codebook Data Block it is one row named `__task_context__`; that row is
-   never a code.
+   ![Create annotation column window, with a box for the new column's name](tutorials/assets/annotation/create_annotation_column.png)
 
-   A Codebook is either [categories](#help-annotation-categories), the
-   default, or an [ordered scale](#help-annotation-scale): turn on **Ordered
-   scale** when the codes are levels from low to high, such as a rating. The
-   two code differently and measure agreement differently.
+3. **Add a Codebook.** A Codebook is a Data Block with a column of codes and a
+   column of descriptions. Under **Codebook**, add yours and choose its
+   **Code column** and **Description column**. To start an empty Codebook,
+   choose **Create new**.
+4. **Write or check the codes.** Choose **Edit** beside **Codes**. The
+   [AI Code Designer](#help-annotation-code-designer) can draft a first set
+   for you.
+5. **Choose how to code.** Leave the switch on **Manual** to
+   [code by hand](#help-annotation-manual), or turn it to **AI** to
+   [code with AI](#help-annotation-ai).
 
-   The Edit dialog keeps unsaved changes, whether typed or drafted by the AI
-   Code Designer, until you choose **Save** or discard them. Closing the
-   dialog, pressing Esc or switching to another tab or tool keeps them, and
-   the Codes card says so; **Cancel** asks before discarding. They last while
-   Wordflow stays open: reloading the page loses them.
+![Annotation setup: the Annotation Data Block with its Text column and Annotation column on the left, the Codebook and its Codes on the right, and the Manual / AI switch below](tutorials/assets/annotation/setup.png)
 
-4. Use the **Manual / AI** switch to choose a mode. The source and Codebook are
-   shared between both modes.
+### The Edit codebook window
 
-![Annotation setup: source Data Block, annotation column, Codebook, and the Manual / AI switch](tutorials/assets/annotation/setup.png)
+**Edit** opens the **Edit codebook** window, where you add, rename, remove and
+describe codes.
+
+![Edit codebook window: the Ordered scale switch at the top right, the Brief for the AI Code Designer with Maximum classes and the AI Code Designer button, and Task context above the codes](tutorials/assets/annotation/edit_codebook.png)
+
+- **Add code** adds a row. Type the code, and a description that says when it
+  applies.
+- **Drag a code by its grip** to change the order. The code lists and the
+  **Codes** card follow it.
+- **Use each code once, with its own description.** If a code is repeated, or
+  two codes share a description, the window and the **Codes** card say so and
+  offer a fix. AI **Preview** and **Run** wait until this is fixed.
+- **Keep a code such as *Other*** for texts that fit none of the rest. AI
+  coding gives every text a code, because an empty cell means "not coded yet".
+  Without a catch-all code, the model picks the closest one.
+- **Task context** (optional) says what the texts are and what the codes are
+  for. For example: "Posts from a workers' forum, 2019 to 2023; the codes
+  record attitudes to working from home". It is saved with the Codebook and
+  sent with every AI request, after the **Prompt** and before the codes.
+- **Ordered scale**, at the top right, is for codes that are levels from low
+  to high, such as a rating. A Codebook is either
+  [categories](#help-annotation-categories), as it starts, or an
+  [ordered scale](#help-annotation-scale); coding and agreement differ
+  between the two.
+
+**Good to know**
+
+- The window has two parts, each with its own scroll bar: the **Brief** for
+  the AI Code Designer, and below it **Task context** and the codes. Drag the
+  bar between them to give the codes more room; double-click it to reset.
+- Changes you have not saved are kept when you close the window, press Esc or
+  go to another tab or tool. The **Codes** card says they are waiting.
+  **Cancel** asks before it discards them. They last while Wordflow stays
+  open: reloading the page loses them.
+- In the Codebook Data Block, Task context is one row named
+  `__task_context__`. That row is never a code.
 
 <h3 id="help-annotation-code-designer">AI Code Designer</h3>
 
-The AI Code Designer drafts a first Codebook for you to review and tune. It
-reads a sample of your texts and a short **Brief**, and suggests codes with
-definitions, plus a code named **Other** for texts that fit none of them. When
-**Ordered scale** is on, it drafts levels from the lowest to the highest
-instead, plus a **Not applicable** code outside the scale. Each level is
-defined by what one text shows, across the whole range your Brief implies,
-not only the range the sample happens to contain. It
-also shows how to describe a coding task to an AI model in plain language. It
-works in both Manual and AI mode, and it only drafts: the thinking and the
-checking stay with you.
+The AI Code Designer writes a first draft of your Codebook for you to check
+and change. It reads your **Brief**, a few sentences on what you want to find
+out, and a sample of your texts. It works with **Manual** and with **AI**, and
+it only drafts: the thinking and the checking stay with you.
 
-1. In the Edit dialog, write the **Brief** above Task context: what you want
-   to find out, as a research question, hypothesis or aim, in up to 250 words.
-   Task context, if you have one, is sent too as background. The Brief is kept
-   with this tab on this computer and is never sent with annotation. Write it
-   in any language: the codes, the catch-all code too, are drafted in the
-   Brief's language. A Brief mostly in Chinese or Japanese, which put no spaces
-   between words, is counted in characters, up to 500.
-2. Set **Maximum classes** (2 to 10, default 3). Other comes on top, so the
-   default gives at most four codes. The model may suggest fewer. For an
-   ordered scale this is **Maximum levels**, with Not applicable on top.
+Your Brief and the sample texts are sent to the
+[AI provider](./glossary.md#help-glossary-ai-provider) you choose. Use it only
+with texts you may share with that provider.
+
+| Your Codebook is | The designer drafts |
+|---|---|
+| Categories | Up to **Maximum classes** codes with definitions, then a code named **Other** |
+| An ordered scale | Up to **Maximum levels** levels, lowest first, then **Not applicable**, outside the scale |
+
+1. In the **Edit codebook** window, write the **Brief**: a research question,
+   hypothesis or aim, in up to 250 words and in any language. The codes are
+   drafted in the Brief's language.
+2. Set **Maximum classes** (2 to 10; it starts at 3). **Other** comes on top,
+   so 3 gives at most four codes. The model may suggest fewer.
 3. Choose **AI Code Designer**. If the Codebook already has codes, a warning
-   comes first: the draft replaces them, and starting a fresh Codebook with
-   **Create new** keeps them. Choose **Continue** to go on.
-4. The designer window says what is sent where. Check the **Provider** and
-   **Model**: they start on this tab's AI choice, but you can pick a stronger
-   reasoning model for this one request without changing the model used for
-   annotation. **Sample size** (default 100, 20 to 300) is how many texts are
-   sent, picked at random from the distinct, non-empty texts in the text
-   column, each cut to its first 150 words (about 300 characters in Chinese or
-   Japanese); the same **Sample seed** picks the same texts. **Thinking
-   effort** (default High; None turns thinking off)
-   applies when the model supports thinking. Turn on **Advanced** at the top
-   right to read or change the system prompt; **Restore default** brings back
-   Wordflow's. Categories and ordered scales each keep their own prompt.
+   says the draft will replace them. Choose **Continue**, or keep them by
+   starting a fresh Codebook with **Create new**.
+4. Check the settings in the designer window:
 
-   ![AI Code Designer window: what is sent where, the Provider and Model, Sample size, Sample seed and Thinking effort, and Design codebook](tutorials/assets/annotation/code_designer.png)
+   | Setting | What it does | Starts as |
+   |---|---|---|
+   | **Provider** and **Model** | Where the request goes. You can pick a stronger model here without changing the one used for coding. | This tab's AI choice |
+   | **Sample size** | How many texts are sent (20 to 300), picked at random | 100 |
+   | **Sample seed** | A number that fixes the random pick: the same seed picks the same texts | 0 |
+   | **Thinking effort** | How much the model reasons first, if it can. **None** turns reasoning off. | High |
 
-5. Choose **Design codebook**. The window stays open and shows what it is
-   doing and for how long. Thinking models can take several minutes, and
-   local models longer; **Stop** cancels the request. A request that runs
-   longer than five minutes stops with a message.
-6. The draft fills the Edit dialog, marked **AI draft, not saved**. Read
-   every code and definition, change what you like, and choose **Save**.
-   Saving is one Data Block Edit, so Undo in the Data Editor brings back the
-   previous Codebook. The designer never changes Task context.
+   ![AI Code Designer window: a yellow note says what is sent where; below it are Provider and Model, Sample size, Sample seed, Thinking effort and the Design codebook button](tutorials/assets/annotation/code_designer.png)
 
-The model is asked to describe kinds of content in general words, never to
-quote your texts or name people, places or organisations that appear only in
-them. It may not always comply, so check every definition for real text or
-names from your data before saving or sharing the Codebook. Your sample texts
-are sent to the AI provider you choose, as they are for Preview and Run.
+5. Choose **Design codebook**. The window shows what it is doing and for how
+   long. Models that reason can take several minutes, and models on your own
+   computer longer. **Stop** cancels; after five minutes the request stops
+   with a message.
+6. The draft fills the **Edit codebook** window, marked
+   **AI draft, not saved**. Read every code and definition, change what you
+   like, and choose **Save**.
 
-Once you change the codes by hand and save, the Brief turns grey and the
-designer waits: the Brief no longer describes your codes. You can still select
-and copy it, and editing it makes it the Brief for the next draft. Saving a
-draft exactly as the designer wrote it doesn't do this.
+**Check the draft for real text and names.** The model is asked never to
+quote your texts or name people, places or organisations from them. It may not
+always comply. Check every definition before you save or share the Codebook.
+
+**Good to know**
+
+- The sample comes from the different, non-empty texts in the text column.
+  Each is cut to its first 150 words (about 300 characters in Chinese or
+  Japanese).
+- A Brief mostly in Chinese or Japanese is counted in characters, up to 500.
+- The Brief is kept with this tab on this computer, and is never sent when
+  texts are coded. Task context goes to the designer too, as background; the
+  designer never changes it.
+- On an ordered scale, each level is defined by what one text shows, across
+  the whole range your Brief implies, not only the range in the sample.
+- **Save** replaces the Codebook in one step, so **Undo** in the Data Editor
+  brings back the previous one.
+- Once you change the codes by hand and save, the Brief turns grey and the
+  designer waits, because the Brief no longer describes your codes. Edit the
+  Brief to use it for the next draft.
+- **Advanced**, at the top right of the designer window, shows the full
+  instruction sent to the model, which you can change. **Restore default**
+  brings back Wordflow's. Categories and ordered scales each keep their own.
 
 <h3 id="help-annotation-categories">Categories</h3>
 
-By default the codes are categories: separate kinds of text, such as
-*promise*, *cuts* and *other*, with no order between them. Their order in the
-Codebook only sets the order of the code lists.
+Unless you turn on **Ordered scale**, the codes are categories: separate
+kinds of text, such as *promise*, *cuts* and *other*, with no order between
+them. Their order in the Codebook is only the order of the code lists.
 
-- Each text gets exactly one code. Write descriptions that don't overlap, and
-  where two codes are easy to confuse, say which one wins.
-- Keep a catch-all code such as **Other** for texts that fit none of the rest.
-  AI annotation gives every text a code and never leaves it empty, since an
-  empty label means "not coded yet"; without a catch-all, the model picks the
-  closest code.
-- AI annotation classifies each text into one of the codes. Example labels
-  that are not in the Codebook are sent too and can be used as codes.
-- The [AI Code Designer](#help-annotation-code-designer) drafts up to
-  **Maximum classes** codes, then **Other**.
-- **Reliability: only an exact match agrees.** Every disagreement counts the
-  same, whichever two codes differ: Cohen's Kappa and Krippendorff's Alpha are
-  the standard (nominal) forms, shown as κ and α. In the confusion matrix,
-  agreement runs down the diagonal in green and disagreements are not shaded.
-  See [Reliability statistics](#help-annotation-reliability).
+- **Each text gets exactly one code.** Write descriptions that don't overlap.
+  Where two codes are easy to confuse, say which one wins.
+- **With AI**, the model sorts each text into one of the codes. If your
+  [examples](#help-annotation-ai) use codes that are not in the Codebook,
+  those are sent too and the model can use them.
+- **Agreement**: only the same code counts as agreement, and every
+  disagreement counts the same. See
+  [Reliability statistics](#help-annotation-reliability).
 
 <h3 id="help-annotation-scale">Ordered scales</h3>
 
-Some coding places each text on a scale, such as how urgent, how positive or
-how certain it is, rather than sorting it into categories. Turn on **Ordered
-scale**, at the top right of the Edit dialog, and the codes become levels: the
-first is the lowest and the last the highest. It is a setting of the whole
-Codebook: Save writes it into the Codebook, and AI annotation, the AI Code
-Designer and Compare to all follow it. Drag a level by its grip to put the
-levels in order.
+Use an ordered scale when you place each text on a scale, such as how urgent,
+how positive or how certain it is. Turn on **Ordered scale**, at the top right
+of the **Edit codebook** window, and the codes become levels: the first is the
+lowest and the last the highest. Drag a level by its grip to put the levels in
+order.
 
-A code for texts the scale doesn't fit, such as **Not applicable**, is not a
-level: it is not above the highest level or below the lowest. Mark it with the
-**Outside the scale** button (a crossed circle) beside it: the button turns
-orange and the code moves under the heading "Outside the scale: the codes
-below are not levels". Every code under that heading is outside the scale;
-every code above it is a level. Dragging a code among the codes outside the
-scale takes it off the scale, and dragging it among the levels makes it a
-level. Keep one such code, as categories keep Other: an empty label means "not
-coded yet", so a text the scale doesn't fit needs a code of its own.
+The setting is saved with the Codebook, and AI coding, the AI Code Designer
+and **Compare to** all follow it.
 
-In the Codebook Data Block the setting is one row named `__scale__`: the codes
-above it are the levels, in order, and the codes below it are outside the
-scale. Deleting that row makes all the codes categories again.
+**A code that is not a level.** A code such as **Not applicable**, for texts
+the scale doesn't fit, is neither above the highest level nor below the
+lowest.
 
-With an ordered scale:
+- Click the **Outside the scale** button (a crossed circle) beside it. The
+  button turns orange and the code moves under the heading "Outside the scale:
+  the codes below are not levels".
+- Every code above that heading is a level; every code below it is not. You
+  can also drag a code across the heading.
+- Keep one such code, so a text the scale doesn't fit is not left empty.
 
-- AI annotation rates each text against the level definitions on its own, not
-  against the other texts sent with it, and gives a text the scale doesn't fit
-  a code outside the scale. Examples whose label is not in the Codebook are not
+**What changes with an ordered scale**
+
+- **AI coding** rates each text against the level descriptions on its own,
+  not against the other texts sent with it. A text the scale doesn't fit gets
+  a code outside the scale. Examples whose code is not in the Codebook are not
   sent.
-- The [AI Code Designer](#help-annotation-code-designer) drafts up to
-  **Maximum levels** levels, from the lowest to the highest, then **Not
-  applicable**, each defined by what one text shows.
-- **Reliability: a near miss counts as partial agreement.** Rating a text
-  Medium rather than High is a smaller disagreement than Low rather than High.
-  Kappa is weighted (κw): a disagreement costs the square of its distance in
-  levels. Alpha is ordinal (αo): its distance also counts how many coded texts
-  lie between the two levels. A code outside the scale is as far from every
-  level as the two ends of the scale are from each other. Percent Agreement
-  still counts exact matches only. In the confusion matrix the levels come in
-  scale order, agreement runs down the diagonal in green, and each
-  disagreement is shaded orange by how far apart the two codes are. See
+- **Agreement** counts a near miss as partial agreement: Medium against High
+  is a smaller disagreement than Low against High. See
   [Reliability statistics](#help-annotation-reliability).
+- **Sorting and charts** put the levels in scale order when the annotation
+  column was made with **Start new annotation** (see
+  [Annotation column type](#help-annotation-column-type)). If you chose a
+  text column you already had, the levels sort A to Z. To fix that, open the
+  Data Editor, click the column's type, choose **Category**, and put the
+  levels in order. Names that start with a number, such as "1 Low", already
+  sort in scale order.
+
+**Writing levels**
+
 - Write each level so it can be judged from one text alone. Wording such as
   "more than usual" or "above average" asks the model to compare texts it
-  cannot see, and the same text can then get different levels in different
-  batches. Three to five levels are usually easier to apply consistently than
-  many fine steps.
+  cannot see, so the same text can get different levels in different requests.
+- Three to five levels are usually easier to apply consistently than many
+  fine steps.
 
-A new annotation column is a category column in the Codebook's order, so the
-levels sort and plot in scale order (see
-[Annotation column type](#help-annotation-column-type)). In a text annotation
-column the levels sort alphabetically; to sort or plot them in scale order,
-click the column's type in the Data Editor, change it to **Category**, and put
-the levels in order. Names that start with a number, such as "1 Low" and
-"2 Medium", already sort in scale order.
+**Good to know**
+
+- In the Codebook Data Block the setting is one row named `__scale__`. The
+  codes above it are the levels, in order; the codes below it are outside the
+  scale. Deleting that row makes all the codes categories again.
 
 <h3 id="help-annotation-column-type">Annotation column type</h3>
 
-The annotation column, a correction column and an Example Data Block's
-annotation column can each be a text column or a category column. **Start new
-annotation** and a new correction column create a category column; a text
-column you already have stays text.
+A column of codes can be stored as plain text or as a
+[category](./glossary.md#help-glossary-category). The difference shows when
+you sort or chart the codes: a text column puts them in A to Z order, and a
+category column keeps them in the order of your Codebook.
 
-A category column keeps its values in a set order, which sorting and charts
-follow:
+This holds for the annotation column, a correction column, and the annotation
+column of an Example Data Block. **Start new annotation** and a new correction
+column make a category column. A text column you already have stays text.
 
-- The first code written to a new column, by you or by an AI Run, gives the
-  column every code in the Codebook, in the Codebook's order.
-- After that the column keeps its order. A code added to the Codebook later
+How a category column gets its order:
+
+- When the first code is saved to a new column, by you or by an AI Run, the
+  column takes every code in the Codebook, in the Codebook's order.
+- After that the column keeps its order. A code you add to the Codebook later
   joins the column the first time it is used, after the code above it in the
-  Codebook. Reordering the Codebook, or removing a code from it, does not
-  change the column.
+  Codebook.
+- Reordering the Codebook, or removing a code from it, does not change the
+  column.
 - A value that is not a code in the Codebook goes last.
 
 To set a different order, or to turn the column into text, click its type in
 the Data Editor.
 
-<h2 id="help-annotation-manual">Manual workflow</h2>
+<h2 id="help-annotation-manual">Coding by hand (Manual)</h2>
 
-Choose **Start** to open the annotation table. Select a Codebook value for each
-row from its **Select code** list; each change is written directly to the annotation column as a Data Block
-Edit. The open table follows the setup: choose another Codebook, create one,
-edit its codes, or pick another annotation column, and the table, its muted
-values and every score update at once, keeping the page, filters, **Compare
-to** columns and revealed columns. While you are halfway through a choice (a
-Codebook still loading, or no annotation column picked yet) the table keeps
-what it showed. If you change the Codebook while a label is still saving, a
-short note says the table will update when the save finishes. **Close** hides
-the table without discarding saved labels; switching modes hides it too.
+With the switch on **Manual**, choose **Start** to open the **Annotations**
+table. For each row, choose a code from its **Select code** list; **None**
+removes a row's code. Each choice is saved to the annotation column at once.
+**Close** hides the table and keeps your codes. Switching to **AI** hides it
+too.
 
-![Manual annotation table with the code list open for one row](tutorials/assets/annotation/manual_table.png)
+![Annotations table for coding by hand: the code list is open for one row, and Compare to, Correction and Show metadata are above the table](tutorials/assets/annotation/manual_table.png)
 
-Use **Compare to** to add another coder or model. Each comparison starts masked
-as `•••` so you can code without seeing how individual rows were coded. Its
-header always shows the reliability score (hover or focus it for the method
-and the confusion matrix) and the row-filter menu; reveal the column from the
-eye button to show its values and difference colours. Removing the filtered
-column clears the filter; hiding it does not. Choose the statistic at the top
-of the **Compare to** list; see
-[Reliability statistics](#help-annotation-reliability).
+The open table follows the setup. Choose or create another Codebook, edit its
+codes, or pick another annotation column, and the table and every score
+update at once. The page, filters and **Compare to** columns stay as they
+were. While a choice is half made, such as no annotation column picked yet,
+the table keeps what it showed.
 
-![Compare to list with the reliability statistic and the columns to compare](tutorials/assets/annotation/compare_to_menu.png)
+**Compare with another coder.** Use **Compare to** to add the column of
+another coder or a model.
 
-The funnel button in the annotation column header and in each comparison header
-opens a filter menu with two independent conditions: **Differs** and a value
-radio (**All rows**, **Has value**, **Empty**). On a comparison column, Differs
-keeps rows whose label differs from the annotation column; on the annotation
-column it keeps rows that differ from at least one selected comparison column.
-Conditions combine, so Differs with Has value narrows further, while Empty greys
-out Differs because an empty cell never differs. Only one column carries a filter
-at a time; setting a filter on another column replaces it. Filtered rows and
-counts are calculated before server pagination. Preview has no row filter
-because its rows are chosen by the AI request.
+- Each column you add starts hidden as `•••`, so you can code without seeing
+  how the other coder coded each row.
+- Its header shows the agreement score and a filter button. Point to the
+  score, or reach it with the Tab key, for the method and a table of where
+  the two coders differ.
+- Click the eye button to show the column's codes. Rows that differ are then
+  coloured.
+- Choose the statistic at the top of the **Compare to** list. See
+  [Reliability statistics](#help-annotation-reliability).
 
-![Row filter menu of the annotation column](tutorials/assets/annotation/row_filter_menu.png)
+![Compare to list: the three reliability statistics at the top, then the Filter columns box, Select all and the columns you can compare, with coder_b ticked](tutorials/assets/annotation/compare_to_menu.png)
 
-A cell counts as **empty** when it is blank or holds a value that is not a
-code in the Codebook (for example `P` instead of `promise`, or a date pasted by
-accident). Such values are still displayed, in muted italics, but they never
-count as differences, never contribute to reliability, and match **Empty**
-rather than **Has value**. Matching is exact after trimming spaces; `Promise`
-is not `promise`. Without a Codebook only the blank rule applies. Hover a muted
-value, in the table, its code list or the row viewer, to see why.
+**Filter the rows.** The funnel button in the header of the annotation column,
+and of each compared column, opens a filter with two parts that work together:
 
-When values are left out, the score's tooltip says so for each column: how
-many values in a column are not codes, or, when none of a column's values are
-codes, that the column is left out of the score (for the annotation column,
-of every score). A line above the table asks whether the right Codebook is
-selected when most values in the annotation column are not codes, and a
-**Compare to** header says **No codes from this codebook** when none of its
-values are codes.
+| Choice | Rows kept |
+|---|---|
+| The tick box that starts **Differs from** | On a compared column: rows whose code differs from the annotation column. On the annotation column: rows that differ from at least one compared column. |
+| **All rows**, **Has value** or **Empty** | Every row, rows with a code, or rows without one |
 
-The table fills the space below the parameters, so dragging the bar between
-the parameters and the results shows more or fewer rows. To set the table's own
-height, drag its bottom-right corner; double-click the corner to let it fill the
-space again. The height is shared by Manual, Preview, and Review, and the table
-scrolls inside its frame when a page does not fit.
+- **Empty** greys out the tick box, because an empty cell never differs.
+- One column carries a filter at a time. A filter on another column replaces
+  it.
+- Removing a filtered column from **Compare to** clears the filter. Hiding
+  the column does not.
+- Preview has no row filter.
 
-Drag a column header's grip to move the column; a correction column and its
-arrow stay beside the annotation column. The tab remembers the order.
+![Filter menu of the annotation column: Differs from any comparison column, then All rows, Has value and Empty](tutorials/assets/annotation/row_filter_menu.png)
 
-**Compare to** and **Show metadata** are exclusive roles: a selected column is
-disabled in the other menu, and **Select all** skips disabled columns. The
-active correction column already has its own place in the table, beside the
-annotation column, so it is greyed out in **Compare to** and is not listed in
-**Show metadata**. To compare with that column, stop using it as the correction
-column first. Add a correction column when
-you want reviewed decisions kept separately, and use metadata columns to retain
-useful source context in the table.
+**Values that are not codes.** A cell counts as empty when it is blank, or
+when it holds something that is not a code in the Codebook: `P` instead of
+`promise`, or a date pasted by accident.
+
+- Such values are still shown, in grey italics. Point to one to see why.
+- They never count as differences or towards a score, and they match
+  **Empty**, not **Has value**.
+- A value must match a code exactly, apart from spaces at its ends: `Promise`
+  is not `promise`.
+- The score says when values were left out: point to it to see how many, in
+  which column. A column with no codes at all is left out of the score, and a
+  **Compare to** header then reads **No codes from this codebook**.
+- When most values in the annotation column are not codes, a line above the
+  table asks whether the right Codebook is chosen.
 
 <span id="help-annotation-row-viewer"></span>
-Long metadata values wrap within their column. To read a whole row, select the
-**View row** button (the expand icon, **View the whole row**) at the start of
-the row in the Manual, Preview, and Review tables. It opens Row Details with
-the full text and every visible column in table order: the annotation (or the
-predicted label beside the existing annotation), any correction, Compare to
-columns, and metadata. Comparison values stay
-hidden until you reveal that column, and the viewer is read-only; use
-**Previous** and **Next** to move between rows.
+**Read a whole row.** Long values wrap inside their column. To read
+everything about one row, click **View row** (the expand icon) at the start
+of the row. It is in the Manual table, the Preview table, and the Review
+table (the table shown after an AI **Run**). Row Details opens with
+the full text and every column the table shows, in the same order. Compared
+columns stay hidden until you show them in the table. Nothing can be changed
+there. **Previous row** and **Next row**, or the Left and Right arrow keys,
+move between rows.
+
+**Size and order**
+
+- The table fills the space below the settings. Drag the bar between them to
+  show more or fewer rows.
+- To set the table's own height, drag its bottom-right corner; double-click
+  the corner to undo this. The Manual, Preview and Review tables share this
+  height.
+- Drag a column header's grip to move the column. A correction column stays
+  beside the annotation column. The tab remembers the order.
 
 <h3 id="help-annotation-table-toolbar">The table toolbar</h3>
 
-The Manual, Preview and Review tables share one toolbar above the table. Hover
-over or focus a control to see what it does; the question mark at the end of
-the toolbar opens this section.
+The Manual table, the Preview table and the Review table (the table shown
+after an AI **Run**) share one row of buttons above the table. Point to a
+button to see what it does. **Use as example** is on the Preview and Review
+tables only.
 
-- **Compare to** adds other coders' or models' columns, each masked until you
-  reveal it, and chooses the reliability statistic. The list opens on the
-  first ticked column; the statistic and **Select all** stay in place while
-  the columns scroll. When the list is too long to show at once, a
-  **Filter columns** box appears above **Select all**: type part of a name to
-  narrow the list, and **Select all matching** then ticks or unticks only
-  what is listed. See
-  [Reliability statistics](#help-annotation-reliability).
-- **Correction** chooses a column for your corrections, kept apart from the
-  annotation column; **Create new…** makes one. Your corrections are written
-  there as Data Block Edits. The list opens on the chosen column. To stop using
-  it, click the **x** beside its name, choose it again in the list, or choose
-  **None**; the column and its values are kept.
-- **Use as example** makes this Data Block, with the correction column as its
-  codes, the Example Data Block for AI annotation, and turns on **Advanced**.
-  The Example Data Block then scrolls into view in the parameters and pulses
-  until you click it. See [AI workflow](#help-annotation-ai).
-- **Show metadata** shows more of the Data Block's columns beside the codes,
-  for context. A column can be compared or shown as metadata, not both. Like
-  Compare to, the list opens on the first ticked column and has a
-  **Filter columns** box when it is too long to show at once. The text column
-  keeps a readable width however many columns you show; when they no longer
-  fit, the table scrolls sideways.
-- The **download** button saves the annotated Data Block as CSV or Excel. See
-  [Results, Clear, and Undo](#help-annotation-results). Preview has no
-  download, as nothing is written until Run.
+| Button | What it does |
+|---|---|
+| **Compare to** | Adds other coders' or models' columns, each hidden until you show it, and chooses the reliability statistic |
+| **Correction** | Adds a second code column beside the annotation column, for your own decisions. Where you disagree with a code, choose the right one in the correction column: it is saved to the Data Block straight away, and the original code stays as it was. **Create new…** makes an empty correction column. |
+| **Use as example** | Makes this Data Block, with the correction column as its codes, the Example Data Block for AI coding. It turns **Advanced** on, and the Example Data Block pulses in the settings until you click it. See [Coding with AI](#help-annotation-ai). |
+| **Show metadata** | Shows more of the Data Block's columns beside the codes, such as the date or the speaker |
+| Download icon | Saves the coded Data Block as CSV or Excel. Preview has none, as nothing is saved until Run. |
+
+**Good to know**
+
+- **A [correction column](./glossary.md#help-glossary-correction-column)**
+  keeps your reviewed decisions apart from the original codes. You can then
+  see where a code was changed, and use the corrected rows as examples for AI
+  coding with **Use as example**. To stop using it, click the **x** beside its name, choose it
+  again in the list, or choose **None**. The column and its values are kept.
+- **A column has one job.** A column ticked in **Compare to** is greyed out in
+  **Show metadata**, and the other way round; **Select all** skips greyed-out
+  columns. The correction column is greyed out in **Compare to** and not
+  listed in **Show metadata**. To compare with it, stop using it as the
+  correction column first.
+- **Long lists.** Each list opens on the column already chosen. When a list
+  is too long to show at once, a **Filter columns** box appears: type part of
+  a name to shorten the list. **Select all matching** then ticks or unticks
+  only what is listed.
+- The text column keeps a readable width however many columns you show. When
+  they no longer fit, the table scrolls sideways.
 
 <h3 id="help-annotation-reliability">Reliability statistics</h3>
 
-The score in each comparison header says how well the two columns agree,
-counting only rows where both hold a Codebook code. Reliability statistics
-summarise agreement but do not explain why labels differ: read the
-disagreeing rows too.
+The score in the header of each compared column says how well that column
+agrees with the annotation column. It counts only rows where both hold a code
+from the Codebook. A score summarises agreement but does not explain it: read
+the rows that differ too.
 
-- **Percent Agreement** (%): the share of rows where both columns hold the same
-  code. It is easy to read, but two coders who guess still agree some of the
-  time.
-- **Cohen's Kappa** (κ, the default): agreement corrected for the agreement
-  chance alone would give. 1 is perfect agreement, 0 is no better than chance,
-  and below 0 is worse than chance.
-- **Krippendorff's Alpha** (α): another chance-corrected measure, widely used
-  in content analysis. It reads like Kappa. As a rough guide, Krippendorff
-  suggests relying on data with an Alpha of 0.8 or more, and drawing only
-  tentative conclusions from 0.667 to 0.8.
+Choose one of three statistics at the top of the **Compare to** list:
 
-The same three statistics are worked out differently for
-[categories](#help-annotation-categories) and for an
-[ordered scale](#help-annotation-scale):
+| Statistic | What it tells you |
+|---|---|
+| **Percent Agreement** (%) | The share of rows where both columns hold the same code. Easy to read, but two coders who guess still agree some of the time. |
+| **Cohen's Kappa** (κ), the one it starts on | Agreement with the part chance alone would give taken out. 1 is perfect, 0 is no better than chance, and below 0 is worse. |
+| **Krippendorff's Alpha** (α) | Reads like Kappa, and is widely used in content analysis. As a rough guide, Krippendorff suggests relying on an Alpha of 0.8 or more, and drawing only tentative conclusions from 0.667 to 0.8. |
 
-| | Categories | Ordered scale |
+**Categories and ordered scales are scored differently**
+
+| | [Categories](#help-annotation-categories) | [Ordered scale](#help-annotation-scale) |
 |---|---|---|
 | What agrees | Only the same code | The same level fully; a near miss partly |
-| Cohen's Kappa | κ: every disagreement costs the same | κw: a disagreement costs the square of its distance in levels |
-| Krippendorff's Alpha | α (nominal): every disagreement costs the same | αo (ordinal): the distance also counts how many coded texts lie between the levels |
-| Not applicable or Other | An ordinary code | Outside the scale: as far from every level as the two ends are |
+| Cohen's Kappa | κ: every disagreement costs the same | Weighted Kappa, κw: a disagreement costs the square of its distance in levels |
+| Krippendorff's Alpha | α (nominal): every disagreement costs the same | Ordinal Alpha, αo: a near miss costs less than a far one. How much less also depends on how often the levels in between were used |
+| Not applicable or Other | An ordinary code | Outside the scale: as far from every level as the two ends are from each other |
 | Percent Agreement | Exact matches | Exact matches |
-| Confusion matrix | Codes A to Z, agreement in green | Levels in scale order, agreement in green, disagreements in orange by distance |
-| Alpha across all coders | α | αo |
 
-With an ordered scale, Kappa and Alpha take the distance into account:
+With weighted Kappa on a five-level scale, for example, codes one level apart
+cost a sixteenth of what the two ends cost.
 
-- **Weighted Kappa** (shown as κw) gives partial credit for a near miss. A
-  disagreement costs the square of its distance in levels (quadratic weights):
-  on a five-level scale, one level apart costs a sixteenth of the two ends.
-- **Ordinal Alpha** (shown as αo) uses Krippendorff's ordinal distance, which
-  also counts how many coded texts lie between the two levels.
-- A code outside the scale, such as Not applicable, is not near any level:
-  against a level it costs as much as the two ends of the scale.
-- Percent Agreement still counts exact matches only.
+**Where two coders differ.** Point to a score to see a table of code against
+code (a [confusion matrix](./glossary.md#help-glossary-confusion-matrix)). Its
+rows are the codes in the annotation column, and its columns are the codes in
+the column you added with **Compare to**.
 
-**Alpha across all coders.** With **Krippendorff's Alpha** chosen and two or
-more columns in **Compare to**, the annotation column shows one more score:
+- Agreement runs down the diagonal, in green.
+- For categories, the codes are listed A to Z and disagreements are not
+  shaded.
+- On a scale, the levels come in scale order, then the codes outside the
+  scale. Each disagreement is shaded orange: the farther apart the two codes,
+  the darker.
+- The first line names the method, such as "Weighted Cohen's Kappa on an
+  ordered scale" or "Cohen's Kappa on categories".
+
+![The table shown when you point to a score on an ordered scale: agreement in green down the diagonal, and disagreements in orange, darker the farther apart the two codes are](tutorials/assets/annotation/scale_confusion_matrix.png)
+
+**Three or more coders.** Choose **Krippendorff's Alpha** and tick two or more
+columns in **Compare to**. The annotation column then shows one more score:
 Alpha across every coder at once, such as **α 0.907 · 3 coders** (αo on an
-ordered scale). Each comparison column keeps its own score against the
-annotation column. A text counts when at least two of the coders gave it a
-Codebook code, so coders who each coded only part of the texts still count. In
-Preview the score covers the page on screen. Cohen's Kappa and Percent
-Agreement compare two columns only, so with them chosen the annotation column
-shows no score.
+ordered scale).
 
-Its tooltip shows the coincidence matrix, Krippendorff's way of showing where
-several coders agree: code against code, each cell counting the pairs of codes
-two different coders gave the same text. The pairs from a text with three codes
-count half each, so a text adds as much as it has codes. Agreement runs down
-the diagonal in green, and on a scale disagreements are shaded orange as in the
-confusion matrix.
+- Each compared column keeps its own score against the annotation column.
+- A text counts when at least two coders gave it a Codebook code, so coders
+  who each coded only part of the texts still count.
+- Kappa and Percent Agreement compare two columns only. With them chosen, the
+  annotation column shows no score.
+- Point to the score for its coincidence matrix, Krippendorff's table of
+  where several coders agree.
 
-The first line of the score's tooltip names the method, such as "Weighted
-Cohen's Kappa on an ordered scale" or "Cohen's Kappa on categories", so the two
-can't be mistaken for each other. Turning the scale on or off changes the
-statistics of earlier Previews and Runs too, as long as the Codebook still has
-the same codes. The AI labels themselves don't change: a Run made before the
-scale was turned on was asked to classify, not to rate, so run it again to
-have the texts rated on the scale.
+**Save a score for a report.** Point to the score, move the pointer into the
+box that appears, and choose the **Download** icon at its top right, then SVG,
+PNG or JPEG. The picture holds the score, its method and coders, any note
+about values left out, the matrix and its key and, outside Preview, the Data
+Block's name.
 
-In the confusion matrix, rows are the column you compare against and columns
-are the comparison. Agreement runs down the diagonal in green. On a scale, the
-levels come in scale order, then the codes outside the scale, and each
-disagreement is shaded orange by how far apart the two codes are: the farther
-apart, the darker.
+**Scores in Preview** cover only the page on screen. A picture saved from
+Preview has a title ending "(Preview)" and a file name ending `_preview`.
+Choose **Run** first to report the score for every text.
 
-![Confusion matrix of an ordered scale: agreement in green down the diagonal, and disagreements shaded orange by distance on the scale](tutorials/assets/annotation/scale_confusion_matrix.png)
-
-**Download the matrix.** To save a score for a report, point at it, move the
-pointer into the tooltip and choose the **Download** icon at its top right, then SVG,
-PNG or JPEG. The image holds what the tooltip shows: the score, its method and
-coders, any note about columns or values left out, the confusion or
-coincidence matrix, and its key. Outside Preview it also names the Data Block. A score from
-Preview covers only the page on screen, so its image title ends "(Preview)"
-and its file name ends `_preview`, for example
-`annotation_vs_model_confusion_matrix_preview.png`. Choose **Run** first to
-report the score for every text.
-
-**Which to report.** Kappa and Alpha share one idea: the disagreement you see,
-set against the disagreement chance alone would give. They read chance
-differently. Kappa lets each coder keep their own habits, such as one coder
-using a code more often than the other; Alpha pools both coders' codes, so a
-difference in habits counts as disagreement. Alpha also corrects slightly for
-small samples. On the same two columns the two scores are usually close but not
-equal.
+**Which to report**
 
 - Pick one statistic and use it throughout a study.
-- **Alpha** is the standard in content analysis, and it is the one that works
-  for more than two coders and for texts only some coders coded, which is why
-  the score across all coders uses it.
-- **Kappa** is more common in machine-learning and annotation research, and it
-  is what many readers expect for two coders.
-- If Kappa and Alpha differ a lot for the same columns, look at the confusion
-  matrix: one coder is probably using a code much more often than the other.
+- **Alpha** is the standard in content analysis. It also works for more than
+  two coders, and for texts only some coders coded.
+- **Kappa** is more common in machine-learning and annotation research, and
+  many readers expect it for two coders.
+- The two are usually close but not equal. Kappa lets each coder keep their
+  own habits, such as using one code more often. Alpha counts a difference in
+  habits as disagreement, and corrects slightly for small samples.
+- If they differ a lot, look at the matrix: one coder is probably using a
+  code much more often than the other.
 
-For the details of each method, see
+**Good to know**
+
+- Turning **Ordered scale** on or off changes the scores of earlier Previews
+  and Runs too, as long as the Codebook still has the same codes. The AI's
+  codes themselves don't change: a Run made before the scale was turned on
+  sorted the texts and did not rate them. Run it again to have them rated.
+
+**For your methods section.** Weighted Kappa uses quadratic weights. Ordinal
+Alpha uses Krippendorff's ordinal distance. For each method, see
 [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa), including
 [weighted kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa#Weighted_kappa),
 and [Krippendorff's alpha](https://en.wikipedia.org/wiki/Krippendorff%27s_alpha),
-including its coincidence matrix and ordinal distance.
+including its coincidence matrix and ordinal distance. In the coincidence
+matrix, each cell counts the pairs of codes two coders gave the same text;
+pairs from a text with three codes count half each.
 
-<h2 id="help-annotation-ai">AI workflow</h2>
+<h2 id="help-annotation-ai">Coding with AI</h2>
 
-![AI mode: optional Example Data Block, example sampling, and the provider and model row](tutorials/assets/annotation/ai_settings.png)
+With the switch on **AI**, a language model reads each text and gives it one
+of your codes. **Preview** shows its codes for a page of rows and saves
+nothing. **Run** works through the whole Data Block and saves the codes to the
+annotation column. The model's codes are suggestions to check, not the truth.
 
-Choose a **Provider** (a connection you set up) and a **Model**; both are always shown, since they decide where your text is sent. Not every model
-has been checked with Wordflow: see [Models we have checked](#help-annotation-checked-models). Provider
-credentials stay in Settings and are attached only when the request is sent.
-On a Wordflow server, your connections and keys are saved in your web browser,
-not on the server, and only for the account you're signed in with: they stay
-after you sign out or close the browser, another account signed in on the same
-browser can't see or use them, and in a different browser or a private
-(incognito) window you need to enter them again. On a shared computer, delete
-them when you finish.
-Create or edit connections under **Settings → Servers**, in **Generative AI**
-(the **AI** tab before 0.7.16). API keys are optional when
-saving, but a built-in provider marked **Needs API key** cannot list models,
-Preview, or Run until you add one. Custom endpoints may be keyless. Editing
-a key updates future requests; a Run already queued or running keeps the key
-captured when it was submitted.
-A server may also provide its own providers, listed first and marked
-**Provided by this Wordflow server**: they need no key and can't be edited, and one
-may limit **Requests at once**, so your next Run with it waits until your
-current one finishes.
-When the provider describes its models (OpenRouter, Google, or a LiteLLM
-gateway with model descriptions set), the **Model** list shows a one-line
-description under each model to help you choose; the model name is still what
-is used.
-Models the provider marks as another kind, such as embedding or OCR models on
-a LiteLLM gateway, aren't listed: they can't annotate.
-With more than one provider, a new tab starts with the provider last chosen or
-run in the same Project, on this computer. If the Project hasn't used one yet,
-it starts with the provider you last used in any Project, or else the first in
-the list.
-A new tab starts with the model last chosen or run with that provider in the
-same Project, on this computer. If the Project hasn't used the provider yet,
-it starts with the provider's **Default model** from Settings, if you set one,
-or the server's default for its own providers. Choosing a model in a Project
-never changes the default in Settings.
-**AI explanation**, at the end of the **Manual / AI** row, asks the model to say
-briefly why it chose a label (see
-[AI explanation](#help-annotation-ai-explanation)).
+**Before you start.** AI coding sends your texts, Codebook, prompt and
+examples to the service you choose, and a paid service charges for each
+request. Use it only with texts you may share with that service.
 
-The rest of the AI settings are advanced: turn on [**Advanced**](./ui.md#help-ui-tool-mode) at the top right of the Annotation parameters to see them, listed under **Advanced settings**. With **Advanced** off, Preview and Run use no Example Data Block, the default prompt, and the default for every setting below; what you had set is kept for when you turn it on again. Choosing **Use as example** beside a correction column turns **Advanced** on.
+![AI settings with Advanced on: the Manual / AI switch turned to AI, AI explanation, the Provider and Model lists, then the Example Data Block, Prompt, Temperature, Thinking and the run settings, with Preview, Run and Clear results below](tutorials/assets/annotation/ai_settings.png)
 
-An **Example Data Block** is optional; if used, choose both its text column and
-an existing annotation column (text or category) containing reviewed labels. Set **Max examples
-per code**, then choose **Random**, **First N**, or **Last N**. Random sampling
-also accepts a nonnegative seed and defaults to 0. The same Data Block snapshot,
-maximum, method, and seed produce the same per-code subset throughout one
-Analysis; groups with fewer examples contribute every usable row.
+**Choose a Provider and a Model.** A
+[provider](./glossary.md#help-glossary-ai-provider) is a service that runs AI
+models. Both lists are always shown, since they decide where your text is
+sent.
 
-**Advanced settings** also include the instruction prompt, the settings for the
-selected provider, and the Run settings. Each provider's settings offer
-**Thinking** (the model reasons before it answers; see
-[Thinking](#help-annotation-thinking) for when to turn it on) and, where the
-model uses it, **Temperature** (lower gives more consistent answers). Anthropic
-has no temperature setting.
-Below them, the Run settings apply to every provider: **Which rows to
-annotate** (**Only rows without an annotation**, the default, or **Annotate all
-rows again**), **Rows per request** (at most how many rows go to the model in
-each request; long texts go in smaller requests, see
-[Long texts](#help-annotation-long-texts)), **Requests at once** (how many
-requests Run sends at the same time:
-2 for a Custom provider, 10 for the others, kept for each provider), and
-**Retries if a request fails**. A server on your own computer usually works on
-one or two requests at a time; set **Requests at once** to its own limit, so
-requests don't wait in its queue until they time out. Defaults are a good
-starting point. Change one setting deliberately, because provider capability,
-cost, latency, and repeatability vary by model.
+- Set up providers under **Settings → Servers**, in **Generative AI**. See
+  [Generative AI](./settings.md#help-settings-servers-ai).
+- A provider marked **Needs API key** cannot list models, Preview or Run until
+  you add its key (the password the service gives you). A Custom provider may
+  need none.
+- Some providers describe their models (OpenRouter, Google and some others).
+  The **Model** list then shows one line under each model to help you choose.
+- Models that are not made to read and answer text, such as models for
+  images or scanned pages, are not listed.
+- Not every model has been checked with Wordflow. See
+  [Models we have checked](#help-annotation-checked-models).
+- Deleting a provider does not remove codes a Run has saved. New Preview
+  pages and later requests need the provider.
+
+**On a Wordflow server**
+
+- Your providers and keys are saved in your web browser, not on the server,
+  and only for the account you are signed in with. They stay after you sign
+  out or close the browser.
+- Another account on the same browser can't see or use them. In a different
+  browser, or a private (incognito) window, you enter them again.
+- On a shared computer, delete them when you finish.
+- A server may offer providers of its own, listed first and marked
+  **Provided by this Wordflow server**. They need no key and can't be edited.
+  One may limit **Requests at once**: your next Run with it then waits until
+  your current one finishes.
+
+**What a new tab starts with.** The first of these that applies:
+
+1. the provider and model you last chose or ran in this Project on this
+   computer;
+2. if the Project has used none, the provider you last used in any Project;
+3. otherwise, the first provider in the list.
+
+In cases 2 and 3 the model is the provider's **Default model** from Settings,
+if you set one (a server chooses for its own providers). Choosing a model in
+a Project never changes that default.
+
+**AI explanation**, at the end of the **Manual / AI** row, asks the model to
+say briefly why it chose a code. See
+[AI explanation](#help-annotation-ai-explanation).
+
+### Advanced settings
+
+The other AI settings show when you turn on
+[**Advanced**](./ui.md#help-ui-tool-mode), at the top right of the Annotation
+settings. With it off, Preview and Run use no examples, Wordflow's own prompt,
+and the starting value of every setting below. What you set is kept for when
+you turn it on again.
+
+**Example Data Block** (optional). Examples show the model how you code. Add a
+Data Block and choose its text column and an annotation column (text or
+category) that holds codes you have checked.
+
+- **Max examples per code** (it starts at 10) sets how many examples of each
+  code are sent. A code with fewer examples sends all it has.
+- **Sampling method** picks them: **Random**, **First N** or **Last N**.
+- **Random seed** (0 unless you change it) fixes the random pick, so the same
+  data and settings send the same examples.
+
+**Prompt.** The instruction sent to the model with every request. Leave it
+empty to use Wordflow's own.
+
+**Settings for the provider.** On screen the heading names the provider, for
+example **OpenAI settings** or **Custom endpoint settings**.
+
+- **Thinking** lets the model reason before it answers. See
+  [Thinking](#help-annotation-thinking) for when to turn it on.
+- **[Temperature](./glossary.md#help-glossary-temperature)** sets how much
+  the model varies its answers. A lower number gives the same text the same
+  code more reliably. Some models ignore it, and Anthropic's models have no
+  such setting.
+
+**Run controls**, the same for every provider:
+
+| Setting | What it does | Starts as |
+|---|---|---|
+| **Which rows to annotate** | **Only rows without an annotation**, or **Annotate all rows again** | Only rows without an annotation |
+| **Rows per request** | At most how many rows go to the model in one request (1 to 100). Long texts go in smaller requests: see [Long texts](#help-annotation-long-texts). | 20 |
+| **Requests at once** | How many requests Run sends at the same time, kept for each provider | 2 for a Custom provider, 10 for the others |
+| **Retries if a request fails** | How often a failed request is sent again (0 to 10) | 2 |
+
+- A server on your own computer usually works on one or two requests at a
+  time. Set **Requests at once** to its limit, so requests don't wait until
+  they time out.
+- Change one setting at a time: cost, speed and how repeatable the answers
+  are differ from model to model.
+- Editing a key changes later requests. A Run already waiting or running
+  keeps the key it started with.
 
 <h3 id="help-annotation-long-texts">Long texts</h3>
 
-Every model can read only so much text in one request, called its context
-window and counted in tokens. When the provider tells Wordflow a model's
-context window, Preview and Run fill each request with as many rows as fit,
-up to **Rows per request**, so long texts are sent a few at a time and short
-ones many at a time. A Preview page of long texts may therefore take several
-requests. OpenRouter, and Custom providers and servers that report it, tell
-Wordflow the window; OpenAI, Anthropic and Google do not.
+Every model can read only so much text in one request. This limit is called
+its context window, and it is counted in
+[tokens](./glossary.md#help-glossary-token) (roughly, words).
 
-When the window is not known, each request holds **Rows per request** rows. If
-the model refuses a request as too long, Wordflow sends it again in smaller
-parts, and uses the window the provider states in its refusal for the rest of
-the Run. Lower **Rows per request** if you see this often.
+- **When the provider tells Wordflow the limit**, Preview and Run fill each
+  request with as many rows as fit, up to **Rows per request**. Long texts go
+  a few at a time and short ones many at a time, so a Preview page of long
+  texts may take several requests. OpenRouter does this, and so do Custom
+  providers and servers that report the limit. OpenAI, Anthropic and Google
+  do not.
+- **When the limit is not known**, each request holds **Rows per request**
+  rows. If the model refuses a request as too long, Wordflow sends it again in
+  smaller parts, and uses the limit named in the refusal for the rest of the
+  Run. Lower **Rows per request** if you see this often.
+- **A single text too long for the model cannot be coded.** In a Run its row
+  counts as failed, and the notice names the model and its limit. In a Preview
+  the page fails with the same message. Wordflow never shortens a text to make
+  it fit.
 
-A single text that is too long for the model on its own cannot be annotated:
-in a Run its row counts as failed, and the notice names the model and its
-context window; in a Preview the page fails with the same message. Wordflow
-never shortens a text to make it fit. Choose a model that takes longer texts,
-use fewer examples, or split the texts first with **Segment** in the
+For a text that is too long, choose a model that takes longer texts, use fewer
+examples, or split the texts first with **Segment** in the
 [Data Builder](./preprocessing.md#help-preprocessing-segment-section).
 
 <h3 id="help-annotation-thinking">Thinking</h3>
 
-**Thinking** is off by default. With it off, the model answers with the labels
-straight away, so Preview and Run are much faster and cost less.
+**Thinking** lets a model reason step by step before it answers. It starts
+off: the model answers with the codes straight away, so Preview and Run are
+much faster and cost less.
 
-Turn it on when the codes are complicated: subtle distinctions, codes that
-depend on irony or stance, or descriptions with several conditions. The model
-then reasons before it answers, which can make the labels more precise. The
-trade-off is cost and speed: the reasoning can take thousands of extra output
-tokens per request, which you pay for, and each request takes longer.
-**Thinking effort** (low, medium or high) sets how much room the model has to
-think; more room can help hard cases and costs more.
+- **Turn it on when the codes are hard to tell apart**: subtle distinctions,
+  codes that depend on irony or stance, or descriptions with several
+  conditions. The codes can then be more precise.
+- **It costs time and money.** The reasoning can take thousands of extra
+  tokens per request, which you pay for, and each request takes longer.
+- **Thinking effort** (low, medium or high) sets how much room the model has
+  to reason. More room can help hard cases and costs more.
+- **To decide**, Preview the same rows with **Thinking** off and on, and
+  compare both with rows you have coded yourself. Keep it on only if the codes
+  clearly improve.
 
-To decide, Preview the same rows with **Thinking** off and on, and compare both
-with rows you have labelled yourself. Keep it on only if the labels clearly
-improve.
-
-Not every model can think. For a Custom provider, **Thinking** off also turns
-off the thinking of models that think by default, such as Qwen on oMLX or vLLM;
-turn it on if you want them to think.
+Not every model can reason this way. Some reason unless told not to, such as
+Qwen: for a Custom provider, Wordflow tells them not to while **Thinking** is
+off. A few models reason whatever they are told, and return nothing unless
+**Thinking** is on: see
+[Models we have checked](#help-annotation-checked-models).
 
 <h3 id="help-annotation-ai-explanation">AI explanation</h3>
 
-With **AI** chosen, **AI explanation** sits at the end of the **Manual / AI**
-row. It asks the model to say, in about 20 words, why it chose a label. It
-applies to every provider, with **Thinking** on or off, and the tab keeps your
+**AI explanation** asks the model to say, in about 20 words, why it chose a
+code. With **AI** chosen, it sits at the end of the **Manual / AI** row. It
+works with every provider, with **Thinking** on or off, and the tab keeps your
 choice for its next Preview or Run.
 
-- **None** (the default): no explanations.
-- **Unclear cases**: an explanation only with a label that another careful
-  coder could reasonably have chosen differently: the text fits two or more
-  codes, fits none of them well, is too short or vague to judge, depends on
-  irony, an implied meaning or a condition, or is of a kind the code
-  descriptions don't mention. A row with a clear label gets none.
-- **All**: an explanation with every label. Where the choice is obvious it can
-  be as short as "Self-explanatory".
+| Choice | What you get |
+|---|---|
+| **None** (it starts here) | No explanations |
+| **Unclear cases** | An explanation only where another careful coder could reasonably have chosen differently. A row with a clear code gets none. |
+| **All** | An explanation with every code. Where the choice is obvious it can be as short as "Self-explanatory". |
 
-Read the explanations to improve the Codebook. Several that name the same two
-codes mean their descriptions overlap, or that the codes could be merged or
+A case is unclear when the text fits two or more codes, fits none well, is too
+short or vague to judge, depends on irony, an implied meaning or a condition,
+or is of a kind the code descriptions don't mention.
+
+**Use them to improve the Codebook.** Several explanations naming the same
+two codes mean their descriptions overlap, or the codes could be merged or
 split. Explanations saying that no code fits point to a missing code.
 
-**Where you see them.** A row with an explanation has a small info icon at the
-end of its text, in the Manual, Preview and Review tables: point at it, or
-move to it with the Tab key, to read the explanation. The button beside the
-text column's name shows every explanation under its text, and hides them
-again. The row viewer shows a row's explanation too.
+**Where you see them**
 
-**Where they are kept.** **Preview** writes nothing to the Data Block. **Run**
-writes the explanations to a text column named after the annotation column
-with `___explanation` at the end (`stance___explanation` for `stance`), placed
-beside it. It is an ordinary column: you can read it in the Data Editor and it
-is in every download. The tables treat any text column of that name as the
-explanations of that annotation column, so you can also write your own.
+- A row with an explanation has a small info icon at the end of its text, in
+  every Annotation table. Point to it, or reach it with the Tab key, to read
+  the explanation. Row Details shows it too.
+- The button beside the text column's name shows every explanation under its
+  text, and hides them again.
 
-An explanation always belongs to the label beside it:
+**Where they are kept**
 
-- Each Run writes the explanation cell of every row it annotates: the new
-  explanation, or empty. Rows it doesn't touch keep their label and their
+- **Preview** saves nothing. **Run** saves the explanations in a text column
+  beside the annotation column, named after it with `___explanation` at the
+  end (`stance___explanation` for `stance`).
+- It is an ordinary column: you can read it in the Data Editor, and it is in
+  every download.
+- The tables treat any text column with that name as the explanations of that
+  annotation column, so you can also write your own.
+
+**An explanation always belongs to the code beside it**
+
+- Each Run writes the explanation cell of every row it codes: the new
+  explanation, or empty. Rows it doesn't touch keep their code and their
   explanation.
-- A Run with **AI explanation** at **None** empties the explanations of the
-  rows it annotates again, because they explained the earlier labels. An
-  orange message says how many were removed. If you no longer need the column,
-  delete it in the Data Editor.
-- Changing a label by hand in the Manual table empties that row's explanation.
-  Changing the label in the Data Editor does not.
-- A correction column leaves the label and its explanation as they are.
+- A Run with **AI explanation** on **None** empties the explanations of the
+  rows it codes again, because they explained the earlier codes. An orange
+  message says how many were removed.
+- Changing a code by hand in the Manual table empties that row's explanation.
+  Changing it in the Data Editor does not.
+- A correction column leaves the code and its explanation as they are.
 
-The model writes the explanation before it chooses the label, so the label
-follows the explanation. This is a small extra step of reasoning: with
-explanations asked for, a few labels can differ from a Run without them, with
-**Thinking** on or off. They also add output tokens, so a Run costs a little
-more, and **All** more than **Unclear cases**.
+**Read them with care**
 
-How many explanations **Unclear cases** gives depends on the texts, the
-Codebook and the model. On made-up test texts, a mid-sized local model wrote
-one for almost every unclear text and for none of the clear ones; a small one
-wrote either none at all or one on every row. If a model you trust for labels
-writes none on texts you find unclear, try a larger model, or choose **All**.
+- Treat an explanation like a colleague's margin note, not as the reason. It
+  is the model's own account and can be wrong. A wrong code can come with a
+  confident explanation, or with none.
+- Read the text first: an explanation can steer how you read it.
+- The number of explanations doesn't show how reliable a model is. To judge
+  the codes, compare them with rows you have coded yourself (see
+  [Reliability statistics](#help-annotation-reliability)).
+- If you asked for explanations, or they led you to change the Codebook, say
+  so when you report the codes.
 
-Treat an explanation like a colleague's margin note, not as the reason. It is
-the model's own account and can be wrong, a wrong label can come with a
-confident explanation or with none, and different models explain different
-rows, so the number of explanations doesn't measure how reliable a model is.
-An explanation can also steer how you read a text, so read the text before
-it. To judge the labels, compare them with rows you have labelled yourself
-(see [Reliability statistics](#help-annotation-reliability)). If explanations
-were asked for, or led you to change the Codebook, say so when you report the
-labels.
+**Good to know**
+
+- The model writes the explanation before it chooses the code, so a few
+  codes can differ from a Run without explanations.
+- Explanations cost a little more, and **All** more than **Unclear cases**.
+- How many explanations **Unclear cases** gives depends on the texts, the
+  Codebook and the model. In our tests a mid-sized model explained almost
+  every unclear text and no clear one; a small model explained no row, or
+  every row. If a model writes none on texts you find unclear, try a larger
+  model, or choose **All**.
 
 <h3 id="help-annotation-checked-models">Models we have checked</h3>
 
-Wordflow asks the model to answer in a fixed form: one numbered entry for each
-text, holding a code from your Codebook. Most models do this, but not every
-model has been checked, and a few need a setting changed. If a Preview fails
-with an answer Wordflow couldn't read, a Run ends with many failed rows, or a
-Run seems stuck, the model may be the cause: try a model from the first row of
-the table, or change the setting its row names.
+This part lists the AI models we have tried with Annotation, and says what to
+change when a model fails to answer. Wordflow asks every model to answer in a
+fixed form: one numbered entry for each text, holding a code from your
+Codebook. Most models do this, but not every
+model has been checked, and a few need a setting changed.
 
-In December 2026 the same small sets of made-up survey answers were sent to
-each model below, 20 to 24 texts in a request and then 100. This checks that a
-model follows the answer form. It does not check how well a model codes your
-texts: for that, Preview and compare with rows you have labelled yourself (see
-[Reliability statistics](#help-annotation-reliability)).
+If a Preview fails with an answer Wordflow couldn't read, a Run ends with
+many failed rows, or a Run seems stuck, try a model from the first row of the
+table, or change the setting its row names.
 
 | What happened | Models |
 | --- | --- |
@@ -657,124 +742,158 @@ texts: for that, Preview and compare with rows you have labelled yourself (see
 | No answer with **Thinking** off; answered with **Thinking** on | Granite 4.2 8B, Nemotron 3 Nano, DeepSeek 4.1 Flash; GPT 5 nano and GPT OSS 20B at 100 texts in a request |
 | Not recommended | Llama 3.2 3B, Liquid LFM 3 1.7B, the Mac's built-in model (`fm serve`) |
 
-Notes on the table:
+**How they were checked.** In December 2026 the same small sets of made-up
+survey answers were sent to each model, 20 to 24 texts in a request and then
+100. This checks that a model follows the answer form. It does not check how
+well a model codes your texts: for that, Preview and compare with rows you
+have coded yourself (see
+[Reliability statistics](#help-annotation-reliability)).
 
-- **Models that always think.** Some models reason before they answer even
-  with **Thinking** off, and the reasoning uses up the room kept for the
-  answer, so nothing comes back. Turn **Thinking** on for them (see
+**Notes on the table**
+
+- **Models that always reason.** Some models reason before they answer even
+  with **Thinking** off. The reasoning uses up the room kept for the answer,
+  so nothing comes back. Turn **Thinking** on for them (see
   [Thinking](#help-annotation-thinking)); it keeps more room. With Thinking on
   they were checked at up to 24 texts in a request.
 - **Very small models.** Llama 3.2 3B numbered its answers correctly, but at
   100 texts in a request it gave some short answers the code of the longer
-  answers around them. Nothing in the answer shows this. With a model of a
-  few billion parameters or fewer, keep **Rows per request** at 20 or lower
-  and check a Preview against your own labels.
+  answers around them. Nothing in the answer shows this. With a very small
+  model (its name often ends in a size such as 3B or 4B), keep **Rows per
+  request** at 20
+  or lower and check a Preview against your own codes.
 - **Liquid LFM 3 1.7B** gave almost no answers, with **Thinking** on or off.
 - **The Mac's built-in model** refused some harmless texts and, asked to
-  explain unclear cases only, explained almost every row. Wordflow makes no
-  allowance for it.
+  explain unclear cases only, explained almost every row.
 - **Not on the list** doesn't mean a model won't work. Larger models from the
   same providers are expected to follow the form at least as well, and were
   not all sent the test.
+- **Codes made before Wordflow 0.7.26.** Answers were not numbered then, and
+  a text could get the code of the text beside it. For work that matters, run
+  again into a new column with the same Codebook and settings, and use
+  **Compare to** to read where the two differ.
 
 <h3 id="help-annotation-preview">Preview</h3>
 
-The AI workflow ends with one row of buttons: **Preview**, **Run** (see
-[Run and review](#help-annotation-run-all)) and **Clear results** (see
-[Results, Clear, and Undo](#help-annotation-results)).
+**Preview** is the first of the three buttons below the AI settings, before
+[**Run**](#help-annotation-run-all) and
+[**Clear results**](#help-annotation-results). It shows the model's codes for
+a page of rows without saving them. Use it to test the Codebook and settings
+before you pay for a whole Run.
 
-Choose **Preview** to see predicted labels for a sample of rows without writing
-to the annotation column. Page through the predictions,
-compare them with existing labels, add corrections if useful, then revise the
-Codebook, examples, model, or settings when the errors show a pattern.
-Preview and Review keep the codes the AI was given, since its labels were
-chosen from them. If you change the Codebook afterwards, a note above the table
-says so; Preview or Run again to use the new codes.
-Pages you have seen are kept with the tab and saved with the Project, so going
-back to a page, reloading or reopening the tab doesn't ask the provider again;
-a new Preview or **Clear results** removes them. Preview waits as long as the provider
-allows; choose **Stop** when you no longer want to wait. After a Preview, the button turns on again when you change a
-setting. See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+1. Choose **Preview** and page through the codes.
+2. Compare them with codes you already have. Where a code is wrong, you can
+   choose the right one in a [correction column](#help-annotation-table-toolbar).
+3. When the mistakes show a pattern, change the Codebook, the examples, the
+   model or the settings, and Preview again.
+
+**Good to know**
+
+- Pages you have seen are kept with the tab and saved with the Project. Going
+  back to a page, or reopening the tab, doesn't ask the provider again. A new
+  Preview or **Clear results** removes them.
+- Preview waits as long as the provider allows. Choose **Stop** when you no
+  longer want to wait.
+- After a Preview, the button turns on again when you change a setting. See
+  [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+- The Preview and Review tables keep the codes the AI was given, since it
+  chose from them. If you change the Codebook afterwards, a note above the
+  table says so. Preview or Run again to use the new codes.
 
 <h3 id="help-annotation-run-all">Run and review</h3>
 
-Choose **Run** only after Preview is satisfactory. Run uses the same data and
-settings as that Preview and writes labels to the selected annotation column. The
-Review table reflects the current Data Block and supports the same hidden-first
-comparisons, row filters, reliability, metadata, resizable frame, and correction
-controls. A reviewed
-correction column can also be selected as the Example annotation column for a
-later run.
+**Run** works through the whole Data Block with the same data and settings as
+the Preview, and saves the codes to the annotation column. Choose it once the
+Preview looks right. The Review table then shows the Data Block as it is now,
+with the same toolbar, filters and scores as the Manual table. A correction
+column you have checked can later serve as the examples for another Run.
 
-Before Run writes anything, Wordflow checks the annotation column against the
-selected Codebook, and a line under the setup says what it found as soon as
-the column is chosen:
+**Run checks the annotation column first.** A line under the setup says what
+the column holds, as soon as you choose it:
 
-- **Empty column**: Run starts at once.
-- **Codes from the Codebook**: the line says how many rows already hold codes,
-  and Run asks you to confirm that it will fill only the empty rows or replace
-  every code, as set in **Which rows to annotate** (Advanced settings). If every
-  row already holds a code and only empty rows are to be annotated, Run says
-  there is nothing to fill.
-- **Values that are not codes**: usually the wrong column or the wrong
-  Codebook. The line asks you to check both, and Run asks you to confirm that
-  it will overwrite the whole column; filling only the empty rows is not
-  offered, because it would keep the values that are not codes.
+| The column holds | What Run does |
+|---|---|
+| Nothing | Starts at once |
+| Codes from the Codebook | Says how many rows hold codes, and asks you to confirm: fill only the empty rows, or replace every code, as set in **Which rows to annotate**. If every row has a code and only empty rows are to be coded, Run says there is nothing to fill. |
+| Values that are not codes | Usually the wrong column or the wrong Codebook. Run asks you to check both and to confirm that it will overwrite the whole column. Filling only the empty rows is not offered, because it would keep those values. |
 
-Run sends each distinct text once: rows with the same text, such as repeated
-replies or retweets, share one answer, so the provider is asked (and paid) only
-once for them. While Run works, **Tasks** shows how many texts are classified so
-far, about how long is left, any failed batches, and that the run is waiting for
-the AI provider between answers. A slow provider can take minutes per batch; the
-run is still alive while Tasks keeps updating.
+**While Run works**
 
-The labels that have come back are kept as the run goes, in a temporary Data
-Block named after yours with *annotation in progress* (the text column and the
-annotation column, one row per distinct text). When the run finishes, its labels
-go into the annotation column and the temporary Data Block is removed. If the run
-stops before that (you click **Stop**, close the tab, Wordflow or the computer
-restarts), the temporary Data Block stays, so the labels already paid for are not
-lost. The Annotation tab then offers **Write them into the column**, which fills
-the rows with those texts and keeps every other value, and **Remove**. After
-writing them, it says which rows the next Run sends. With the default, **Only
-rows without an annotation**, Run sends only the rest; if the tab is set to
-**Annotate all rows again**, it offers **Annotate only the empty rows**. The tab
-keeps that choice for later Runs; change it under **Advanced settings** (turn on **Advanced** first). You can
-also join the temporary Data Block to your Data Block on the text column
-yourself.
+- Each different text is sent once. Rows with the same text, such as repeated
+  replies or retweets, share one answer, so you pay for it once.
+- **Tasks**, in the sidebar, shows how many texts are coded so far, about how long is left,
+  and any failed requests. A slow provider can take minutes for a request;
+  the Run is alive while Tasks keeps updating.
 
-A request that times out or finds the provider busy is tried again (see
-**Retries if a request fails**). If it still fails, its rows count as failed and
-the run goes on. If three requests in a row fail that way, or the provider never
-answers, the run stops; the labels that came back are kept as above. Other
-provider-wide failures, such as a wrong API key, are shown in Annotation and
-Tasks and write no labels.
-When only individual rows cannot fit the model's context window (see
-[Long texts](#help-annotation-long-texts)) or produce a valid
-response, successful rows are published and a warning reports failed rows and
-batches. Failed rows keep their existing values in **Annotate all rows again** and
-remain blank in **Only rows without an annotation**; a successful explicit empty prediction may still
-clear a value.
+**If a Run stops early**, the codes already paid for are not lost.
 
-<h2 id="help-annotation-results">Results, Clear, and Undo</h2>
+- As answers come back they are kept in a temporary Data Block, named after
+  yours with *annotation in progress*: the text column and the annotation
+  column, one row for each different text. When a Run finishes, it is removed.
+- When a Run stops first (you click **Stop**, close the tab, or Wordflow or
+  the computer restarts), the temporary Data Block stays. The Annotation tab
+  then offers a button named after your column, such as
+  **Write them into "stance"**, which fills the rows with those texts and
+  keeps every other value, and **Remove**.
+- After writing them, the tab says which rows the next Run sends. With
+  **Only rows without an annotation**, Run sends only the rest. If the tab is
+  set to **Annotate all rows again**, it offers
+  **Annotate only the empty rows**, and keeps that choice for later Runs.
+- You can also bring the two together yourself with **Join** in the Data
+  Builder, matching rows by the text column.
 
-The download icon above the Annotations table, and above the Review table
-after a Run, saves the annotated Data Block (all its columns, with your
-codes) as CSV or Excel, without going through the Export view.
+**When requests fail**
 
-**Clear results** removes the tab's Preview and Run results; it does not undo labels
-already written to the Data Block. Use **Undo** in the Data Editor to reverse
-the latest manual edit, AI write, or column creation. Undo history lasts only
-until the Project is closed.
+- A request that times out, or finds the provider busy, is sent again (see
+  **Retries if a request fails**). If it still fails, its rows count as
+  failed and the Run goes on.
+- If three requests in a row fail that way, or the provider never answers,
+  the Run stops. The codes that came back are kept as above.
+- A fault that stops every request, such as a wrong API key, is shown in
+  Annotation and in Tasks, and no codes are saved.
+- When only some rows fail (a text too long for the model, or an answer
+  Wordflow can't read), the other rows are saved and a warning counts the
+  failed rows and requests. A failed row keeps the value it had.
+- In the rare case that a model answers a text with no code, that row is left
+  empty.
 
-Settings are locked while Preview or Run is working. After a failure or a stop,
-you can edit the settings and choose Preview or Run again straight away; the new
-Preview or Run replaces the tab's earlier results, so **Clear results** is not needed
-first. Tables on screen keep the settings of the Preview, Run or Start that
-made them while you edit the next setup. See [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+<h2 id="help-annotation-results">Download, Clear results and Undo</h2>
 
-Before using labels downstream, sample every code, inspect uncertain or costly
-errors, and record who or what produced the labels. Treat AI predictions and
-agreement scores as evidence for review rather than proof of correctness.
+- **Download.** The download icon above the **Annotations** table, and above
+  the Review table after a Run, saves the coded Data Block, with all its
+  columns, as CSV or Excel.
+- **Clear results** removes the tab's Preview and Run results. It does not
+  undo codes already saved to the Data Block.
+- **Undo** in the Data Editor reverses the latest change to the Data Block: a
+  code chosen by hand, the codes of an AI Run, or a new column. Undo steps
+  last only until the Project is closed.
+- **Settings are locked** while Preview or Run is working. After a failure or
+  a stop you can choose Preview or Run again straight away: the new one
+  replaces the tab's earlier results, so **Clear results** is not needed
+  first. See
+  [How Preview, Run and Clear work](./ui.md#help-ui-preview-run-clear).
+- The Preview and Review tables keep the settings they were made with while
+  you set up the next one. The Manual table follows the setup.
+
+**Before you use the codes**, read a sample of every code, look closely at
+the mistakes that would matter most, and record who or what produced the
+codes. Treat AI codes and agreement scores as evidence to check, not as proof.
+
+<h2 id="help-annotation-troubleshooting">If something goes wrong</h2>
+
+| What you see | Why | What to do |
+|---|---|---|
+| **Preview** and **Run** stay greyed out | A code is repeated or two codes share a description, or the provider needs an API key | Fix the codes in **Edit codebook**, or add the key under **Settings → Servers** |
+| Values in grey italics, or a header that reads **No codes from this codebook** | The values are not codes in the chosen Codebook | Check that the right Codebook and column are chosen |
+| A Preview fails, or a Run has many failed rows | The model may not follow the answer form, or a text is too long for it | See [Models we have checked](#help-annotation-checked-models) and [Long texts](#help-annotation-long-texts) |
+| A Run stopped before the end | **Stop**, a closed tab, or a provider that stopped answering | Write the saved codes into the column, then Run the rest: see [Run and review](#help-annotation-run-all) |
+
+## Practice exercise
+
+1. Add a Data Block of short texts, choose **Start new annotation**, and
+   create a Codebook with three codes and **Other**.
+2. Choose **Start** and code twenty rows by hand.
+3. Switch to **AI**, choose a provider and model, and **Preview** a page.
+4. Add your column in **Compare to**, and filter to the rows that differ.
 
 [← Back to Help home](./index.md)
